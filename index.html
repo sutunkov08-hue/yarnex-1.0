@@ -777,6 +777,61 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .mem-card .icon{width:26px;height:26px}
 .mem-card.open{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
 .mem-card.done{background:rgba(158,206,106,.1);border-color:rgba(158,206,106,.4);color:#9ece6a}
+
+/* ---------- Стайксел (мессенджер) ---------- */
+.sx{display:flex;height:100%;min-height:0}
+.sx-side{width:236px;flex-shrink:0;border-right:1px solid var(--stroke-soft);display:flex;flex-direction:column;min-height:0}
+.sx-me{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--stroke-soft)}
+.sx-av{width:34px;height:34px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent-line);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.sx-me b{font-size:13px;display:block}
+.sx-me small{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.sx-dot{width:7px;height:7px;border-radius:50%;background:#777;display:inline-block}
+.sx-dot.on{background:#9ece6a}
+.sx-tabs{display:flex;padding:8px 8px 0;gap:4px;flex-wrap:wrap}
+.sx-tab{font-size:11.5px;padding:5px 9px;border-radius:8px;border:1px solid transparent;color:var(--muted);display:flex;align-items:center;gap:5px}
+.sx-tab .icon{width:13px;height:13px}
+.sx-tab.on{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
+.sx-list{flex:1;overflow-y:auto;padding:8px;user-select:none}
+.sx-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;font-size:12.5px;cursor:pointer;color:#ccc}
+.sx-row:hover{background:rgba(255,255,255,.05)}
+.sx-row.on{background:var(--accent-dim)}
+.sx-row .sub{display:block;font-size:11px;color:var(--muted);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sx-row .grow{min-width:0}
+.sx-act{margin-left:auto;display:flex;gap:3px;flex-shrink:0}
+.sx-act button{padding:3px 6px;border-radius:7px;font-size:10.5px;border:1px solid var(--stroke);color:var(--muted)}
+.sx-act button:hover{border-color:var(--accent-line);color:var(--accent)}
+.sx-act button.danger:hover{border-color:rgba(229,83,75,.5);color:#f08c86}
+.sx-main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.sx-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--stroke-soft)}
+.sx-head b{font-size:14px}
+.sx-head small{color:var(--muted);font-size:11px}
+.sx-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;user-select:text}
+.sx-msg{display:flex;gap:8px;max-width:80%}
+.sx-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.sx-av.sm{width:26px;height:26px;font-size:12px}
+.sx-bub{padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.055);font-size:13px;line-height:1.5;word-break:break-word}
+.sx-msg.me .sx-bub{background:var(--accent-dim);border:1px solid var(--accent-line)}
+.sx-bub small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.sx-bub audio{width:200px;height:34px;margin-top:4px;display:block}
+.sx-bub b{display:block;font-size:12.5px;color:var(--accent-2);margin-bottom:2px}
+.sx-in{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--stroke-soft)}
+.sx-in input{flex:1}
+.sx-srv{flex:1;overflow-y:auto;padding:14px}
+.sx-post{background:rgba(255,255,255,.04);border:1px solid var(--stroke-soft);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.sx-post h4{font-size:14px;margin-bottom:5px}
+.sx-post p{font-size:13px;line-height:1.55;color:#ccc;white-space:pre-wrap}
+.sx-post small{color:var(--muted);font-size:10.5px}
+.sx-post .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.sx-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.sx-empty .icon{width:34px;height:34px;color:var(--accent);opacity:.6}
+.sx-form{display:flex;flex-direction:column;gap:9px;padding:14px;max-width:340px;margin:0 auto;width:100%}
+.sx-note{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* ---------- Виртуальный курсор Спайсера ---------- */
+#ai-cursor{position:fixed;z-index:99999;pointer-events:none;width:26px;height:26px;color:var(--accent);
+  filter:drop-shadow(0 2px 6px rgba(255,122,26,.5));transition:left .45s ease,top .45s ease;opacity:0}
+#ai-cursor.show{opacity:1}
+#ai-cursor .icon{width:26px;height:26px}
 </style>
 
 <style>
@@ -906,6 +961,12 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
 <symbol id="i-blocks" viewBox="0 0 24 24"><rect x="4" y="13.5" width="5" height="5" rx="1"/><rect x="9.5" y="13.5" width="5" height="5" rx="1"/><rect x="15" y="13.5" width="5" height="5" rx="1"/><rect x="9.5" y="8" width="5" height="5" rx="1"/><rect x="15" y="8" width="5" height="5" rx="1"/></symbol>
 <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="9.5" rx="4.75"/><path d="M8 10.8v4M6 12.8h4"/><path d="M15.8 11.2h.01M18.2 13.6h.01"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8Z"/><path d="m4.5 12.2 7.5 4 7.5-4"/><path d="m4.5 16.2 7.5 4 7.5-4"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.14-2.9-.4L4 20l1.2-3.2C3.8 15.5 3 13.6 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5Z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M15.5 5.8a3.2 3.2 0 0 1 0 5.4M17.4 14.9c1.6.7 2.7 2.2 3.1 4.6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.5" y="3.5" width="5" height="10" rx="2.5"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3M9 20.5h6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4-2.2 1.6a12 12 0 0 0 6.1 6.1L16 13.5l4 1.5v4a1.5 1.5 0 0 1-1.7 1.5C10.6 19.6 4.4 13.4 3.5 5.7A1.5 1.5 0 0 1 5 4Z"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M7.5 7.2h.01M7.5 16.7h.01"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20 12 4.5 5l2.4 7-2.4 7Z"/><path d="M6.9 12H20"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M6.8 13a8 8 0 0 1 10.4 0M9.7 16.4a4 4 0 0 1 4.6 0"/><path d="M12 19.5h.01"/></symbol>
 <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
@@ -4418,6 +4479,24 @@ const I18N = {
     'ctx.importFile': 'Файл с компьютера…', 'ctx.importDone': 'Добавлено на рабочий стол: {n}', 'ctx.importBig': 'Файл «{n}» слишком большой (до 4 МБ)',
     'fs.protected': 'Системная папка защищена — её нельзя удалить или переименовать.', 'fs.repaired': 'Файловая система была повреждена. Системные папки восстановлены, ваши файлы сохранены.',
     'ai.title': 'Спайсер', 'ai.sub': 'Локальный ассистент Ярнекса — офлайн, без ключей', 'ai.ph': 'Спросите Спайсера…', 'ai.hello': 'Привет! Я Спайсер — ИИ Ярнекса. Напишите «помощь», чтобы узнать, что я умею: открываю приложения, ищу файлы, считаю, меняю обои.', 'ai.greet': 'Рад видеть, {n}! Чем помочь?', 'ai.help': 'Я умею:\n• открой <приложение> / закрой <приложение>\n• создай файл <имя> · прочитай <имя> · найди <имя>\n• время · дата · аптайм · погода\n• смени обои · акцент · громкость 30\n• очисти корзину · шутка\n• и просто считай: 2+2*10', 'ai.opened': 'Открываю {n}…', 'ai.closed': 'Закрыл: {n}', 'ai.notOpen': '{n} сейчас не запущено.', 'ai.noApp': 'Не нашёл приложение «{n}». Попробуйте точнее.', 'ai.fileDefault': 'Новый документ', 'ai.fileMade': 'Готово! Создал файл {n}', 'ai.fileFail': 'Не смог создать файл — возможно, имя занято.', 'ai.noFile': 'Файл «{n}» не найден.', 'ai.fileBody': 'Файл: {n}\n', 'ai.found': 'Нашёл совпадений: {n}', 'ai.time': 'Сейчас {n}', 'ai.date': 'Сегодня {n}', 'ai.uptime': 'Система работает уже {n}', 'ai.weather': 'Открыл Погоду — смотри прогноз там.', 'ai.wallDone': 'Готово, сменил обои!', 'ai.accentDone': 'Акцентный цвет обновлён.', 'ai.volume': 'Громкость теперь {n}%.', 'ai.trashDone': 'Корзина очищена.', 'ai.calc': 'Получается {n}', 'ai.fallback': 'Пока я локальный ассистент и не всё понимаю. Напишите «помощь» — покажу список команд.', 'ai.j1': 'Почему облако не платит за квартиру? — Оно и так живёт в облаке.', 'ai.j2': 'Я хотел стать браузером, но меня закрыли.', 'ai.j3': 'Программист ставит на ночь два стакана: с водой — если захочет пить, и пустой — если не захочет.',
+    'sx.tabChats': 'Чаты', 'sx.tabPeople': 'Люди', 'sx.tabGroups': 'Группы', 'sx.tabServers': 'Серверы',
+    'sx.online': 'в сети', 'sx.offline': 'не в сети', 'sx.offlineNow': 'сейчас не в сети',
+    'sx.noMsgs': 'Нет сообщений', 'sx.voiceMsg': 'Голосовое сообщение', 'sx.grpSub': 'группа',
+    'sx.chatsEmpty': 'Здесь появятся ваши чаты. Найдите людей во вкладке «Люди».',
+    'sx.newGroup': 'Создать группу', 'sx.grpName': 'Название группы', 'sx.groupsEmpty': 'Групп пока нет.',
+    'sx.findPh': 'Ник пользователя…', 'sx.addFriend': 'В друзья', 'sx.unfriend': 'Убрать', 'sx.block': 'Блок', 'sx.unblock': 'Разблок',
+    'sx.friends': 'Друзья', 'sx.blocked': 'Заблокированные', 'sx.friendsEmpty': 'Пока никого. Найдите человека по нику.',
+    'sx.newServer': 'Создать сервер', 'sx.srvName': 'Название сервера', 'sx.serversEmpty': 'Серверов пока нет.',
+    'sx.youOwn': 'ваш сервер', 'sx.ownerIs': 'создатель: {n}',
+    'sx.dmSub': 'личный чат', 'sx.grpHead': 'группа — текст, голосовые и звонок', 'sx.postHead': 'чат публикации',
+    'sx.msgPh': 'Сообщение…', 'sx.rec': 'Голосовое', 'sx.noMic': 'Не удалось получить доступ к микрофону.', 'sx.tooLong': 'Голосовое слишком длинное.',
+    'sx.callStart': 'Позвонить', 'sx.callEnd': 'Завершить', 'sx.callStarted': 'Начался звонок — говорите!',
+    'sx.postTitle': 'Заголовок публикации', 'sx.postBody': 'Текст новости…', 'sx.publish': 'Опубликовать', 'sx.noPosts': 'Публикаций пока нет.', 'sx.openPost': 'Чат публикации',
+    'sx.welcome': 'Мессенджер Ярнекса с настоящим онлайном.',
+    'sx.howItWorks': 'Ник вместо регистрации. Сообщения идут через открытый брокер в реальном времени, когда оба собеседника в сети. Не отправляйте секреты — канал публичный.',
+    'sx.nickPh': 'Придумайте ник…', 'sx.join': 'Войти в Стайксел',
+    'sx.offline': 'Нет связи', 'sx.offlineBody': 'Стайксел не смог подключиться к брокеру. Проверьте интернет.',
+    'ai.sysPrompt': 'Ты — Спайсер, дружелюбный ИИ-ассистент внутри браузерной операционной системы «Ярнекс 1.0» (тёмная тема, оранжевый акцент). Отвечай кратко и по делу на языке пользователя. Ты управляешь системой: если пользователь просит действие, добавь в самом конце ответа ОДНУ строку-команду: [[CMD:OPEN:id]] — открыть приложение (id: explorer, browser, store, notepad, terminal, calc, clock, settings, taskmgr, paint, music, weather, notes, game2048, mines, styxel, ai, photos, tetris, breakout, flappy, memory, maze3d), [[CMD:CLOSE:id]] — закрыть, [[CMD:WALL]] — сменить обои, [[CMD:ACCENT]] — сменить акцент, [[CMD:VOL:0-100]] — громкость, [[CMD:MOUSE:x,y]] — переместить курсор (координаты в процентах экрана 0-100), [[CMD:TYPE:текст]] — напечатать текст в активное поле, [[CMD:CLICK]] — кликнуть курсором. Без просьбы пользователя команды не используй.',
     'ph.layers': 'Слои', 'ph.layer': 'Слой', 'ph.add': 'Новый слой', 'ph.del': 'Удалить слой', 'ph.file': 'фото.yarnpic',
     'ph.fGray': 'Ч/Б', 'ph.fInvert': 'Инверсия', 'ph.fSepia': 'Сепия', 'ph.fSat': 'Насыщенность', 'ph.fBright': 'Яркость', 'ph.fBlur': 'Размытие',
     'gm.over': 'Игра окончена — Enter для рестарта', 'fl.best': 'Рекорд',
@@ -4575,6 +4654,24 @@ const I18N = {
     'ctx.importFile': 'File from computer…', 'ctx.importDone': 'Added to the desktop: {n}', 'ctx.importBig': 'File “{n}” is too large (up to 4 MB)',
     'fs.protected': 'System folder is protected — it cannot be deleted or renamed.', 'fs.repaired': 'The file system was damaged. System folders have been restored, your files are safe.',
     'ai.title': 'Spicer', 'ai.sub': 'Yarnex local assistant — offline, no keys', 'ai.ph': 'Ask Spicer…', 'ai.hello': 'Hi! I am Spicer — the AI of Yarnex. Type “help” to see what I can do: open apps, find files, calculate, change wallpapers.', 'ai.greet': 'Nice to see you, {n}! How can I help?', 'ai.help': 'I can:\n• open <app> / close <app>\n• create file <name> · read <name> · find <name>\n• time · date · uptime · weather\n• change wallpaper · accent · volume 30\n• empty trash · joke\n• and do math: 2+2*10', 'ai.opened': 'Opening {n}…', 'ai.closed': 'Closed: {n}', 'ai.notOpen': '{n} is not running right now.', 'ai.noApp': 'Cannot find the app “{n}”. Try a more exact name.', 'ai.fileDefault': 'New document', 'ai.fileMade': 'Done! Created file {n}', 'ai.fileFail': 'Could not create the file — the name may be taken.', 'ai.noFile': 'File “{n}” not found.', 'ai.fileBody': 'File: {n}\n', 'ai.found': 'Matches found: {n}', 'ai.time': 'It is {n} now', 'ai.date': 'Today is {n}', 'ai.uptime': 'The system has been running for {n}', 'ai.weather': 'Opened Weather — check the forecast there.', 'ai.wallDone': 'Done, wallpaper changed!', 'ai.accentDone': 'Accent color updated.', 'ai.volume': 'Volume is now {n}%.', 'ai.trashDone': 'Trash emptied.', 'ai.calc': 'That makes {n}', 'ai.fallback': 'I am a local assistant and do not understand everything yet. Type “help” to see my commands.', 'ai.j1': 'Why does the cloud never pay rent? — It already lives in the cloud.', 'ai.j2': 'I wanted to become a browser, but I got closed.', 'ai.j3': 'A programmer keeps two glasses by the bed: one with water — if he gets thirsty, and one empty — if he does not.',
+    'sx.tabChats': 'Chats', 'sx.tabPeople': 'People', 'sx.tabGroups': 'Groups', 'sx.tabServers': 'Servers',
+    'sx.online': 'online', 'sx.offline': 'offline', 'sx.offlineNow': 'not online now',
+    'sx.noMsgs': 'No messages yet', 'sx.voiceMsg': 'Voice message', 'sx.grpSub': 'group',
+    'sx.chatsEmpty': 'Your chats will appear here. Find people in the “People” tab.',
+    'sx.newGroup': 'New group', 'sx.grpName': 'Group name', 'sx.groupsEmpty': 'No groups yet.',
+    'sx.findPh': 'User nickname…', 'sx.addFriend': 'Add friend', 'sx.unfriend': 'Remove', 'sx.block': 'Block', 'sx.unblock': 'Unblock',
+    'sx.friends': 'Friends', 'sx.blocked': 'Blocked', 'sx.friendsEmpty': 'Nobody yet. Find a person by nickname.',
+    'sx.newServer': 'New server', 'sx.srvName': 'Server name', 'sx.serversEmpty': 'No servers yet.',
+    'sx.youOwn': 'your server', 'sx.ownerIs': 'owner: {n}',
+    'sx.dmSub': 'direct chat', 'sx.grpHead': 'group — text, voice notes and calls', 'sx.postHead': 'post chat',
+    'sx.msgPh': 'Message…', 'sx.rec': 'Voice', 'sx.noMic': 'Microphone access failed.', 'sx.tooLong': 'Voice note is too long.',
+    'sx.callStart': 'Call', 'sx.callEnd': 'Hang up', 'sx.callStarted': 'Call started — go ahead!',
+    'sx.postTitle': 'Post title', 'sx.postBody': 'News text…', 'sx.publish': 'Publish', 'sx.noPosts': 'No posts yet.', 'sx.openPost': 'Open post chat',
+    'sx.welcome': 'The Yarnex messenger with real online.',
+    'sx.howItWorks': 'A nickname instead of signup. Messages travel through an open broker in real time while both sides are online. Avoid secrets — the channel is public.',
+    'sx.nickPh': 'Pick a nickname…', 'sx.join': 'Join Styxel',
+    'sx.offline': 'No connection', 'sx.offlineBody': 'Styxel could not reach the broker. Check the internet.',
+    'ai.sysPrompt': 'You are Spicer, a friendly AI assistant inside the browser operating system “Yarnex 1.0” (dark theme, orange accent). Answer briefly, in the user\u2019s language. You control the system: if the user asks for an action, append ONE command line at the very end: [[CMD:OPEN:id]] — open app (ids: explorer, browser, store, notepad, terminal, calc, clock, settings, taskmgr, paint, music, weather, notes, game2048, mines, styxel, ai, photos, tetris, breakout, flappy, memory, maze3d), [[CMD:CLOSE:id]] — close, [[CMD:WALL]] — change wallpaper, [[CMD:ACCENT]] — change accent, [[CMD:VOL:0-100]] — volume, [[CMD:MOUSE:x,y]] — move the cursor (screen percentages 0-100), [[CMD:TYPE:text]] — type into the focused field, [[CMD:CLICK]] — click with the cursor. Never use commands unless the user asks.',
     'ph.layers': 'Layers', 'ph.layer': 'Layer', 'ph.add': 'New layer', 'ph.del': 'Delete layer', 'ph.file': 'photo.yarnpic',
     'ph.fGray': 'B/W', 'ph.fInvert': 'Invert', 'ph.fSepia': 'Sepia', 'ph.fSat': 'Saturate', 'ph.fBright': 'Brighten', 'ph.fBlur': 'Blur',
     'gm.over': 'Game over — press Enter to restart', 'fl.best': 'Best',
@@ -4784,8 +4881,572 @@ function applyLang(){
    ЯРНЕКС СТОР: каталог приложений и игр, установка/удаление
    ============================================================ */
 /* ============================================================
-   КЛАУДИК ИИ — локальный ассистент Ярнекса: работает полностью
-   офлайн, без API-ключей, понимает команды и управляет системой.
+   STYXNET — мини-клиент MQTT (QoS 0) поверх WebSocket.
+   Даёт Стайкcелу настоящий онлайн без серверов, ключей и
+   регистрации: публичный бесплатный брокер, ник вместо аккаунта.
+   ============================================================ */
+const STYX_PRESENCE = 'styxel/v1/presence';
+const StyxNet = {
+  url: 'wss://broker.emqx.io:8084/mqtt',
+  cid: 'styxel-' + Math.random().toString(36).slice(2, 10),
+  ws: null, connected: false, want: false,
+  subs: new Map(),            /* topic -> колбэк(payload, topic) */
+  presence: new Map(),        /* ник -> время последнего пинга */
+  statusCb: null, hbTimer: null, pingTimer: null, reTimer: null,
+
+  /* UTF-8 строка -> массив байтов */
+  enc(str){ return Array.from(new TextEncoder().encode(String(str))); },
+  /* Кадр MQTT: тип + varint-длина + тело */
+  frame(type, body){
+    const head = [type];
+    let n = body.length;
+    do { let x = n % 128; n = Math.floor(n / 128); if (n) x |= 128; head.push(x); } while (n);
+    return new Uint8Array(head.concat(body));
+  },
+  /* Длина-префиксная строка (2 байта длины + UTF-8) */
+  sp(str){ const b = this.enc(str); return [b.length >> 8, b.length & 255].concat(b); },
+
+  setStatus(on){ if (this.statusCb) this.statusCb(on); },
+
+  connect(){
+    this.want = true;
+    if (typeof WebSocket === 'undefined') return;
+    if (this.ws && this.ws.readyState <= 1) return;
+    let ws;
+    try { ws = new WebSocket(this.url, 'mqtt'); } catch(e){ this.setStatus(false); return; }
+    ws.binaryType = 'arraybuffer';
+    this.ws = ws;
+    ws.onopen = () => {
+      /* CONNECT: «MQTT», уровень 4, clean session, keep-alive 60 с */
+      try { ws.send(this.frame(0x10, [].concat(this.sp('MQTT'), [4, 2, 0, 60], this.sp(this.cid)))); } catch(e){}
+    };
+    ws.onmessage = ev => { try { this.onData(new Uint8Array(ev.data)); } catch(e){} };
+    ws.onclose = () => {
+      this.connected = false;
+      this.setStatus(false);
+      if (this.want){ clearTimeout(this.reTimer); this.reTimer = setTimeout(() => this.connect(), 3000); }
+    };
+    ws.onerror = () => {};
+  },
+
+  /* Разбор входящего пакета */
+  onData(u8){
+    let i = 1, mul = 1, len = 0, x;
+    do { x = u8[i++]; len += (x & 127) * mul; mul *= 128; } while ((x & 128) && i < u8.length);
+    const i0 = i;
+    const type = u8[0] >> 4;
+    if (type === 2){                                   /* CONNACK — соединение установлено */
+      this.connected = true;
+      this.setStatus(true);
+      this.subs.forEach((cb, topic) => this.sendSub(topic));
+      if (!this.pingTimer) this.pingTimer = setInterval(() => {
+        if (this.connected){ try { this.ws.send(this.frame(0xC0, [])); } catch(e){} } }, 30000);
+      return;
+    }
+    if (type !== 3) return;                            /* нас интересует только PUBLISH */
+    const tl = (u8[i] << 8) | u8[i + 1]; i += 2;
+    const topic = new TextDecoder().decode(u8.subarray(i, i + tl)); i += tl;
+    if (((u8[0] >> 1) & 3) > 0) i += 2;                /* qos > 0: пропустить packet id */
+    const payload = new TextDecoder().decode(u8.subarray(i, i0 + len));
+    if (topic === STYX_PRESENCE){
+      try { const p = JSON.parse(payload); if (p && p.nick) this.presence.set(p.nick, p.t || Date.now()); } catch(e){}
+      return;
+    }
+    const cb = this.subs.get(topic);
+    if (cb){ try { cb(payload, topic); } catch(e){} }
+  },
+
+  sendSub(topic){
+    try { this.ws.send(this.frame(0x82, [0, 1].concat(this.sp(topic), [0]))); } catch(e){}
+  },
+  sub(topic, cb){
+    this.subs.set(topic, cb);
+    this.connect();
+    if (this.connected) this.sendSub(topic);
+  },
+  unsub(topic){
+    this.subs.delete(topic);
+    if (this.connected){ try { this.ws.send(this.frame(0xA2, [0, 1].concat(this.sp(topic)))); } catch(e){} }
+  },
+  pub(topic, text){
+    if (!this.connected) return false;
+    try { this.ws.send(this.frame(0x30, [].concat(this.sp(topic), this.enc(text)))); return true; } catch(e){ return false; }
+  },
+
+  /* Пульс присутствия: раз в 12 секунд публикуем ник и время */
+  startHeartbeat(nick){
+    this.stopHeartbeat();
+    const beat = () => { if (nick) this.pub(STYX_PRESENCE, JSON.stringify({ nick, t: Date.now() })); };
+    beat();
+    this.hbTimer = setInterval(beat, 12000);
+  },
+  stopHeartbeat(){
+    if (this.hbTimer){ clearInterval(this.hbTimer); this.hbTimer = null; }
+  },
+  /* В сети ли пользователь (пульс моложе 35 секунд) */
+  isOnline(nick){
+    const t = this.presence.get(String(nick || '').toLowerCase());
+    return !!t && (Date.now() - t) < 35000;
+  }
+};
+
+/* ============================================================
+   СТАЙКСЕЛ — мессенджер Ярнекса: личные чаты, группы с голосом,
+   серверы с новостями и чатом у каждой публикации.
+   ============================================================ */
+function mountStyxel(body, win){
+  body.innerHTML = `<div class="sx">
+    <div class="sx-side">
+      <div class="sx-me" id="sx-me"></div>
+      <div class="sx-tabs" id="sx-tabs"></div>
+      <div class="sx-list" id="sx-list"></div>
+    </div>
+    <div class="sx-main" id="sx-main"></div>
+  </div>`;
+
+  const mainEl = $('#sx-main', body);
+  let tab = 'chats';
+  let cur = null;            /* открытый диалог: {kind, title, topic} */
+  let recorder = null, recChunks = [], callMode = null;
+
+  /* Ключи топиков: стабильные, из ника/названия */
+  const keyOf = v => String(v).trim().toLowerCase().replace(/[^a-z0-9а-яё_-]/gi, '');
+  const pairKey = (a, b) => [keyOf(a), keyOf(b)].sort().join('__');
+  const dmTopic = k => 'styxel/v1/dm/' + k;
+  const grpTopic = n => 'styxel/v1/grp/' + keyOf(n);
+  const srvNews = n => 'styxel/v1/srv/' + keyOf(n) + '/news';
+  const postTopic = (n, id) => 'styxel/v1/srv/' + keyOf(n) + '/post/' + id;
+  const me = () => (Store.data.styxNick || '').trim();
+
+  const ensureArr = k => { if (!Array.isArray(Store.data[k])) Store.set(k, []); return Store.data[k]; };
+  const ensureObj = k => { if (!Store.data[k] || typeof Store.data[k] !== 'object') Store.set(k, {}); return Store.data[k]; };
+
+  /* История сообщений: до 60 на топик, живёт в localStorage */
+  function msgsOf(topic){
+    const all = ensureObj('styxMsgs');
+    if (!Array.isArray(all[topic])) all[topic] = [];
+    return all[topic];
+  }
+  function addLocal(topic, m){
+    if (!m || !m.f) return;
+    const arr = msgsOf(topic);
+    const key = (m.f + '|' + m.t);
+    if (arr.some(x => (x.f + '|' + x.t) === key)) return;
+    arr.push(m);
+    while (arr.length > 60) arr.shift();
+    Store.set('styxMsgs', Store.data.styxMsgs);
+    if (cur && cur.topic === topic) renderMsgs();
+  }
+
+  /* Подписки на все нужные топики */
+  const liveSubs = new Set();
+  function myTopics(){
+    const out = [];
+    ensureArr('styxFriends').forEach(f => out.push(dmTopic(pairKey(me(), f))));
+    ensureArr('styxGroups').forEach(g => out.push(grpTopic(g)));
+    const srvs = ensureObj('styxServers');
+    Object.keys(srvs).forEach(n => out.push(srvNews(n)));
+    return out;
+  }
+  function syncSubs(){
+    const want = myTopics();
+    want.forEach(tp => {
+      if (!liveSubs.has(tp)){
+        liveSubs.add(tp);
+        StyxNet.sub(tp, payload => {
+          try { addLocal(tp, JSON.parse(payload)); } catch(e){}
+        });
+      }
+    });
+    liveSubs.forEach(tp => { if (!want.includes(tp) && !(cur && cur.topic === tp)){ liveSubs.delete(tp); StyxNet.unsub(tp); } });
+  }
+
+  function sendMsg(topic, obj){
+    obj.f = me();
+    obj.t = Date.now();
+    if (!StyxNet.pub(topic, JSON.stringify(obj))){
+      Notify.push(t('app.styxel'), 'msg', t('sx.offline'), t('sx.offlineBody'));
+      return false;
+    }
+    addLocal(topic, obj);
+    return true;
+  }
+
+  /* ---------- Шапка и вкладки ---------- */
+  function renderSide(){
+    const online = StyxNet.connected;
+    $('#sx-me', body).innerHTML = `
+      <div class="sx-av">${esc((me() || 'S')[0].toUpperCase())}</div>
+      <div><b>${esc(me() || '—')}</b><small><span class="sx-dot ${online ? 'on' : ''}"></span>${online ? t('sx.online') : t('sx.offline')}</small></div>`;
+    const tabs = [['chats', 'msg', t('sx.tabChats')], ['people', 'user', t('sx.tabPeople')], ['groups', 'users', t('sx.tabGroups')], ['servers', 'server', t('sx.tabServers')]];
+    $('#sx-tabs', body).innerHTML = tabs.map(([id, ic, name]) =>
+      `<button class="sx-tab ${tab === id ? 'on' : ''}" data-tb="${id}">${icon(ic)}${name}</button>`).join('');
+    $$('.sx-tab', body).forEach(b => b.onclick = () => { tab = b.dataset.tb; cur = null; renderSide(); renderMain(); });
+    renderList();
+  }
+
+  /* ---------- Левый список ---------- */
+  function renderList(){
+    const box = $('#sx-list', body);
+    box.innerHTML = '';
+    syncSubs();
+    const friends = ensureArr('styxFriends').filter(f => f.toLowerCase() !== me().toLowerCase());
+    const groups = ensureArr('styxGroups');
+    const srvs = ensureObj('styxServers');
+
+    if (tab === 'chats'){
+      /* личные чаты с друзьями + группы */
+      friends.forEach(f => {
+        const last = msgsOf(dmTopic(pairKey(me(), f))).slice(-1)[0];
+        const r = el('div', 'sx-row' + (cur && cur.kind === 'dm' && cur.name === f ? ' on' : ''),
+          `<div class="sx-av sm">${esc(f[0].toUpperCase())}</div><div class="grow"><b>${esc(f)}</b>
+           <span class="sub">${last ? esc((last.m || (last.v ? t('sx.voiceMsg') : '')).slice(0, 26)) : t('sx.noMsgs')}</span></div>
+           <span class="sx-dot ${StyxNet.isOnline(f) ? 'on' : ''}"></span>`);
+        r.onclick = () => openDm(f);
+        box.appendChild(r);
+      });
+      groups.forEach(g => {
+        const last = msgsOf(grpTopic(g)).slice(-1)[0];
+        const r = el('div', 'sx-row' + (cur && cur.kind === 'group' && cur.name === g ? ' on' : ''),
+          `${icon('users')}<div class="grow"><b>${esc(g)}</b><span class="sub">${last ? esc((last.m || t('sx.voiceMsg')).slice(0, 26)) : t('sx.grpSub')}</span></div>`);
+        r.onclick = () => openGroup(g);
+        box.appendChild(r);
+      });
+      if (!friends.length && !groups.length) box.innerHTML = `<div class="sx-note" style="padding:10px">${t('sx.chatsEmpty')}</div>`;
+      const add = el('button', 'tbtn sm', t('sx.newGroup'));
+      add.style.margin = '6px';
+      add.onclick = createGroup;
+      box.appendChild(add);
+    }
+
+    if (tab === 'people'){
+      const search = el('div', 'sx-form');
+      search.innerHTML = `<input class="app-input" id="sx-find" placeholder="${t('sx.findPh')}">
+        <div id="sx-find-res"></div>`;
+      box.appendChild(search);
+      const doFind = () => {
+        const nick = $('#sx-find', box).value.trim();
+        const res = $('#sx-find-res', box);
+        if (!nick || nick.toLowerCase() === me().toLowerCase()){ res.innerHTML = ''; return; }
+        const blocked = ensureArr('styxBlocked');
+        const isFr = friends.some(f => f.toLowerCase() === nick.toLowerCase());
+        const isBl = blocked.some(b => b.toLowerCase() === nick.toLowerCase());
+        const on = StyxNet.isOnline(nick);
+        const row = el('div', 'sx-row',
+          `<div class="sx-av sm">${esc(nick[0].toUpperCase())}</div>
+           <div class="grow"><b>${esc(nick)}</b><span class="sub">${on ? t('sx.online') : t('sx.offlineNow')}</span></div>`);
+        const act = el('div', 'sx-act');
+        const mk = (label, danger, fn) => { const b = el('button', danger ? 'danger' : '', label); b.onclick = fn; act.appendChild(b); };
+        mk(isFr ? t('sx.unfriend') : t('sx.addFriend'), false, () => {
+          const fr = ensureArr('styxFriends');
+          if (isFr) Store.set('styxFriends', fr.filter(x => x.toLowerCase() !== nick.toLowerCase()));
+          else fr.push(nick);
+          syncSubs(); renderSide(); doFind();
+        });
+        mk(isBl ? t('sx.unblock') : t('sx.block'), true, () => {
+          const bl = ensureArr('styxBlocked');
+          if (isBl) Store.set('styxBlocked', bl.filter(x => x.toLowerCase() !== nick.toLowerCase()));
+          else {
+            bl.push(nick);
+            Store.set('styxFriends', ensureArr('styxFriends').filter(x => x.toLowerCase() !== nick.toLowerCase()));
+          }
+          syncSubs(); renderSide(); doFind();
+        });
+        row.appendChild(act);
+        res.innerHTML = '';
+        res.appendChild(row);
+      };
+      $('#sx-find', box).oninput = doFind;
+      /* список друзей */
+      box.appendChild(el('div', 'sm-cat', t('sx.friends')));
+      friends.forEach(f => {
+        const r = el('div', 'sx-row',
+          `<div class="sx-av sm">${esc(f[0].toUpperCase())}</div>
+           <div class="grow"><b>${esc(f)}</b><span class="sub">${StyxNet.isOnline(f) ? t('sx.online') : t('sx.offlineNow')}</span></div>
+           <span class="sx-dot ${StyxNet.isOnline(f) ? 'on' : ''}"></span>`);
+        r.onclick = () => openDm(f);
+        box.appendChild(r);
+      });
+      const blocked = ensureArr('styxBlocked');
+      if (blocked.length){
+        box.appendChild(el('div', 'sm-cat', t('sx.blocked')));
+        blocked.forEach(b => {
+          const r = el('div', 'sx-row', `<div class="sx-av sm">${esc(b[0].toUpperCase())}</div><div class="grow"><b>${esc(b)}</b></div>`);
+          const act = el('div', 'sx-act');
+          const ub = el('button', 'danger', t('sx.unblock'));
+          ub.onclick = e => { e.stopPropagation(); Store.set('styxBlocked', ensureArr('styxBlocked').filter(x => x.toLowerCase() !== b.toLowerCase())); renderSide(); };
+          act.appendChild(ub);
+          r.appendChild(act);
+          box.appendChild(r);
+        });
+      }
+      if (!friends.length) box.appendChild(el('div', 'sx-note', t('sx.friendsEmpty')));
+    }
+
+    if (tab === 'groups'){
+      groups.forEach(g => {
+        const r = el('div', 'sx-row' + (cur && cur.kind === 'group' && cur.name === g ? ' on' : ''),
+          `${icon('users')}<div class="grow"><b>${esc(g)}</b><span class="sub">${t('sx.grpSub')}</span></div>`);
+        r.onclick = () => openGroup(g);
+        box.appendChild(r);
+      });
+      const add = el('button', 'tbtn sm', t('sx.newGroup'));
+      add.style.margin = '6px';
+      add.onclick = createGroup;
+      box.appendChild(add);
+      if (!groups.length) box.appendChild(el('div', 'sx-note', t('sx.groupsEmpty')));
+    }
+
+    if (tab === 'servers'){
+      Object.keys(srvs).forEach(n => {
+        const s = srvs[n];
+        const r = el('div', 'sx-row' + (cur && cur.kind === 'srvnews' && cur.name === n ? ' on' : ''),
+          `${icon('server')}<div class="grow"><b>${esc(n)}</b><span class="sub">${s.owner === me() ? t('sx.youOwn') : t('sx.ownerIs').replace('{n}', s.owner)}</span></div>`);
+        r.onclick = () => openServer(n);
+        box.appendChild(r);
+      });
+      const add = el('button', 'tbtn sm', t('sx.newServer'));
+      add.style.margin = '6px';
+      add.onclick = createServer;
+      box.appendChild(add);
+      if (!Object.keys(srvs).length) box.appendChild(el('div', 'sx-note', t('sx.serversEmpty')));
+    }
+  }
+
+  /* ---------- Создание группы / сервера ---------- */
+  async function createGroup(){
+    const name = await Modal.prompt(t('sx.newGroup'), t('sx.grpName'), '');
+    if (!name || !name.trim()) return;
+    const groups = ensureArr('styxGroups');
+    if (!groups.some(g => keyOf(g) === keyOf(name))) groups.push(name.trim());
+    Store.set('styxGroups', groups);
+    StyxNet.sub(grpTopic(name), payload => { try { addLocal(grpTopic(name), JSON.parse(payload)); } catch(e){} });
+    syncSubs();
+    openGroup(name.trim());
+  }
+  async function createServer(){
+    const name = await Modal.prompt(t('sx.newServer'), t('sx.srvName'), '');
+    if (!name || !name.trim()) return;
+    const srvs = ensureObj('styxServers');
+    if (!srvs[name.trim()]) srvs[name.trim()] = { owner: me() };
+    Store.set('styxServers', srvs);
+    syncSubs();
+    openServer(name.trim());
+  }
+
+  /* ---------- Открытие чатов ---------- */
+  function openDm(f){
+    cur = { kind: 'dm', name: f, topic: dmTopic(pairKey(me(), f)) };
+    syncSubs();
+    renderSide(); renderMain();
+  }
+  function openGroup(g){
+    cur = { kind: 'group', name: g, topic: grpTopic(g) };
+    syncSubs();
+    renderSide(); renderMain();
+  }
+  function openServer(n){
+    cur = { kind: 'srvnews', name: n, topic: srvNews(n) };
+    syncSubs();
+    renderSide(); renderMain();
+  }
+  function openPost(n, id, title){
+    cur = { kind: 'srvpost', name: n, topic: postTopic(n, id), title };
+    syncSubs();
+    renderSide(); renderMain();
+  }
+
+  /* ---------- Главная область ---------- */
+  function renderMain(){
+    if (!cur){
+      mainEl.innerHTML = `<div class="sx-empty">${icon('msg')}<div><b>${t('app.styxel')}</b><p>${t('sx.welcome')}</p><p class="sx-note">${t('sx.howItWorks')}</p></div></div>`;
+      return;
+    }
+    if (cur.kind === 'srvnews'){ renderServer(); return; }
+    renderChat();
+  }
+
+  /* Групповой чат / личный чат / чат публикации */
+  function renderChat(){
+    const isGrp = cur.kind === 'group';
+    mainEl.innerHTML = `
+      <div class="sx-head"><div class="sx-av sm">${icon(isGrp ? 'users' : 'user')}</div>
+        <div><b>${esc(cur.title || cur.name)}</b><small>${cur.kind === 'dm' ? t('sx.dmSub') : cur.kind === 'group' ? t('sx.grpHead') : t('sx.postHead')}</small></div>
+        ${isGrp ? `<button class="tbtn sm ${callMode === cur.topic ? 'primary' : ''}" data-a="call" style="margin-left:auto">${icon('phone')}${callMode === cur.topic ? t('sx.callEnd') : t('sx.callStart')}</button>` : ''}
+      </div>
+      <div class="sx-msgs" id="sx-msgs"></div>
+      <div class="sx-in">
+        <input type="text" id="sx-q" placeholder="${t('sx.msgPh')}" spellcheck="false" autocomplete="off">
+        ${isGrp ? `<button class="tb-btn" data-a="mic" title="${t('sx.rec')}">${icon('mic')}</button>` : ''}
+        <button class="tbtn primary" data-a="send">${icon('send')}</button>
+      </div>`;
+    renderMsgs();
+    const inp = $('#sx-q', mainEl);
+    $('[data-a=send]', mainEl).onclick = () => {
+      const v = inp.value.trim();
+      if (!v) return;
+      if (cur.kind === 'srvpost' || cur.kind === 'dm'){
+        const blocked = ensureArr('styxBlocked');
+        if (cur.kind === 'dm' && blocked.some(b => b.toLowerCase() === cur.name.toLowerCase())){ return; }
+      }
+      sendMsg(cur.topic, { m: v });
+      inp.value = '';
+    };
+    inp.onkeydown = e => { if (e.key === 'Enter') $('[data-a=send]', mainEl).click(); };
+    if (isGrp){
+      $('[data-a=mic]', mainEl).onclick = () => toggleRec();
+      const callBtn = $('[data-a=call]', mainEl);
+      if (callBtn) callBtn.onclick = () => toggleCall();
+    }
+    setTimeout(() => { try { inp.focus(); } catch(e){} }, 60);
+  }
+
+  function renderMsgs(){
+    const box = $('#sx-msgs', mainEl);
+    if (!box) return;
+    box.innerHTML = '';
+    const blocked = ensureArr('styxBlocked');
+    msgsOf(cur.topic)
+      .filter(m => cur.kind !== 'dm' || !blocked.some(b => b.toLowerCase() === (m.f || '').toLowerCase()))
+      .forEach(m => {
+        const mine = (m.f || '').toLowerCase() === me().toLowerCase();
+        const bubble = m.v
+          ? `${m.m ? `<b>${esc(m.f)}</b>` : ''}<audio controls src="${m.v}"></audio><small>${esc(m.f)} · ${new Date(m.t).toLocaleTimeString(LANG() === 'en' ? 'en-US' : 'ru-RU', { hour: '2-digit', minute: '2-digit' })}</small>`
+          : `<b>${esc(m.f)}</b>${esc(m.m || '')}<small>${new Date(m.t).toLocaleTimeString(LANG() === 'en' ? 'en-US' : 'ru-RU', { hour: '2-digit', minute: '2-digit' })}</small>`;
+        const row = el('div', 'sx-msg' + (mine ? ' me' : ''),
+          `<div class="sx-av sm">${esc((m.f || '?')[0].toUpperCase())}</div><div class="sx-bub">${bubble}</div>`);
+        box.appendChild(row);
+        if (m.v && callMode === cur.topic && !mine){
+          try { const a = new Audio(m.v); a.play().catch(() => {}); } catch(e){}
+        }
+      });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  /* ---------- Голосовые сообщения ---------- */
+  async function toggleRec(){
+    const micBtn = $('[data-a=mic]', mainEl);
+    if (recorder){ recorder.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recorder = new MediaRecorder(stream);
+      recChunks = [];
+      recorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+      recorder.onstop = () => {
+        try {
+          stream.getTracks().forEach(tr => tr.stop());
+          const blob = new Blob(recChunks, { type: recorder.mimeType || 'audio/webm' });
+          if (blob.size > 900000){ Notify.push(t('app.styxel'), 'mic', t('sx.rec'), t('sx.tooLong')); return; }
+          const rd = new FileReader();
+          rd.onload = () => sendMsg(cur.topic, { m: t('sx.voiceMsg'), v: String(rd.result) });
+          rd.readAsDataURL(blob);
+        } catch(e){}
+        recorder = null;
+        if (micBtn) micBtn.classList.remove('primary');
+      };
+      recorder.start();
+      if (micBtn) micBtn.classList.add('primary');
+    } catch(e){
+      Notify.push(t('app.styxel'), 'mic', t('sx.rec'), t('sx.noMic'));
+    }
+  }
+
+  /* ---------- «Звонок» в группе: живая рация по топику ---------- */
+  function toggleCall(){
+    if (callMode === cur.topic){
+      callMode = null;
+      if (recorder) recorder.stop();
+      renderChat();
+      return;
+    }
+    callMode = cur.topic;
+    sendMsg(cur.topic, { m: t('sx.callStarted') });
+    renderChat();
+    /* при включённом звонке сразу начинаем говорить */
+    toggleRec();
+  }
+
+  /* ---------- Сервер: новости + чаты публикаций ---------- */
+  function renderServer(){
+    const srvs = ensureObj('styxServers');
+    const meta = srvs[cur.name] || {};
+    const iOwn = meta.owner === me();
+    mainEl.innerHTML = `
+      <div class="sx-head">${icon('server')}<div><b>${esc(cur.name)}</b><small>${iOwn ? t('sx.youOwn') : t('sx.ownerIs').replace('{n}', meta.owner || '—')}</small></div></div>
+      <div class="sx-srv" id="sx-srv"></div>`;
+    const feed = $('#sx-srv', mainEl);
+    if (iOwn){
+      const form = el('div', 'sx-post');
+      form.innerHTML = `<input class="app-input" id="sx-pt" placeholder="${t('sx.postTitle')}">
+        <textarea class="app-input" id="sx-pb" rows="3" placeholder="${t('sx.postBody')}" style="margin-top:8px;width:100%"></textarea>
+        <button class="tbtn primary" data-a="pub" style="margin-top:8px">${t('sx.publish')}</button>`;
+      feed.appendChild(form);
+      $('[data-a=pub]', form).onclick = () => {
+        const title = $('#sx-pt', form).value.trim();
+        const txt = $('#sx-pb', form).value.trim();
+        if (!title) return;
+        sendMsg(cur.topic, { m: txt, title, id: 'p' + Date.now() });
+        $('#sx-pt', form).value = '';
+        $('#sx-pb', form).value = '';
+      };
+    }
+    const posts = msgsOf(cur.topic).slice().sort((a, b) => b.t - a.t);
+    if (!posts.length) feed.appendChild(el('div', 'sx-note', t('sx.noPosts')));
+    posts.forEach(p => {
+      if (!p.title) return;
+      const card = el('div', 'sx-post',
+        `<h4>${esc(p.title)}</h4><p>${esc(p.m || '')}</p>
+         <div class="row"><small>${esc(p.f)} · ${new Date(p.t).toLocaleDateString(LANG() === 'en' ? 'en-US' : 'ru-RU')}</small>
+         <button class="tbtn sm">${t('sx.openPost')}</button></div>`);
+      $('.tbtn', card).onclick = () => openPost(cur.name, p.id || ('p' + p.t), p.title);
+      feed.appendChild(card);
+    });
+  }
+
+  /* ---------- Вход по нику ---------- */
+  function renderLogin(){
+    mainEl.innerHTML = `<div class="sx-empty">${icon('msg')}
+      <div><b>${t('app.styxel')}</b></div>
+      <div class="sx-form">
+        <input class="app-input" id="sx-nick" placeholder="${t('sx.nickPh')}" maxlength="24">
+        <button class="tbtn primary" id="sx-go">${t('sx.join')}</button>
+        <div class="sx-note">${t('sx.privacyNote')}</div>
+      </div></div>`;
+    $('#sx-go', mainEl).onclick = join;
+    $('#sx-nick', mainEl).onkeydown = e => { if (e.key === 'Enter') join(); };
+    setTimeout(() => { try { $('#sx-nick', mainEl).focus(); } catch(e){} }, 60);
+  }
+  function join(){
+    const v = $('#sx-nick', mainEl).value.trim();
+    if (!v) return;
+    Store.set('styxNick', v);
+    StyxNet.connect();
+    StyxNet.startHeartbeat(v);
+    syncSubs();
+    renderSide();
+    renderMain();
+  }
+
+  /* Статус соединения — обновляем индикатор */
+  StyxNet.statusCb = () => { renderSide(); };
+  /* Соединение с брокером открываем только после входа по нику */
+  if (me()){ StyxNet.connect(); StyxNet.startHeartbeat(me()); }
+  syncSubs();
+  renderSide();
+  if (me()) renderMain(); else renderLogin();
+
+  /* Периодическое обновление онлайн-статусов */
+  const uiTimer = setInterval(() => {
+    if (!document.body.contains(body)){ clearInterval(uiTimer); return; }
+    if (!cur) renderList();
+  }, 5000);
+  win.onClose = () => { clearInterval(uiTimer); if (recorder) recorder.stop(); };
+}
+
+/* ============================================================
+   СПАЙСЕР — ИИ-ассистент Ярнекса: настоящий ИИ в сети (бесплатный
+   открытый endpoint, без ключей), офлайн-фолбэк и управление ОС:
+   курсор, клики, открытие и закрытие приложений, ввод текста.
    ============================================================ */
 function mountAI(body, win){
   body.innerHTML = `<div class="ai">
@@ -4937,13 +5598,111 @@ function mountAI(body, win){
     reply(t('ai.fallback'));
   }
 
+  /* ---------- Управление ОС: виртуальный курсор ---------- */
+  let cursorEl = null;
+  function getCursor(){
+    if (cursorEl && document.body.contains(cursorEl)) return cursorEl;
+    cursorEl = el('div', '');
+    cursorEl.id = 'ai-cursor';
+    cursorEl.innerHTML = icon('sparkle');
+    document.body.appendChild(cursorEl);
+    return cursorEl;
+  }
+  function moveCursorPx(x, y){
+    const c = getCursor();
+    x = Math.max(0, Math.min(window.innerWidth - 30, x));
+    y = Math.max(0, Math.min(window.innerHeight - 30, y));
+    c.classList.add('show');
+    c.style.left = x + 'px';
+    c.style.top = y + 'px';
+    return [x, y];
+  }
+  function moveCursorPct(x, y){ return moveCursorPx(x / 100 * window.innerWidth, y / 100 * window.innerHeight); }
+  function clickCursor(){
+    const c = cursorEl;
+    if (!c || !c.style.left) return;
+    const x = parseFloat(c.style.left) + 13, y = parseFloat(c.style.top) + 13;
+    const target = document.elementFromPoint(x, y);
+    if (target){
+      c.style.transform = 'scale(1.35)';
+      setTimeout(() => { if (cursorEl) cursorEl.style.transform = ''; }, 180);
+      target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
+    }
+  }
+  /* Печать текста в активное поле ввода */
+  function typeText(text){
+    const a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')){
+      a.value = (a.value || '') + text;
+      a.dispatchEvent(new window.Event('input', { bubbles: true }));
+    }
+  }
+  /* Навести курсор на центр окна приложения */
+  function focusCursorOn(appId){
+    const w2 = WM.byApp(appId)[0];
+    if (!w2 || !w2.el) return;
+    const r = w2.el.getBoundingClientRect();
+    moveCursorPx(r.left + r.width / 2, r.top + r.height / 2);
+  }
+
+  /* Выполнение команд ИИ из текста ответа: [[CMD:ACT:arg]] */
+  function execCmds(text){
+    let out = String(text);
+    const re = /\[\[CMD:\s*([A-Za-z]+)(?::\s*([\s\S]*?))?\]\]/g;
+    const cmds = [];
+    let m;
+    while ((m = re.exec(out))) cmds.push([m[1].toUpperCase(), (m[2] || '').trim()]);
+    out = out.replace(re, '').trim();
+    if (out) add('ai', out);
+    cmds.forEach(pair => {
+      const act = pair[0], arg = pair[1];
+      try {
+        if (act === 'OPEN' && arg && APPS[arg]){ WM.open(arg); focusCursorOn(arg); add('ai', t('ai.opened').replace('{n}', appName(APPS[arg]))); }
+        else if (act === 'CLOSE' && arg && APPS[arg]){ WM.byApp(arg).forEach(w2 => WM.close(w2)); add('ai', t('ai.closed').replace('{n}', appName(APPS[arg]))); }
+        else if (act === 'WALL'){
+          const i = WALLPAPERS.findIndex(w2 => w2.id === Store.data.wallpaper);
+          applyWallpaper(WALLPAPERS[(i + 1) % WALLPAPERS.length].id);
+        }
+        else if (act === 'ACCENT'){
+          const i = ACCENTS.indexOf(Store.data.accent);
+          const c = ACCENTS[(i + 1) % ACCENTS.length];
+          applyAccent(c); Store.set('accent', c);
+        }
+        else if (act === 'VOL'){ const n = parseInt(arg, 10); if (!isNaN(n)){ Sound.setVolume(n); add('ai', t('ai.volume').replace('{n}', Store.data.volume)); } }
+        else if (act === 'MOUSE'){ const p = arg.split(/[;,\s]+/).map(Number); if (p.length >= 2 && isFinite(p[0]) && isFinite(p[1])) moveCursorPct(p[0], p[1]); }
+        else if (act === 'TYPE' && arg){ typeText(arg); }
+        else if (act === 'CLICK'){ clickCursor(); }
+      } catch(e){}
+    });
+  }
+
+  /* Настоящий ИИ: открытый endpoint без ключей; при любой неудаче — локальный мозг */
+  async function think(v){
+    try {
+      if (typeof fetch !== 'function') throw new Error('offline');
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const to = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+      const prompt = t('ai.sysPrompt') + '\n\nUser: ' + v;
+      const r = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt), ctrl ? { signal: ctrl.signal } : {});
+      if (to) clearTimeout(to);
+      if (!r.ok) throw new Error('http ' + r.status);
+      const txt = await r.text();
+      if (!txt || !txt.trim()) throw new Error('empty');
+      execCmds(txt);
+    } catch(e){
+      /* Офлайн-режим: локальный ассистент */
+      add('ai', t('ai.offlineNote'));
+      setTimeout(() => { try { brain(v); } catch(e2){ add('ai', t('ai.fallback')); } }, 200);
+    }
+  }
+
   const send = () => {
     const v = inp.value;
     if (!v.trim()) return;
     inp.value = '';
     add('me', v);
     Sound.click();
-    setTimeout(() => { try { brain(v); } catch(e){ add('ai', t('ai.fallback')); } }, 350);
+    setTimeout(() => { try { think(v); } catch(e){ try { brain(v); } catch(e2){} } }, 120);
   };
   $('#ai-send', body).onclick = send;
   inp.onkeydown = e => { if (e.key === 'Enter') send(); };
@@ -5686,6 +6445,7 @@ const STORE_CATALOG = [
   { id: 'fifteen', cat: 'games', desc_ru: 'Пятнашки 4×4: соберите числа по порядку.', desc_en: 'Fifteen puzzle 4×4: order the numbers.', optional: true },
   { id: 'ai', cat: 'apps', desc_ru: 'Спайсер — умный ассистент: открывает приложения, создаёт и ищет файлы, меняет обои, считает и шутит. Работает офлайн, без ключей.', desc_en: 'Spicer — smart assistant: opens apps, creates and finds files, changes wallpaper, calculates and jokes. Fully offline, no keys.', optional: true },
   { id: 'photos', cat: 'apps', desc_ru: 'Ярнекс Фото — многослойный редактор: слои, фильтры, заливка, фигуры, история действий. Мощнее Кисти.', desc_en: 'Yarnex Photos — layered editor: layers, filters, fill, shapes, undo history. More powerful than Brush.', optional: true },
+  { id: 'styxel', cat: 'apps', desc_ru: 'Стайксел — мессенджер Ярнекса с настоящим онлайном: друзья, личные чаты, группы с голосовыми и звонками, серверы с новостями и чатом под каждой публикацией. Без регистрации — только ник.', desc_en: 'Styxel — Yarnex messenger with real online: friends, direct chats, groups with voice notes and calls, servers with news and a chat under each post. No signup — just a nickname.', optional: true },
   { id: 'tetris', cat: 'games', desc_ru: 'Классический Тетрис с ускорением, поворотами и рекордом.', desc_en: 'Classic Tetris with speed-up, rotation and a best score.', optional: true },
   { id: 'breakout', cat: 'games', desc_ru: 'Арканоид: разбей все кирпичи, управляя платформой мышью или стрелками.', desc_en: 'Breakout: smash all bricks with a paddle controlled by mouse or arrows.', optional: true },
   { id: 'flappy', cat: 'games', desc_ru: 'Флаппи Клаудик: проведите облако сквозь трубы одним кликом.', desc_en: 'Flappy Claudik: guide the cloud through pipes with a single click.', optional: true },
@@ -5929,6 +6689,7 @@ function registerApp(id){
     snake:   { name: 'Змейка',     nameEn: 'Snake',        icon: 'snake',  w: 480, h: 560, singleton: true, mount: mountSnake },
     fifteen: { name: 'Пятнашки',   nameEn: 'Fifteen Puzzle', icon: 'puzzle', w: 420, h: 520, singleton: true, mount: mountFifteen },
     ai:      { name: 'Спайсер',     nameEn: 'Spicer',       icon: 'sparkle', w: 520, h: 620, singleton: true, mount: mountAI },
+    styxel:  { name: 'Стайксел',    nameEn: 'Styxel',       icon: 'msg',     w: 900, h: 620, singleton: true, mount: mountStyxel },
     photos:  { name: 'Ярнекс Фото', nameEn: 'Yarnex Photos', icon: 'layers', w: 980, h: 640, singleton: true, mount: mountPhotos },
     tetris:  { name: 'Тетрис',     nameEn: 'Tetris',       icon: 'blocks',  w: 420, h: 640, singleton: true, mount: mountTetris },
     breakout:{ name: 'Арканоид',   nameEn: 'Breakout',     icon: 'gamepad', w: 620, h: 520, singleton: true, mount: mountBreakout },
