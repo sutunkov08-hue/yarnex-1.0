@@ -210,7 +210,12 @@ input,textarea{font:inherit;color:inherit}
 #btn-start{color:var(--accent-2)}
 #btn-start .icon{width:24px;height:24px}
 #btn-start.on{background:var(--accent-dim);color:var(--accent)}
-#tb-apps{flex:1;display:flex;align-items:center;gap:4px;overflow:hidden;height:100%}
+#tb-search{display:flex;align-items:center;gap:7px;height:36px;width:210px;flex-shrink:1;padding:0 12px;border-radius:18px;
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:#9a9a9a;transition:border-color .2s,background .2s}
+#tb-search:focus-within{border-color:rgba(255,122,26,.5);background:rgba(255,255,255,.08)}
+#tb-search input{border:0;outline:0;background:transparent;color:#ececec;font-size:12.5px;width:100%;font-family:inherit}
+#tb-search .icon{width:15px;height:15px;flex-shrink:0}
+#tb-apps{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;height:100%}
 .tb-win{height:38px;max-width:180px;border-radius:9px;display:flex;align-items:center;gap:8px;
   padding:0 11px;color:#c9c9c9;font-size:12.5px;position:relative;overflow:hidden;
   transition:background .18s,color .18s;white-space:nowrap}
@@ -624,6 +629,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .br-url:focus-within{border-color:var(--accent-line)}
 .br-url .icon{width:14px;height:14px;color:#7ea85f}
 .br-url input{flex:1;background:none;border:none;outline:none;font-size:13px;user-select:text}
+.br-bm{flex:none;display:flex;gap:2px;padding:5px 12px;border-bottom:1px solid var(--stroke-soft);overflow-x:auto}
+.br-bm a{padding:4px 10px;border-radius:8px;font-size:12px;color:#c9c9c9;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.br-bm a:hover{background:rgba(255,122,26,.12);color:var(--accent)}
 .br-page{flex:1;overflow-y:auto;background:#0e0e0e;user-select:text}
 .site{max-width:660px;margin:0 auto;padding:36px 28px 60px}
 .site h1{font-size:27px;font-weight:600;margin-bottom:6px}
@@ -716,6 +724,54 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .sm-grid{grid-template-columns:repeat(4,1fr)}
   #toasts{width:calc(100vw - 28px)}
 }
+
+/* ---------- Клаудик ИИ ---------- */
+.ai{display:flex;flex-direction:column;height:100%}
+.ai-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--stroke-soft)}
+.ai-head b{font-size:14px}
+.ai-head span{display:block;font-size:11.5px;color:var(--muted)}
+.ai-head>.icon{width:22px;height:22px;color:var(--accent)}
+.ai-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;user-select:text}
+.ai-msg{display:flex;gap:9px;max-width:88%}
+.ai-msg .ai-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,122,26,.15);color:var(--accent);font-size:12px;font-weight:600}
+.ai-msg .ai-av .icon{width:15px;height:15px}
+.ai-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.ai-msg.me .ai-av{background:rgba(255,255,255,.08);color:#ddd}
+.ai-bubble{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.055);font-size:13px;line-height:1.55;white-space:pre-wrap}
+.ai-msg.me .ai-bubble{background:var(--accent-dim);border:1px solid var(--accent-line)}
+.ai-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--stroke-soft)}
+.ai-in input{flex:1}
+
+/* ---------- Ярнекс Фото ---------- */
+.ph{display:flex;height:100%;min-height:0}
+.ph-tools{width:158px;flex-shrink:0;border-right:1px solid var(--stroke-soft);padding:8px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.ph-tools .ibtn{width:100%;justify-content:flex-start;gap:9px;padding:7px 10px;font-size:12.5px}
+.ph-tools .ibtn span{font-size:12px}
+.ph-swatches{display:flex;gap:4px;padding:8px 2px;flex-wrap:wrap}
+.ph-canvas{flex:1;display:flex;align-items:center;justify-content:center;background:#0b0b0b;min-width:0}
+.ph-canvas canvas.view{background:#101010;max-width:100%;max-height:100%;border:1px solid var(--stroke)}
+.ph-layers{width:210px;flex-shrink:0;border-left:1px solid var(--stroke-soft);display:flex;flex-direction:column;min-height:0}
+.ph-layers h4{font-size:12px;color:var(--muted);padding:9px 12px 5px}
+.ph-llist{flex:1;overflow-y:auto;padding:0 8px}
+.ph-layer{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;font-size:12.5px;cursor:pointer;border:1px solid transparent;color:#ccc}
+.ph-layer.on{background:rgba(255,122,26,.1);border-color:var(--accent-line)}
+.ph-layer .eye{margin-left:auto;opacity:.8;display:flex}
+.ph-layer .eye.off{opacity:.3}
+.ph-layer .icon{width:15px;height:15px}
+.ph-filters{padding:8px;display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid var(--stroke-soft)}
+.ph-filters .tbtn{font-size:11px;padding:4px 8px}
+
+/* ---------- Игры ---------- */
+.gm-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;height:100%}
+.gm-wrap canvas{border:1px solid var(--stroke);border-radius:12px;background:#0d0d0d}
+.gm-bar{display:flex;gap:18px;font-size:12.5px;color:var(--muted)}
+.gm-bar b{color:#fff}
+.gm-hint{font-size:11.5px;color:var(--muted);text-align:center}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:400px}
+.mem-card{aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);display:flex;align-items:center;justify-content:center;color:transparent;transition:background .2s,color .2s}
+.mem-card .icon{width:26px;height:26px}
+.mem-card.open{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
+.mem-card.done{background:rgba(158,206,106,.1);border-color:rgba(158,206,106,.4);color:#9ece6a}
 </style>
 
 <style>
@@ -836,6 +892,15 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v7"/><path d="M17.5 6.5a8 8 0 1 1-11 0"/></symbol>
 <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.7 5 5 1.7-5 1.7-1.7 5-1.7-5-5-1.7 5-1.7Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></symbol>
+<symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="6.5"/></symbol>
+<symbol id="i-fill" viewBox="0 0 24 24"><path d="M12 3.5 19.5 11l-6.4 6.4a2.6 2.6 0 0 1-3.7 0l-4.8-4.8a2.6 2.6 0 0 1 0-3.7Z"/><path d="M4.5 11.5H13"/><path d="M20.5 16.5c0 1.1-.9 2-2 2s-2-.9-2-2c0-1.3 2-3.5 2-3.5s2 2.2 2 3.5Z"/></symbol>
+<symbol id="i-pick" viewBox="0 0 24 24"><path d="M17.5 3.5a2.12 2.12 0 0 1 3 3l-2 2-3-3Z"/><path d="m15.5 6.5-9 9V19h3.5l9-9"/></symbol>
+<symbol id="i-spray" viewBox="0 0 24 24"><rect x="7.5" y="9.5" width="9" height="11" rx="2"/><path d="M10.5 9.5V6h3v3.5M10.5 4h3"/><path d="M17.5 4h.01M20 6h.01M17.5 8h.01"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20.5 7.4v9.2L12 21.2 3.5 16.6V7.4Z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2"/></symbol>
+<symbol id="i-blocks" viewBox="0 0 24 24"><rect x="4" y="13.5" width="5" height="5" rx="1"/><rect x="9.5" y="13.5" width="5" height="5" rx="1"/><rect x="15" y="13.5" width="5" height="5" rx="1"/><rect x="9.5" y="8" width="5" height="5" rx="1"/><rect x="15" y="8" width="5" height="5" rx="1"/></symbol>
+<symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="9.5" rx="4.75"/><path d="M8 10.8v4M6 12.8h4"/><path d="M15.8 11.2h.01M18.2 13.6h.01"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8Z"/><path d="m4.5 12.2 7.5 4 7.5-4"/><path d="m4.5 16.2 7.5 4 7.5-4"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M6.8 13a8 8 0 0 1 10.4 0M9.7 16.4a4 4 0 0 1 4.6 0"/><path d="M12 19.5h.01"/></symbol>
 <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
@@ -956,7 +1021,7 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
 
   <div id="taskbar">
     <button class="tb-btn" id="btn-start" title="Пуск"><svg class="icon" viewBox="0 0 24 24"><use href="#i-cloud"/></svg></button>
-    <div class="tb-sep"></div>
+    <div id="tb-search"><svg class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="tb-q" type="text" spellcheck="false" autocomplete="off"></div>
     <div id="tb-apps"></div>
     <div id="tray">
       <div class="tb-sep"></div>
@@ -1130,13 +1195,29 @@ const Sound = {
 const FS = {
   KEY: 'yarnex.fs.v1',
   root: null,
+  corrupted: false,
+  /* Системные папки: удалить или переименовать их нельзя — только ошибка */
+  SYS_DIRS: ['/Рабочий стол', '/Документы', '/Загрузки', '/Изображения', '/Музыка', '/Корзина'],
+  isSys(path){ return this.SYS_DIRS.includes(this.norm(path)); },
   _t: null, _listeners: [],
   init(){
     try {
       const raw = localStorage.getItem(this.KEY);
-      if (raw) { this.root = JSON.parse(raw); if (this.root && this.root.t === 'd') { this.gc(); return this.notify(); } }
-    } catch(e){}
+      if (raw) {
+        this.root = JSON.parse(raw);
+        if (this.root && this.root.t === 'd') { this.gc(); this.repairSys(); return this.notify(); }
+      }
+      this.corrupted = true;
+    } catch(e){ this.corrupted = true; }
     this.seed(); this.notify();
+  },
+  /* Восстановление системных папок после сбоя или повреждения */
+  repairSys(){
+    this.SYS_DIRS.forEach(d => {
+      if (this.node(d)) return;
+      const p = this.node(this.parentPath(d));
+      if (p && p.t === 'd') p.c[this.baseName(d)] = { t: 'd', c: {} };
+    });
   },
   save(){
     clearTimeout(this._t);
@@ -1248,6 +1329,7 @@ const FS = {
   rename(path, newName){
     newName = String(newName || '').trim();
     if (!newName || /[\/]/.test(newName)) return false;
+    if (this.isSys(path)) return false;
     const parent = this.node(this.parentPath(path));
     const oldName = this.baseName(path);
     if (!parent || !parent.c[oldName] || (newName !== oldName && parent.c[newName])) return false;
@@ -1261,6 +1343,7 @@ const FS = {
   remove(path){
     /* Удаление в Корзину */
     path = this.norm(path);
+    if (this.isSys(path)) return false;
     if (path === '/' || path === '/Корзина') return false;
     const parent = this.node(this.parentPath(path));
     const name = this.baseName(path);
@@ -1311,6 +1394,7 @@ const FS = {
   },
   move(src, dstDir){
     src = this.norm(src); dstDir = this.norm(dstDir);
+    if (this.isSys(src)) return false;
     if (this.parentPath(src) === dstDir) return true;
     const node = this.node(src);
     const dst = this.node(dstDir);
@@ -1455,6 +1539,7 @@ const Modal = {
    КОНТЕКСТНОЕ МЕНЮ
    ============================================================ */
 const Ctx = {
+  _justOpened: false,
   open(x, y, items){
     const c = $('#ctx');
     c.innerHTML = '';
@@ -1466,6 +1551,8 @@ const Ctx = {
       c.appendChild(b);
     });
     c.classList.add('open');
+    /* Событие ещё всплывёт до document — там это меню закрывать нельзя */
+    this._justOpened = true;
     const r = c.getBoundingClientRect();
     c.style.left = clamp(x, 4, window.innerWidth - r.width - 4) + 'px';
     c.style.top = clamp(y, 4, window.innerHeight - r.height - 4) + 'px';
@@ -1798,14 +1885,15 @@ const Desktop = {
 
   /* Иконки: ярлыки приложений + содержимое папки «Рабочий стол» */
   entries(){
-    const out = [
-      { key: 'app:explorer', name: appName(APPS.explorer), ic: 'folder', open: () => WM.open('explorer') },
-      { key: 'app:store', name: appName(APPS.store), ic: 'store', open: () => WM.open('store') },
-      { key: 'app:terminal', name: appName(APPS.terminal), ic: 'terminal', open: () => WM.open('terminal') },
-      { key: 'app:browser', name: appName(APPS.browser), ic: 'globe', open: () => WM.open('browser') },
-      { key: 'app:music', name: appName(APPS.music), ic: 'music', open: () => WM.open('music') },
-      { key: 'trash', name: t('app.trash'), ic: 'trash', open: () => WM.open('explorer', { path: TRASH_DIR }) }
-    ];
+    const hidden = Store.data.deskHidden || [];
+    const out = [];
+    const appEnt = (key, name, ic, open) => { if (!hidden.includes(key)) out.push({ key, name, ic, open }); };
+    appEnt('app:explorer', appName(APPS.explorer), 'folder', () => WM.open('explorer'));
+    appEnt('app:store', appName(APPS.store), 'store', () => WM.open('store'));
+    appEnt('app:terminal', appName(APPS.terminal), 'terminal', () => WM.open('terminal'));
+    appEnt('app:browser', appName(APPS.browser), 'globe', () => WM.open('browser'));
+    appEnt('app:music', appName(APPS.music), 'music', () => WM.open('music'));
+    appEnt('trash', t('app.trash'), 'trash', () => WM.open('explorer', { path: TRASH_DIR }));
     FS.list(DESKTOP_DIR).forEach(f => out.push({
       key: 'fs:' + f.path, name: f.name,
       ic: f.node.t === 'd' ? 'folder' : (f.node.ic || FS.guessIcon(f.name)),
@@ -1921,7 +2009,16 @@ const Desktop = {
             } else Modal.open({ title: t('modal.error'), body: t('ctx.moveBad') });
           }});
           items.push({ label: t('ctx.delete'), ic: 'trash', danger: true, fn: async () => {
-            if (await Modal.confirm(t('modal.trashTitle'), t('modal.trashBody').replace('{n}', en.name))) FS.remove(en.path);
+            if (await Modal.confirm(t('modal.trashTitle'), t('modal.trashBody').replace('{n}', en.name))){
+              if (!FS.remove(en.path)) Modal.open({ title: t('modal.error'), body: t('fs.protected') });
+            }
+          }});
+        } else {
+          /* Ярлык приложения: убираем с рабочего стола (возвращается через меню) */
+          items.push({ label: t('ctx.deskHide'), ic: 'x', danger: true, fn: () => {
+            Store.set('deskHidden', [...(Store.data.deskHidden || []), en.key]);
+            this.selKeys.delete(en.key);
+            this.render();
           }});
         }
         Ctx.open(e.clientX, e.clientY, items);
@@ -2007,6 +2104,7 @@ const Desktop = {
           this.render();
           Notify.push(appName(APPS.explorer), 'folder', t('ctx.moveFile'), t('ctx.moved').replace('{n}', n));
         }},
+        { label: t('ctx.deskRestore'), ic: 'restore', fn: () => { Store.set('deskHidden', []); this.render(); } },
         'sep',
         { label: t('app.store'), ic: 'store', fn: () => WM.open('store') },
         { label: t('ctx.personalize'), ic: 'brush', fn: () => WM.open('settings', { section: 'personal' }) },
@@ -2021,7 +2119,7 @@ const Desktop = {
    ПАНЕЛЬ ЗАДАЧ + МЕНЮ «ПУСК» + ТРЕЙ
    ============================================================ */
 /* Закреплённые на панели задач приложения — общий список для панели и Пуска */
-const TB_PINNED = ['explorer', 'store', 'browser', 'notepad', 'terminal', 'music', 'paint', 'calc', 'clock', 'notes', 'settings', 'game2048'];
+const TB_PINNED = ['explorer', 'browser', 'store'];
 
 const Taskbar = {
   render(){
@@ -2042,7 +2140,7 @@ const Taskbar = {
         else { if (top.minned) WM.restore(top); WM.focus(top); }
       };
       b.oncontextmenu = e => {
-        e.preventDefault();
+        e.preventDefault(); e.stopPropagation();
         const items = [{ label: t('tb.newWin'), ic: 'plus', fn: () => WM.open(id) }];
         if (wins.length) items.push('sep', { label: t('tb.closeAll'), ic: 'x', danger: true, fn: () => wins.forEach(x => WM.close(x)) });
         Ctx.open(e.clientX, e.clientY, items);
@@ -2061,7 +2159,7 @@ const Taskbar = {
         else WM.focus(w);
       };
       b.oncontextmenu = e => {
-        e.preventDefault();
+        e.preventDefault(); e.stopPropagation();
         Ctx.open(e.clientX, e.clientY, [
           { label: t('tb.maximize'), ic: 'max', fn: () => { WM.restore(w); WM.applyMax(w, true); WM.focus(w); } },
           { label: t('tb.minimize'), ic: 'minus', fn: () => WM.minimize(w) },
@@ -2176,7 +2274,8 @@ const Taskbar = {
       $('#sm-user-name').textContent = Store.data.user;
       const q = $('#sm-q');
       q.value = ''; this.searchStart('');
-      setTimeout(() => q.focus(), 60);
+      /* Открытие из строки поиска на панели — фокус оставляем там */
+      if (force !== true) setTimeout(() => q.focus(), 60);
     }
   }
 };
@@ -2301,12 +2400,42 @@ const Tray = {
     $('#tray-clock').onclick = e => { e.stopPropagation(); this.togglePop('pop-cal', $('#tray-clock')); };
     $('#btn-start').onclick = e => { e.stopPropagation(); Taskbar.toggleStart(); };
 
+    /* Поиск на самой панели задач: открывает Пуск с готовой выборкой */
+    const tbq = $('#tb-q');
+    tbq.placeholder = t('start.searchPh');
+    tbq.addEventListener('input', () => {
+      const v = tbq.value.trim();
+      if (!v){ if ($('#start-menu').classList.contains('open')) Taskbar.toggleStart(false); return; }
+      Taskbar.toggleStart(true);
+      const smq = $('#sm-q');
+      if (smq){ smq.value = tbq.value; Taskbar.searchStart(tbq.value); }
+    });
+    tbq.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const first = $$('.sm-app, .sm-all-row, .sm-file', $('#start-menu')).find(x => x.style.display !== 'none' && !x.closest('[hidden]'));
+      if (first) first.click();
+      tbq.value = '';
+    });
+
+    /* ПКМ по панели задач: свернуть все окна, диспетчер, персонализация */
+    $('#taskbar').addEventListener('contextmenu', e => {
+      if (e.target.closest('.tb-pin, .tb-win, #tb-search, #tray')) return;
+      e.preventDefault();
+      Ctx.open(e.clientX, e.clientY, [
+        { label: t('tb.minAll'), ic: 'minus', fn: () => [...WM.wins.values()].forEach(x => WM.minimize(x)) },
+        { label: t('ctx.taskmgr'), ic: 'chart', fn: () => WM.open('taskmgr') },
+        { label: t('ctx.personalize'), ic: 'brush', fn: () => WM.open('settings', { section: 'personal' }) }
+      ]);
+    });
+
     /* клик мимо — закрыть все панели */
     document.addEventListener('pointerdown', e => {
       if (e.target.closest('.pop, #start-menu, #notif-center, #taskbar, #ctx, .modal')) return;
       closeAllPops(); Ctx.close();
     });
     document.addEventListener('contextmenu', e => {
+      /* Меню, открытое этим же событием contextmenu, не закрываем */
+      if (Ctx._justOpened){ Ctx._justOpened = false; return; }
       if (!e.target.closest('.term-out, .np-area, .note-text, .br-page, input, textarea, .modal-body')) Ctx.close();
     });
     window.addEventListener('blur', closeAllPops);
@@ -2540,7 +2669,9 @@ function mountExplorer(body, win, args){
               if (nn && !FS.rename(it.path, nn)) Modal.open({ title: t('modal.error'), body: t('modal.nameTaken') });
             }});
           items.push({ label: t('ctx.delete'), ic: 'trash', danger: true, fn: async () => {
-            if (await Modal.confirm(t('modal.trashTitle'), t('modal.trashBody').replace('{n}', it.name))) FS.remove(it.path);
+            if (await Modal.confirm(t('modal.trashTitle'), t('modal.trashBody').replace('{n}', it.name))){
+              if (!FS.remove(it.path)) Modal.open({ title: t('modal.error'), body: t('fs.protected') });
+            }
           }});
           items.push('sep',
             { label: t('exp.copyPath'), ic: 'copy', fn: () => {
@@ -2775,7 +2906,8 @@ function mountTerminal(body, win){
     rm(a){
       if (!a[0]) return printText(t('term.rmArg'), 'er');
       const p = FS.norm(a[0].startsWith('/') ? a[0] : FS.join(cwd, a[0]));
-      if (!FS.remove(p)) printText(t('term.rmFail').replace('{n}', a[0]), 'er');
+      if (FS.isSys(p)) printText(t('fs.protected'), 'er');
+      else if (!FS.remove(p)) printText(t('term.rmFail').replace('{n}', a[0]), 'er');
       else printText(t('term.movedTrash').replace('{n}', FS.baseName(p)), 'ok');
     },
     echo(a){ printText(a.join(' ')); },
@@ -3347,6 +3479,13 @@ function mountPaint(body, win, args){
         <button class="ibtn" data-t="eraser" title="${t('pn.eraser')}">${icon('eraser')}</button>
         <button class="ibtn" data-t="line" title="${t('pn.line')}">${icon('line')}</button>
         <button class="ibtn" data-t="rect" title="${t('pn.rect')}">${icon('rect')}</button>
+        <button class="ibtn" data-t="ellipse" title="${t('pn.ellipse')}">${icon('ellipse')}</button>
+        <button class="ibtn" data-t="fill" title="${t('pn.fill')}">${icon('fill')}</button>
+        <button class="ibtn" data-t="pick" title="${t('pn.pick')}">${icon('pick')}</button>
+        <button class="ibtn" data-t="spray" title="${t('pn.spray')}">${icon('spray')}</button>
+        <span class="tb-sep"></span>
+        <button class="ibtn" data-a="undo" title="${t('pn.undo')}">${icon('prev')}</button>
+        <button class="ibtn" data-a="redo" title="${t('pn.redo')}">${icon('next')}</button>
         <span class="tb-sep"></span>
         <div class="swatch-wrap" style="display:flex;gap:5px;align-items:center">
           ${COLORS.map((c, i) => `<div class="swatch ${i === 1 ? 'sel' : ''}" data-c="${c}" style="background:${c}"></div>`).join('')}
@@ -3381,16 +3520,62 @@ function mountPaint(body, win, args){
   }
 
   let drawing = false, sx = 0, sy = 0, snapshot = null;
+  /* История изменений: до 25 шагов на canvas */
+  const undoStack = [], redoStack = [];
+  const pushUndo = () => {
+    undoStack.push(ctx.getImageData(0, 0, W, H));
+    if (undoStack.length > 25) undoStack.shift();
+    redoStack.length = 0;
+  };
   const pos = e => {
     const r = cv.getBoundingClientRect();
     return [ (e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height ];
+  };
+  /* Заливка области: затопление от точки с допуском по цвету */
+  const floodFill = (x, y, hex) => {
+    x = Math.floor(x); y = Math.floor(y);
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const img = ctx.getImageData(0, 0, W, H), d = img.data;
+    const idx = (px, py) => (py * W + px) * 4;
+    const i0 = idx(x, y);
+    const sr = d[i0], sg = d[i0 + 1], sb = d[i0 + 2];
+    const tr = parseInt(hex.slice(1, 3), 16), tg = parseInt(hex.slice(3, 5), 16), tb = parseInt(hex.slice(5, 7), 16);
+    if (sr === tr && sg === tg && sb === tb) return;
+    const match = i => Math.abs(d[i] - sr) < 24 && Math.abs(d[i + 1] - sg) < 24 && Math.abs(d[i + 2] - sb) < 24;
+    const stack = [[x, y]];
+    while (stack.length){
+      const [cx, cy] = stack.pop();
+      let w = cx, e2 = cx;
+      while (w > 0 && match(idx(w - 1, cy))) w--;
+      while (e2 < W - 1 && match(idx(e2 + 1, cy))) e2++;
+      for (let px = w; px <= e2; px++){
+        const i = idx(px, cy);
+        if (!match(i)) continue;
+        d[i] = tr; d[i + 1] = tg; d[i + 2] = tb; d[i + 3] = 255;
+        if (cy > 0 && match(idx(px, cy - 1))) stack.push([px, cy - 1]);
+        if (cy < H - 1 && match(idx(px, cy + 1))) stack.push([px, cy + 1]);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  };
+  /* Пипетка: цвет пикселя становится текущим */
+  const pickColor = (x, y) => {
+    try {
+      const d = ctx.getImageData(Math.floor(x), Math.floor(y), 1, 1).data;
+      color = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      $$('.swatch', body).forEach(x2 => x2.classList.remove('sel'));
+    } catch(e){}
   };
   cv.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     drawing = true;
     cv.setPointerCapture(e.pointerId);
     [sx, sy] = pos(e);
-    if (tool === 'line' || tool === 'rect') snapshot = ctx.getImageData(0, 0, W, H);
+    pushUndo();
+    if (tool === 'fill'){ floodFill(sx, sy, color); drawing = false; return; }
+    if (tool === 'pick'){ pickColor(sx, sy); drawing = false; return; }
+    if (tool === 'line' || tool === 'rect' || tool === 'ellipse') snapshot = ctx.getImageData(0, 0, W, H);
+    else if (tool === 'spray') ctx.fillStyle = color;
     else {
       ctx.strokeStyle = tool === 'eraser' ? '#101010' : color;
       ctx.lineWidth = tool === 'eraser' ? size * 2.2 : size;
@@ -3400,11 +3585,20 @@ function mountPaint(body, win, args){
   cv.addEventListener('pointermove', e => {
     if (!drawing) return;
     const [x, y] = pos(e);
-    if (tool === 'line' || tool === 'rect'){
+    if (tool === 'spray'){
+      ctx.fillStyle = color;
+      for (let i = 0; i < 14; i++){
+        const a = Math.random() * Math.PI * 2, r = Math.random() * size * 2.2;
+        ctx.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r, 1, 1);
+      }
+      return;
+    }
+    if (tool === 'line' || tool === 'rect' || tool === 'ellipse'){
       ctx.putImageData(snapshot, 0, 0);
       ctx.strokeStyle = color; ctx.lineWidth = size;
       ctx.beginPath();
       if (tool === 'line'){ ctx.moveTo(sx, sy); ctx.lineTo(x, y); }
+      else if (tool === 'ellipse') ctx.ellipse((sx + x) / 2, (sy + y) / 2, Math.abs(x - sx) / 2, Math.abs(y - sy) / 2, 0, 0, Math.PI * 2);
       else ctx.rect(sx, sy, x - sx, y - sy);
       ctx.stroke();
     } else {
@@ -3420,7 +3614,7 @@ function mountPaint(body, win, args){
   $$('.paint-tools [data-t]', body).forEach(b => b.onclick = () => {
     tool = b.dataset.t;
     $$('.paint-tools [data-t]', body).forEach(x => x.classList.toggle('on', x === b));
-    $('[data-s=info]', body).parentElement.lastElementChild.textContent = t('pn.tool').replace('{n}', ({ brush: t('pn.brush'), eraser: t('pn.eraser'), line: t('pn.line'), rect: t('pn.rect') }[tool]));
+    $('[data-s=info]', body).parentElement.lastElementChild.textContent = t('pn.tool').replace('{n}', ({ brush: t('pn.brush'), eraser: t('pn.eraser'), line: t('pn.line'), rect: t('pn.rect'), ellipse: t('pn.ellipse'), fill: t('pn.fill'), pick: t('pn.pick'), spray: t('pn.spray') }[tool]));
   });
   $$('.swatch', body).forEach(s => s.onclick = () => {
     color = s.dataset.c;
@@ -3430,8 +3624,19 @@ function mountPaint(body, win, args){
     size = +e.target.value;
     $('[data-s=size]', body).textContent = size + ' px';
   };
+  $('[data-a=undo]', body).onclick = () => {
+    if (!undoStack.length) return;
+    redoStack.push(ctx.getImageData(0, 0, W, H));
+    ctx.putImageData(undoStack.pop(), 0, 0);
+  };
+  $('[data-a=redo]', body).onclick = () => {
+    if (!redoStack.length) return;
+    undoStack.push(ctx.getImageData(0, 0, W, H));
+    ctx.putImageData(redoStack.pop(), 0, 0);
+  };
   $('[data-a=clear]', body).onclick = async () => {
     if (await Modal.confirm(t('pn.clearTitle'), t('pn.clearBody'))){
+      pushUndo();
       ctx.fillStyle = '#101010'; ctx.fillRect(0, 0, W, H);
     }
   };
@@ -3587,6 +3792,8 @@ function mountBrowser(body, win, args){
   /* У каждой вкладки своя история — работают назад/вперёд */
   const tabs = [{ url: 'start', hist: ['start'], hIdx: 0 }];
   let active = 0;
+  /* Журнал посещений — общий для всех вкладок */
+  const visited = [];
 
   const WIKI = {
     'Ярнекс': `<p><b>Ярнекс</b> — облачная операционная система, живущая целиком в одном окне браузера. Разработана для тех, кто любит тёмные вечера, мягкое стекло и оранжевый цвет действия.</p>
@@ -3621,6 +3828,14 @@ function mountBrowser(body, win, args){
       <a data-href="files">Файлы Ярнекса</a> — скачивание файлов в папку «Загрузки».</p>
       <h2>${t('br.quick')}</h2>
       <p><a data-open="terminal">Терминал</a> · <a data-open="notepad">Блокнот</a> · <a data-open="paint">Кисть</a> · <a data-open="music">Музыка</a></p>
+    </div>`;
+  }
+  function siteHistory(){
+    const items = visited.slice().reverse();
+    return `<div class="site">
+      <h1>${t('br.histTitle')}</h1>
+      <div class="sub">${t('br.histSub').replace('{n}', visited.length)}</div>
+      ${items.map(u => `<div class="sr-item" data-href="${esc(u)}"><b>${esc(pageTitle(u))}</b><p>${esc(u)}</p></div>`).join('') || `<p>${t('br.noHits')}</p>`}
     </div>`;
   }
   function siteSearch(q){
@@ -3711,11 +3926,12 @@ function mountBrowser(body, win, args){
     if (url === 'news') return siteNews();
     if (url === 'about') return siteAbout();
     if (url === 'files') return siteFiles();
+    if (url === 'history') return siteHistory();
     if (url.startsWith('wiki')) return siteWiki(url.startsWith('wiki:') ? url.slice(5) : '');
     if (url.startsWith('search:')) return siteSearch(url.slice(7));
     return `<div class="site"><h1>${t('br.notFound')}</h1><div class="sub">${t('br.addr404').replace('{n}', esc(url))}</div><p><a data-href="start">${t('br.home')}</a></p></div>`;
   }
-  const pageTitle = url => url === 'start' ? t('br.home') : url === 'news' ? t('br.news') : url === 'about' ? t('br.about') : url === 'files' ? t('br.files') : url.startsWith('wiki:') ? t('br.wiki') + ': ' + url.slice(5) : url.startsWith('search:') ? t('br.search') : url;
+  const pageTitle = url => url === 'start' ? t('br.home') : url === 'news' ? t('br.news') : url === 'about' ? t('br.about') : url === 'files' ? t('br.files') : url === 'history' ? t('br.histTitle') : url.startsWith('wiki:') ? t('br.wiki') + ': ' + url.slice(5) : url.startsWith('search:') ? t('br.search') : url;
 
   function renderTabs(){
     const tb = $('.br-tabs', body);
@@ -3760,6 +3976,7 @@ function mountBrowser(body, win, args){
   function nav(url){
     const tab = tabs[active];
     tab.url = url;
+    if (visited[visited.length - 1] !== url) visited.push(url);
     /* Обрезаем «вперёд» при переходе с середины истории */
     tab.hist = tab.hist.slice(0, tab.hIdx + 1);
     tab.hist.push(url);
@@ -3781,9 +3998,18 @@ function mountBrowser(body, win, args){
       <div class="br-nav">
         <button class="ibtn" data-a="back" title="${t('br.back')}">${icon('chevL')}</button>
         <button class="ibtn" data-a="fwd" title="${t('br.fwd')}">${icon('chevR')}</button>
+        <button class="ibtn" data-a="reload" title="${t('br.reload')}">${icon('refresh')}</button>
         <button class="ibtn" data-a="home" title="${t('br.homeTt')}">${icon('home')}</button>
+        <button class="ibtn" data-a="hist" title="${t('br.histTt')}">${icon('clock')}</button>
         <div class="br-url">${icon('wifi')}<input spellcheck="false"></div>
         <button class="ibtn" data-a="go" title="${t('br.go')}">${icon('chevR')}</button>
+      </div>
+      <div class="br-bm">
+        <a data-href="start">${t('br.home')}</a>
+        <a data-href="wiki">${t('br.wiki')}</a>
+        <a data-href="news">${t('br.news')}</a>
+        <a data-href="about">${t('br.about')}</a>
+        <a data-href="files">${t('br.files')}</a>
       </div>
       <div class="br-page"></div>
     </div>`;
@@ -3794,7 +4020,7 @@ function mountBrowser(body, win, args){
     v = v.replace(/^https?:\/\//, '');
     /* Главная, известные сайты, статьи вики — иначе поиск по вики */
     if (v === 'start://home' || v === 'start://' || v === 'home' || v === 'главная') return nav('start');
-    if (['start', 'news', 'about', 'wiki', 'files'].includes(v) || v.startsWith('wiki:') || v.startsWith('search:')) return nav(v);
+    if (['start', 'news', 'about', 'wiki', 'files', 'history'].includes(v) || v.startsWith('wiki:') || v.startsWith('search:')) return nav(v);
     const art = Object.keys(WIKI).find(k => k.toLowerCase() === v);
     if (art) return nav('wiki:' + art);
     nav('search:' + v);
@@ -3803,7 +4029,12 @@ function mountBrowser(body, win, args){
   $('[data-a=back]', body).onclick = () => goHist(-1);
   $('[data-a=fwd]', body).onclick = () => goHist(1);
   $('[data-a=home]', body).onclick = () => nav('start');
+  $('[data-a=reload]', body).onclick = () => render();
+  $('[data-a=hist]', body).onclick = () => nav('history');
+  $$('[data-href]', $('.br-bm', body)).forEach(a => a.onclick = () => nav(a.dataset.href));
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  /* F5 — обновить страницу, как в настоящем браузере */
+  win.keyHandler = e => { if (e.key === 'F5'){ e.preventDefault(); render(); } };
   render();
 }
 
@@ -4113,6 +4344,17 @@ const I18N = {
     'ctx.newFileName': 'Новый файл.txt', 'ctx.changeWallpaper': 'Сменить обои', 'ctx.arrange': 'Упорядочить иконки',
     'ctx.personalize': 'Персонализация', 'ctx.taskmgr': 'Диспетчер задач', 'ctx.properties': 'Свойства системы',
     'ctx.moveFile': 'Переместить файл…', 'ctx.moveWhere': 'Куда переместить (путь папки)', 'ctx.moveBad': 'Папка не найдена', 'ctx.moved': 'Перемещено: {n}', 'ctx.noSel': 'Выделите файлы на рабочем столе',
+    'ctx.deskHide': 'Убрать с рабочего стола', 'ctx.deskRestore': 'Вернуть все значки',
+    'fs.protected': 'Системная папка защищена — её нельзя удалить или переименовать.', 'fs.repaired': 'Файловая система была повреждена. Системные папки восстановлены, ваши файлы сохранены.',
+    'ai.title': 'Клаудик ИИ', 'ai.sub': 'Локальный ассистент Ярнекса — офлайн, без ключей', 'ai.ph': 'Спросите Клаудика…', 'ai.hello': 'Привет! Я Клаудик — ИИ Ярнекса. Напишите «помощь», чтобы узнать, что я умею: открываю приложения, ищу файлы, считаю, меняю обои.', 'ai.greet': 'Рад видеть, {n}! Чем помочь?', 'ai.help': 'Я умею:\n• открой <приложение> / закрой <приложение>\n• создай файл <имя> · прочитай <имя> · найди <имя>\n• время · дата · аптайм · погода\n• смени обои · акцент · громкость 30\n• очисти корзину · шутка\n• и просто считай: 2+2*10', 'ai.opened': 'Открываю {n}…', 'ai.closed': 'Закрыл: {n}', 'ai.notOpen': '{n} сейчас не запущено.', 'ai.noApp': 'Не нашёл приложение «{n}». Попробуйте точнее.', 'ai.fileDefault': 'Новый документ', 'ai.fileMade': 'Готово! Создал файл {n}', 'ai.fileFail': 'Не смог создать файл — возможно, имя занято.', 'ai.noFile': 'Файл «{n}» не найден.', 'ai.fileBody': 'Файл: {n}\n', 'ai.found': 'Нашёл совпадений: {n}', 'ai.time': 'Сейчас {n}', 'ai.date': 'Сегодня {n}', 'ai.uptime': 'Система работает уже {n}', 'ai.weather': 'Открыл Погоду — смотри прогноз там.', 'ai.wallDone': 'Готово, сменил обои!', 'ai.accentDone': 'Акцентный цвет обновлён.', 'ai.volume': 'Громкость теперь {n}%.', 'ai.trashDone': 'Корзина очищена.', 'ai.calc': 'Получается {n}', 'ai.fallback': 'Пока я локальный ассистент и не всё понимаю. Напишите «помощь» — покажу список команд.', 'ai.j1': 'Почему облако не платит за квартиру? — Оно и так живёт в облаке.', 'ai.j2': 'Я хотел стать браузером, но меня закрыли.', 'ai.j3': 'Программист ставит на ночь два стакана: с водой — если захочет пить, и пустой — если не захочет.',
+    'ph.layers': 'Слои', 'ph.layer': 'Слой', 'ph.add': 'Новый слой', 'ph.del': 'Удалить слой', 'ph.file': 'фото.yarnpic',
+    'ph.fGray': 'Ч/Б', 'ph.fInvert': 'Инверсия', 'ph.fSepia': 'Сепия', 'ph.fSat': 'Насыщенность', 'ph.fBright': 'Яркость', 'ph.fBlur': 'Размытие',
+    'gm.over': 'Игра окончена — Enter для рестарта', 'fl.best': 'Рекорд',
+    'tet.score': 'Очки', 'tet.lines': 'Линии', 'tet.hint': '← → двигать · ↑ поворот · ↓ ускорить · Space сброс',
+    'ar.score': 'Очки', 'ar.lives': 'Жизни', 'ar.hint': 'Двигайте платформу мышью или стрелками',
+    'fl.score': 'Очки', 'fl.hint': 'Клик или Space — взмах',
+    'mem.moves': 'Ходы', 'mem.hint': 'Открывайте по две карточки и находите пары', 'mem.win': 'Все пары найдены!',
+    'm3.orbs': 'Орбы', 'm3.time': 'Время', 'm3.hint': 'W/S — вперёд/назад, A/D — поворот. Соберите все орбы', 'm3.win': 'Победа! Все орбы собраны',
     'ctx.open': 'Открыть', 'ctx.rename': 'Переименовать', 'ctx.delete': 'Удалить',
     'ctx.restore': 'Восстановить', 'ctx.emptyTrash': 'Очистить Корзину',
     'modal.folderName': 'Имя папки', 'modal.fileName': 'Имя файла', 'modal.newName': 'Новое имя',
@@ -4135,7 +4377,7 @@ const I18N = {
     'wid.time': 'Время', 'wid.load': 'Загруженность системы', 'wid.cpu': 'Процессор', 'wid.ram': 'Память',
     'wid.city': 'Облачный Город',
     'tb.maximize': 'Развернуть', 'tb.minimize': 'Свернуть', 'tb.close': 'Закрыть окно',
-    'tb.newWin': 'Новое окно', 'tb.closeAll': 'Закрыть все',
+    'tb.newWin': 'Новое окно', 'tb.closeAll': 'Закрыть все', 'tb.minAll': 'Свернуть все окна',
     'br.home': 'Старт', 'br.news': 'Новости', 'br.about': 'О системе', 'br.wiki': 'Вики', 'br.search': 'Поиск',
     'br.back': 'Назад', 'br.fwd': 'Вперёд', 'br.homeTt': 'Домой', 'br.go': 'Перейти',
     'set.personal': 'Персонализация', 'set.system': 'Система', 'set.notif': 'Уведомления',
@@ -4193,6 +4435,7 @@ const I18N = {
     'pn.newPic': 'Новый рисунок', 'pn.tool': 'инструмент: {n}', 'pn.clearTitle': 'Очистить холст',
     'pn.clearBody': 'Рисунок будет полностью стёрт.', 'pn.saveTitle': 'Сохранить рисунок',
     'pn.saveIn': 'Имя файла (в папке «Изображения»)', 'pn.savedBody': '{n} → папка «Изображения»', 'pn.defaultName': 'рисунок.yarnpic',
+    'pn.ellipse': 'Эллипс', 'pn.fill': 'Заливка', 'pn.pick': 'Пипетка', 'pn.spray': 'Распылитель', 'pn.undo': 'Отменить', 'pn.redo': 'Вернуть',
     'mu.quieter': 'Тише', 'mu.louder': 'Громче', 'mu.synth': 'Ярнекс-синтез',
     'we.today': 'Сегодня', 'we.tomorrow': 'Завтра',
     'we.desc1': 'Облачно, туман', 'we.desc2': 'Ясно, морозно', 'we.desc3': 'Переменная облачность',
@@ -4210,6 +4453,7 @@ const I18N = {
     'br.noHits': 'Ничего не найдено. Попробуйте «облако», «окна», «файлы».',
     'br.notFound': 'Страница не найдена', 'br.addr404': 'Адрес «{n}» не существует в сети Ярнекса.',
     'br.files': 'Файлы Ярнекса', 'br.filesSub': 'Локальная папка Облако-Навигатора', 'br.dl': 'Скачать', 'br.dlTitle': 'Загрузка завершена', 'br.dlBody': '{n} → папка «Загрузки»', 'br.dlHint': 'Нажмите «Скачать» — файл появится в Проводнике в папке «Загрузки».',
+    'br.reload': 'Обновить страницу (F5)', 'br.histTt': 'История', 'br.histTitle': 'История', 'br.histSub': 'Посещений за сеанс: {n}',
     'st.heroTitle': 'Ярнекс Стор', 'st.heroSub': 'Приложения и игры системы — всё устанавливается мгновенно',
     'st.all': 'Все', 'st.apps': 'Приложения', 'st.games': 'Игры', 'st.installed': 'Установлено',
     'st.open': 'Открыть', 'st.install': 'Установить', 'st.uninstall': 'Удалить',
@@ -4255,6 +4499,17 @@ const I18N = {
     'ctx.newFileName': 'New file.txt', 'ctx.changeWallpaper': 'Change wallpaper', 'ctx.arrange': 'Arrange icons',
     'ctx.personalize': 'Personalize', 'ctx.taskmgr': 'Task Manager', 'ctx.properties': 'System properties',
     'ctx.moveFile': 'Move file…', 'ctx.moveWhere': 'Destination folder path', 'ctx.moveBad': 'Folder not found', 'ctx.moved': 'Moved: {n}', 'ctx.noSel': 'Select files on the desktop first',
+    'ctx.deskHide': 'Remove from desktop', 'ctx.deskRestore': 'Restore all icons',
+    'fs.protected': 'System folder is protected — it cannot be deleted or renamed.', 'fs.repaired': 'The file system was damaged. System folders have been restored, your files are safe.',
+    'ai.title': 'Claudik AI', 'ai.sub': 'Yarnex local assistant — offline, no keys', 'ai.ph': 'Ask Claudik…', 'ai.hello': 'Hi! I am Claudik — the AI of Yarnex. Type “help” to see what I can do: open apps, find files, calculate, change wallpapers.', 'ai.greet': 'Nice to see you, {n}! How can I help?', 'ai.help': 'I can:\n• open <app> / close <app>\n• create file <name> · read <name> · find <name>\n• time · date · uptime · weather\n• change wallpaper · accent · volume 30\n• empty trash · joke\n• and do math: 2+2*10', 'ai.opened': 'Opening {n}…', 'ai.closed': 'Closed: {n}', 'ai.notOpen': '{n} is not running right now.', 'ai.noApp': 'Cannot find the app “{n}”. Try a more exact name.', 'ai.fileDefault': 'New document', 'ai.fileMade': 'Done! Created file {n}', 'ai.fileFail': 'Could not create the file — the name may be taken.', 'ai.noFile': 'File “{n}” not found.', 'ai.fileBody': 'File: {n}\n', 'ai.found': 'Matches found: {n}', 'ai.time': 'It is {n} now', 'ai.date': 'Today is {n}', 'ai.uptime': 'The system has been running for {n}', 'ai.weather': 'Opened Weather — check the forecast there.', 'ai.wallDone': 'Done, wallpaper changed!', 'ai.accentDone': 'Accent color updated.', 'ai.volume': 'Volume is now {n}%.', 'ai.trashDone': 'Trash emptied.', 'ai.calc': 'That makes {n}', 'ai.fallback': 'I am a local assistant and do not understand everything yet. Type “help” to see my commands.', 'ai.j1': 'Why does the cloud never pay rent? — It already lives in the cloud.', 'ai.j2': 'I wanted to become a browser, but I got closed.', 'ai.j3': 'A programmer keeps two glasses by the bed: one with water — if he gets thirsty, and one empty — if he does not.',
+    'ph.layers': 'Layers', 'ph.layer': 'Layer', 'ph.add': 'New layer', 'ph.del': 'Delete layer', 'ph.file': 'photo.yarnpic',
+    'ph.fGray': 'B/W', 'ph.fInvert': 'Invert', 'ph.fSepia': 'Sepia', 'ph.fSat': 'Saturate', 'ph.fBright': 'Brighten', 'ph.fBlur': 'Blur',
+    'gm.over': 'Game over — press Enter to restart', 'fl.best': 'Best',
+    'tet.score': 'Score', 'tet.lines': 'Lines', 'tet.hint': '← → move · ↑ rotate · ↓ soft drop · Space hard drop',
+    'ar.score': 'Score', 'ar.lives': 'Lives', 'ar.hint': 'Move the paddle with the mouse or arrows',
+    'fl.score': 'Score', 'fl.hint': 'Click or Space to flap',
+    'mem.moves': 'Moves', 'mem.hint': 'Open two cards at a time and find the pairs', 'mem.win': 'All pairs found!',
+    'm3.orbs': 'Orbs', 'm3.time': 'Time', 'm3.hint': 'W/S — forward/back, A/D — turn. Collect all the orbs', 'm3.win': 'You win! All orbs collected',
     'ctx.open': 'Open', 'ctx.rename': 'Rename', 'ctx.delete': 'Delete',
     'ctx.restore': 'Restore', 'ctx.emptyTrash': 'Empty Trash',
     'modal.folderName': 'Folder name', 'modal.fileName': 'File name', 'modal.newName': 'New name',
@@ -4277,7 +4532,7 @@ const I18N = {
     'wid.time': 'Time', 'wid.load': 'System load', 'wid.cpu': 'CPU', 'wid.ram': 'Memory',
     'wid.city': 'Cloud City',
     'tb.maximize': 'Maximize', 'tb.minimize': 'Minimize', 'tb.close': 'Close window',
-    'tb.newWin': 'New window', 'tb.closeAll': 'Close all',
+    'tb.newWin': 'New window', 'tb.closeAll': 'Close all', 'tb.minAll': 'Minimize all windows',
     'br.home': 'Start', 'br.news': 'News', 'br.about': 'About', 'br.wiki': 'Wiki', 'br.search': 'Search',
     'br.back': 'Back', 'br.fwd': 'Forward', 'br.homeTt': 'Home', 'br.go': 'Go',
     'set.personal': 'Personalization', 'set.system': 'System', 'set.notif': 'Notifications',
@@ -4335,6 +4590,7 @@ const I18N = {
     'pn.newPic': 'New drawing', 'pn.tool': 'tool: {n}', 'pn.clearTitle': 'Clear canvas',
     'pn.clearBody': 'The drawing will be erased completely.', 'pn.saveTitle': 'Save drawing',
     'pn.saveIn': 'File name (in “Pictures”)', 'pn.savedBody': '{n} → Pictures folder', 'pn.defaultName': 'drawing.yarnpic',
+    'pn.ellipse': 'Ellipse', 'pn.fill': 'Fill', 'pn.pick': 'Color picker', 'pn.spray': 'Spray', 'pn.undo': 'Undo', 'pn.redo': 'Redo',
     'mu.quieter': 'Quieter', 'mu.louder': 'Louder', 'mu.synth': 'Yarnex synth',
     'we.today': 'Today', 'we.tomorrow': 'Tomorrow',
     'we.desc1': 'Cloudy, mist', 'we.desc2': 'Clear, frosty', 'we.desc3': 'Partly cloudy',
@@ -4352,6 +4608,7 @@ const I18N = {
     'br.noHits': 'Nothing found. Try “cloud”, “windows”, “files”.',
     'br.notFound': 'Page not found', 'br.addr404': 'The address “{n}” does not exist in the Yarnex net.',
     'br.files': 'Yarnex Files', 'br.filesSub': 'Local folder of Cloud Navigator', 'br.dl': 'Download', 'br.dlTitle': 'Download complete', 'br.dlBody': '{n} → Downloads folder', 'br.dlHint': 'Press Download — the file will appear in Explorer, Downloads folder.',
+    'br.reload': 'Reload page (F5)', 'br.histTt': 'History', 'br.histTitle': 'History', 'br.histSub': 'Visits this session: {n}',
     'st.heroTitle': 'Yarnex Store', 'st.heroSub': 'Apps and games of the system — everything installs instantly',
     'st.all': 'All', 'st.apps': 'Apps', 'st.games': 'Games', 'st.installed': 'Installed',
     'st.open': 'Open', 'st.install': 'Install', 'st.uninstall': 'Uninstall',
@@ -4436,6 +4693,8 @@ function applyLang(){
   $('#lock-hint').innerHTML = t('lock.hint');
   $('#lock-pass').placeholder = t('lock.pass');
   $('.lock-go').title = t('lock.enter');
+  const tbq = $('#tb-q');
+  if (tbq) tbq.placeholder = t('start.searchPh');
   $('#w-w-city').textContent = t('we.city');
   $('#lock-user').textContent = Store.data.user;
   /* Открытые окна перезапускаются на новом языке */
@@ -4450,6 +4709,890 @@ function applyLang(){
 /* ============================================================
    ЯРНЕКС СТОР: каталог приложений и игр, установка/удаление
    ============================================================ */
+/* ============================================================
+   КЛАУДИК ИИ — локальный ассистент Ярнекса: работает полностью
+   офлайн, без API-ключей, понимает команды и управляет системой.
+   ============================================================ */
+function mountAI(body, win){
+  body.innerHTML = `<div class="ai">
+    <div class="ai-head">${icon('sparkle')}<div><b>${t('ai.title')}</b><span>${t('ai.sub')}</span></div></div>
+    <div class="ai-log" id="ai-log"></div>
+    <div class="ai-in">
+      <input type="text" id="ai-q" placeholder="${t('ai.ph')}" spellcheck="false" autocomplete="off">
+      <button class="tbtn primary" id="ai-send">${icon('next')}</button>
+    </div>
+  </div>`;
+  const log = $('#ai-log', body);
+  const inp = $('#ai-q', body);
+
+  /* Добавление сообщения в лог чата */
+  function add(who, text){
+    const m = el('div', 'ai-msg' + (who === 'me' ? ' me' : ''),
+      `<div class="ai-av">${who === 'me' ? icon('user') : icon('sparkle')}</div><div class="ai-bubble">${esc(text)}</div>`);
+    log.appendChild(m);
+    log.scrollTop = log.scrollHeight;
+  }
+  add('ai', t('ai.hello'));
+
+  /* Нечёткий поиск приложения по названию (ru/en/id) */
+  function findApp(q){
+    q = q.trim().toLowerCase();
+    if (!q) return null;
+    let best = null, bestScore = 0;
+    for (const id in APPS){
+      const a = APPS[id];
+      [a.name, a.nameEn || a.name, id].forEach(nm => {
+        const sn = nm.toLowerCase();
+        let sc = 0;
+        if (sn === q) sc = 100;
+        else if (sn.includes(q)) sc = 60 + Math.min(q.length, sn.length);
+        else if (q.includes(sn) && sn.length >= 3) sc = 50;
+        if (sc > bestScore){ bestScore = sc; best = id; }
+      });
+    }
+    return bestScore >= 40 ? best : null;
+  }
+
+  /* Безопасный вычислитель арифметики */
+  function math(expr){
+    if (!/^[\d\s+\-*/().,]+$/.test(expr) || !/[+\-*/]/.test(expr)) return null;
+    try {
+      const v = Function('"use strict";return(' + expr.replace(/,/g, '.') + ')')();
+      return (typeof v === 'number' && isFinite(v)) ? String(Math.round(v * 1000) / 1000) : null;
+    } catch(e){ return null; }
+  }
+
+  /* «Мозг» ассистента: распознавание намерений */
+  function brain(vRaw){
+    const v = vRaw.trim();
+    const low = v.toLowerCase();
+    const reply = txt => add('ai', txt);
+    if (!v) return;
+
+    const m = math(v);
+    if (m !== null){ reply(t('ai.calc').replace('{n}', m)); return; }
+
+    if (/^(привет|здравствуй|здорово|хай|доброе утро|добрый день|добрый вечер|hello|hi|hey)\b/.test(low)){
+      reply(t('ai.greet').replace('{n}', Store.data.user || 'Yarnex')); return;
+    }
+    if (/(помощь|help|что ты умеешь|команды|help me)/.test(low)){ reply(t('ai.help')); return; }
+
+    let mm = low.match(/(?:открой|запусти|open|launch|start|run)\s+(.+)/);
+    if (mm){
+      const id = findApp(mm[1]);
+      if (id){ WM.open(id); reply(t('ai.opened').replace('{n}', appName(APPS[id]))); }
+      else reply(t('ai.noApp').replace('{n}', mm[1].trim()));
+      return;
+    }
+    mm = low.match(/(?:закрой|закрыть|close)\s+(.+)/);
+    if (mm){
+      const id = findApp(mm[1]);
+      const ws = id && WM.byApp(id);
+      if (ws && ws.length){ ws.forEach(w => WM.close(w)); reply(t('ai.closed').replace('{n}', appName(APPS[id]))); }
+      else reply(t('ai.notOpen').replace('{n}', mm[1].trim()));
+      return;
+    }
+
+    /* Создание файла в /Документы */
+    mm = v.match(/(?:создай файл|создай|new file|create file|make file)\s*[:«"'']?\s*(.+?)\s*[»"'']?$/i);
+    if (mm){
+      let name = mm[1].trim().replace(/[\\/:*?"<>|]/g, '') || t('ai.fileDefault');
+      if (!/\.[a-z0-9]{1,6}$/i.test(name)) name += '.txt';
+      try {
+        const target = FS.join('/Документы', FS.uniqueName('/Документы', name));
+        FS.writeFile(target, t('ai.fileDefault') + '\n— Клаудик ИИ', 'file-text');
+        reply(t('ai.fileMade').replace('{n}', target));
+      } catch(e){ reply(t('ai.fileFail')); }
+      return;
+    }
+
+    /* Чтение файла */
+    mm = v.match(/(?:прочитай|read)\s*[:«"'']?\s*(.+?)\s*[»"'']?$/i);
+    if (mm){
+      const res = FS.search(mm[1].trim()).filter(p => { const n = FS.node(p); return n && n.t === 'f'; });
+      if (res.length){
+        const c = FS.readFile(res[0]);
+        reply(t('ai.fileBody').replace('{n}', res[0]) + '\n\n' + (c ? String(c).slice(0, 400) : '…'));
+      } else reply(t('ai.noFile').replace('{n}', mm[1].trim()));
+      return;
+    }
+
+    /* Поиск по файлам */
+    mm = low.match(/(?:найди|найти|поиск|find|search for)\s+(.+)/);
+    if (mm){
+      const res = FS.search(mm[1].trim()).slice(0, 8);
+      reply(res.length ? t('ai.found').replace('{n}', res.length) + '\n' + res.join('\n')
+                       : t('ai.noFile').replace('{n}', mm[1].trim()));
+      return;
+    }
+
+    if (/(который час|время|what time|^time$)/.test(low)){
+      reply(t('ai.time').replace('{n}', new Date().toLocaleTimeString(LANG() === 'en' ? 'en-US' : 'ru-RU'))); return;
+    }
+    if (/(какое число|дата|какой сегодня день|^date$)/.test(low)){
+      reply(t('ai.date').replace('{n}', new Date().toLocaleDateString(LANG() === 'en' ? 'en-US' : 'ru-RU',
+        { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))); return;
+    }
+    if (/(аптайм|uptime|сколько работаем)/.test(low)){
+      const up = System.uptime();
+      reply(t('ai.uptime').replace('{n}', Math.floor(up / 60) + ' min ' + (up % 60) + ' s')); return;
+    }
+    if (/(погода|weather)/.test(low)){ WM.open('weather'); reply(t('ai.weather')); return; }
+
+    if (/(смени обои|другие обои|обои|wallpaper)/.test(low)){
+      const i = WALLPAPERS.findIndex(w => w.id === Store.data.wallpaper);
+      applyWallpaper(WALLPAPERS[(i + 1) % WALLPAPERS.length].id);
+      reply(t('ai.wallDone')); return;
+    }
+    if (/(акцент|accent|цвет системы)/.test(low)){
+      const i = ACCENTS.indexOf(Store.data.accent);
+      applyAccent(ACCENTS[(i + 1) % ACCENTS.length]);
+      Store.set('accent', ACCENTS[(i + 1) % ACCENTS.length]);
+      reply(t('ai.accentDone')); return;
+    }
+    mm = low.match(/(?:громкость|volume)\s*(\d+)?/);
+    if (mm){
+      const val = mm[1] ? parseInt(mm[1], 10) : (Store.data.volume >= 50 ? 20 : 70);
+      Sound.setVolume(val);
+      reply(t('ai.volume').replace('{n}', Store.data.volume)); return;
+    }
+    if (/(очисти корзину|очистить корзину|empty trash)/.test(low)){ FS.emptyTrash(); reply(t('ai.trashDone')); return; }
+    if (/(шутк|анекдот|joke|рассмеши)/.test(low)){ reply(t('ai.j' + (1 + Math.floor(Math.random() * 3)))); return; }
+    if (/(спасибо|thanks|thank you|благодарю)/.test(low)){ reply(t('ai.greet').replace('{n}', Store.data.user || 'Yarnex')); return; }
+
+    reply(t('ai.fallback'));
+  }
+
+  const send = () => {
+    const v = inp.value;
+    if (!v.trim()) return;
+    inp.value = '';
+    add('me', v);
+    Sound.click();
+    setTimeout(() => { try { brain(v); } catch(e){ add('ai', t('ai.fallback')); } }, 350);
+  };
+  $('#ai-send', body).onclick = send;
+  inp.onkeydown = e => { if (e.key === 'Enter') send(); };
+  setTimeout(() => { try { inp.focus(); } catch(e){} }, 80);
+}
+
+/* ============================================================
+   ЯРНЕКС ФОТО — многослойный редактор, «старший брат» Кисти:
+   слои, фильтры, инструменты, история действий.
+   ============================================================ */
+function mountPhotos(body, win){
+  const W = 560, H = 380;
+  const SW = ['#ffffff', '#0d0d0d', '#ff7a1a', '#ff9433', '#e8641a', '#ffa24d', '#ffb066', '#9ece6a', '#f7768e', '#7aa2f7'];
+  body.innerHTML = `<div class="ph">
+    <div class="ph-tools">
+      <button class="ibtn on" data-t="brush">${icon('brush')}<span>${t('pn.brush')}</span></button>
+      <button class="ibtn" data-t="eraser">${icon('eraser')}<span>${t('pn.eraser')}</span></button>
+      <button class="ibtn" data-t="line">${icon('line')}<span>${t('pn.line')}</span></button>
+      <button class="ibtn" data-t="rect">${icon('rect')}<span>${t('pn.rect')}</span></button>
+      <button class="ibtn" data-t="ellipse">${icon('ellipse')}<span>${t('pn.ellipse')}</span></button>
+      <button class="ibtn" data-t="fill">${icon('fill')}<span>${t('pn.fill')}</span></button>
+      <div class="ph-swatches">${SW.map(c => `<div class="acc-dot ${c === '#ff7a1a' ? 'sel' : ''}" data-c="${c}" style="background:${c}"></div>`).join('')}</div>
+      <button class="ibtn" data-a="undo">${icon('prev')}<span>${t('pn.undo')}</span></button>
+      <button class="ibtn" data-a="redo">${icon('next')}<span>${t('pn.redo')}</span></button>
+      <button class="ibtn" data-a="addL">${icon('plus')}<span>${t('ph.add')}</span></button>
+      <button class="ibtn" data-a="delL">${icon('trash')}<span>${t('ph.del')}</span></button>
+      <button class="tbtn" data-a="save">${t('pn.save')}</button>
+    </div>
+    <div class="ph-canvas"><canvas class="view" width="${W}" height="${H}"></canvas></div>
+    <div class="ph-layers">
+      <h4>${t('ph.layers')}</h4>
+      <div class="ph-llist" id="ph-llist"></div>
+      <div class="ph-filters">
+        <button class="tbtn" data-f="grayscale(1)">${t('ph.fGray')}</button>
+        <button class="tbtn" data-f="invert(1)">${t('ph.fInvert')}</button>
+        <button class="tbtn" data-f="sepia(.7)">${t('ph.fSepia')}</button>
+        <button class="tbtn" data-f="saturate(2.2)">${t('ph.fSat')}</button>
+        <button class="tbtn" data-f="brightness(1.5)">${t('ph.fBright')}</button>
+        <button class="tbtn" data-f="blur(2px)">${t('ph.fBlur')}</button>
+      </div>
+    </div>
+  </div>`;
+  const view = $('canvas.view', body);
+  const vx = view.getContext('2d');
+  let layers = [], active = 0, tool = 'brush', color = '#ff7a1a', size = 6;
+  let undoStack = [], redoStack = [];
+  let drawing = false, sx = 0, sy = 0, snap = null;
+
+  function addLayer(){
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    layers.push({ cv, name: t('ph.layer') + ' ' + (layers.length + 1), visible: true });
+    active = layers.length - 1;
+    renderLayers(); render();
+  }
+
+  function renderLayers(){
+    const list = $('#ph-llist', body);
+    list.innerHTML = '';
+    layers.forEach((l, i) => {
+      const row = el('div', 'ph-layer' + (i === active ? ' on' : ''),
+        `${icon('layers')}<span>${esc(l.name)}</span><span class="eye ${l.visible ? '' : 'off'}">${icon(l.visible ? 'check' : 'x')}</span>`);
+      row.onclick = () => { active = i; renderLayers(); };
+      $('.eye', row).onclick = e => { e.stopPropagation(); l.visible = !l.visible; renderLayers(); render(); };
+      list.appendChild(row);
+    });
+  }
+
+  /* Композитинг всех видимых слоёв на экранном canvas */
+  function render(){
+    vx.fillStyle = '#101010';
+    vx.fillRect(0, 0, W, H);
+    layers.forEach(l => { if (l.visible) vx.drawImage(l.cv, 0, 0); });
+  }
+
+  function pushUndo(){
+    try {
+      undoStack.push({ li: active, d: layers[active].cv.getContext('2d').getImageData(0, 0, W, H) });
+      if (undoStack.length > 25) undoStack.shift();
+      redoStack = [];
+    } catch(e){}
+  }
+  function undo(){
+    const u = undoStack.pop();
+    if (!u) return;
+    try {
+      redoStack.push({ li: u.li, d: layers[u.li].cv.getContext('2d').getImageData(0, 0, W, H) });
+      layers[u.li].cv.getContext('2d').putImageData(u.d, 0, 0);
+      render();
+    } catch(e){}
+  }
+  function redo(){
+    const u = redoStack.pop();
+    if (!u) return;
+    try {
+      undoStack.push({ li: u.li, d: layers[u.li].cv.getContext('2d').getImageData(0, 0, W, H) });
+      layers[u.li].cv.getContext('2d').putImageData(u.d, 0, 0);
+      render();
+    } catch(e){}
+  }
+
+  /* Заливка (scanline, допуск 24) на активном слое */
+  function floodFill(g, x, y, hex){
+    try {
+      const img = g.getImageData(0, 0, W, H), d = img.data;
+      if (!d || d.length < W * H * 4) return;
+      const r = parseInt(hex.slice(1, 3), 16), gg = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+      const x0 = Math.round(x), y0 = Math.round(y);
+      if (x0 < 0 || y0 < 0 || x0 >= W || y0 >= H) return;
+      const si = (y0 * W + x0) * 4;
+      const sr = d[si], sg = d[si + 1], sb = d[si + 2];
+      if (Math.abs(sr - r) < 8 && Math.abs(sg - gg) < 8 && Math.abs(sb - b) < 8) return;
+      const st = [[x0, y0]];
+      while (st.length){
+        const p = st.pop();
+        if (p[0] < 0 || p[1] < 0 || p[0] >= W || p[1] >= H) continue;
+        const i = (p[1] * W + p[0]) * 4;
+        if (Math.abs(d[i] - sr) > 24 || Math.abs(d[i + 1] - sg) > 24 || Math.abs(d[i + 2] - sb) > 24) continue;
+        d[i] = r; d[i + 1] = gg; d[i + 2] = b; d[i + 3] = 255;
+        st.push([p[0] + 1, p[1]], [p[0] - 1, p[1]], [p[0], p[1] + 1], [p[0], p[1] - 1]);
+      }
+      g.putImageData(img, 0, 0);
+    } catch(e){}
+  }
+
+  const pos = e => {
+    const r = view.getBoundingClientRect();
+    return [(e.clientX - r.left) * (W / Math.max(1, r.width)), (e.clientY - r.top) * (H / Math.max(1, r.height))];
+  };
+
+  view.addEventListener('pointerdown', e => {
+    const l = layers[active];
+    if (!l) return;
+    const g = l.cv.getContext('2d');
+    const p = pos(e);
+    pushUndo();
+    if (tool === 'fill'){ floodFill(g, p[0], p[1], color); render(); return; }
+    drawing = true; sx = p[0]; sy = p[1]; snap = null;
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = size;
+    g.strokeStyle = color; g.fillStyle = color;
+    g.globalCompositeOperation = tool === 'eraser' ? 'destination-out' : 'source-over';
+    try { snap = g.getImageData(0, 0, W, H); } catch(err){ snap = null; }
+    if (tool === 'brush' || tool === 'eraser'){
+      g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] + .01, p[1] + .01); g.stroke();
+    }
+    render();
+  });
+
+  view.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const l = layers[active];
+    if (!l) return;
+    const g = l.cv.getContext('2d');
+    const p = pos(e);
+    try {
+      if (tool === 'brush' || tool === 'eraser'){
+        g.lineTo(p[0], p[1]); g.stroke();
+      } else {
+        if (snap) g.putImageData(snap, 0, 0);
+        g.beginPath();
+        if (tool === 'line'){ g.moveTo(sx, sy); g.lineTo(p[0], p[1]); }
+        else if (tool === 'rect') g.rect(sx, sy, p[0] - sx, p[1] - sy);
+        else if (tool === 'ellipse') g.ellipse((sx + p[0]) / 2, (sy + p[1]) / 2, Math.abs(p[0] - sx) / 2, Math.abs(p[1] - sy) / 2, 0, 0, Math.PI * 2);
+        g.stroke();
+      }
+      render();
+    } catch(err){ /* jsdom/старые браузеры: пропускаем кадр */ }
+  });
+
+  const endDraw = () => {
+    drawing = false;
+    const l = layers[active];
+    if (l) l.cv.getContext('2d').globalCompositeOperation = 'source-over';
+  };
+  view.addEventListener('pointerup', endDraw);
+  view.addEventListener('pointerleave', endDraw);
+
+  $$('.ph-tools [data-t]', body).forEach(b => b.onclick = () => {
+    tool = b.dataset.t;
+    $$('.ph-tools [data-t]', body).forEach(x => x.classList.toggle('on', x === b));
+  });
+  $$('.ph-swatches .acc-dot', body).forEach(d => d.onclick = () => {
+    color = d.dataset.c;
+    $$('.ph-swatches .acc-dot', body).forEach(x => x.classList.toggle('sel', x === d));
+  });
+  $$('.ph-filters .tbtn', body).forEach(b => b.onclick = () => {
+    const l = layers[active];
+    if (!l) return;
+    pushUndo();
+    try {
+      const tmp = document.createElement('canvas');
+      tmp.width = W; tmp.height = H;
+      const tg = tmp.getContext('2d');
+      tg.filter = b.dataset.f;
+      tg.drawImage(l.cv, 0, 0);
+      const g = l.cv.getContext('2d');
+      g.clearRect(0, 0, W, H);
+      g.drawImage(tmp, 0, 0);
+      render();
+    } catch(e){ Notify.push(t('app.store'), 'image', t('modal.error'), String(e && e.message || e)); }
+  });
+  $('[data-a=undo]', body).onclick = undo;
+  $('[data-a=redo]', body).onclick = redo;
+  $('[data-a=addL]', body).onclick = addLayer;
+  $('[data-a=delL]', body).onclick = () => {
+    if (layers.length > 1){
+      layers.splice(active, 1);
+      active = Math.max(0, active - 1);
+      renderLayers(); render();
+    }
+  };
+  $('[data-a=save]', body).onclick = () => {
+    render();
+    let data = '';
+    try { data = view.toDataURL('image/png'); } catch(e){ data = ''; }
+    const name = FS.uniqueName('/Изображения', t('ph.file'));
+    const target = FS.join('/Изображения', name);
+    FS.writeFile(target, data, 'file-img');
+    Notify.push(t('app.store'), 'image', t('pn.saved'), name);
+  };
+
+  addLayer();
+  addLayer();
+  active = 1;
+  renderLayers();
+  render();
+}
+
+/* ============================================================
+   ТЕТРИС (2D)
+   ============================================================ */
+function mountTetris(body, win){
+  const COLS = 10, ROWS = 20, CS = 18;
+  const COLORS = ['#ff7a1a', '#ff9433', '#e8641a', '#ffa24d', '#ffb066', '#c85a10', '#ffd08a'];
+  const SHAPES = [
+    [[1, 1, 1, 1]],
+    [[1, 1], [1, 1]],
+    [[0, 1, 0], [1, 1, 1]],
+    [[1, 0, 0], [1, 1, 1]],
+    [[0, 0, 1], [1, 1, 1]],
+    [[1, 1, 0], [0, 1, 1]],
+    [[0, 1, 1], [1, 1, 0]]
+  ];
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('tet.score')}: <b id="tet-score">0</b></span><span>${t('tet.lines')}: <b id="tet-lines">0</b></span><span>${t('fl.best')}: <b id="tet-best">${Store.data.bestTetris || 0}</b></span></div>
+    <canvas id="tet-cv" width="${COLS * CS}" height="${ROWS * CS}"></canvas>
+    <div class="gm-hint">${t('tet.hint')}</div>
+  </div>`;
+  const cv = $('#tet-cv', body), g = cv.getContext('2d');
+  let grid, cur, ci = 0, px = 0, py = 0, score = 0, lines = 0, over = false, timer = null, speed = 700;
+
+  const empty = () => Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  const collide = (sh, nx, ny) => {
+    for (let y = 0; y < sh.length; y++) for (let x = 0; x < sh[y].length; x++){
+      if (!sh[y][x]) continue;
+      const gx = nx + x, gy = ny + y;
+      if (gx < 0 || gx >= COLS || gy >= ROWS || (gy >= 0 && grid[gy][gx])) return true;
+    }
+    return false;
+  };
+
+  function spawn(){
+    ci = Math.floor(Math.random() * SHAPES.length);
+    cur = SHAPES[ci].map(r => r.slice());
+    px = Math.floor((COLS - cur[0].length) / 2);
+    py = 0;
+    if (collide(cur, px, py)) gameOver();
+  }
+
+  function lock(){
+    cur.forEach((row, y) => row.forEach((v, x) => { if (v && py + y >= 0) grid[py + y][px + x] = COLORS[ci]; }));
+    let cleared = 0;
+    grid = grid.filter(row => { if (row.every(c => c)){ cleared++; return false; } return true; });
+    while (grid.length < ROWS) grid.unshift(Array(COLS).fill(null));
+    if (cleared){
+      lines += cleared;
+      score += [0, 100, 300, 500, 800][Math.min(4, cleared)];
+      speed = Math.max(120, 700 - lines * 18);
+      restartTimer();
+    }
+    spawn();
+    updHud();
+  }
+
+  function gameOver(){
+    over = true;
+    if (timer) clearInterval(timer);
+    if (!Store.data.bestTetris || score > Store.data.bestTetris){
+      Store.set('bestTetris', score);
+      $('#tet-best', body).textContent = score;
+    }
+    Notify.push(appName(APPS.tetris), 'blocks', t('gm.over'), t('tet.score') + ': ' + score);
+  }
+
+  function tick(){
+    if (over) return;
+    if (!collide(cur, px, py + 1)) py++;
+    else lock();
+    draw();
+  }
+  function restartTimer(){
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, speed);
+  }
+
+  function draw(){
+    g.fillStyle = '#0d0d0d';
+    g.fillRect(0, 0, cv.width, cv.height);
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++){
+      if (grid[y][x]){ g.fillStyle = grid[y][x]; g.fillRect(x * CS + 1, y * CS + 1, CS - 2, CS - 2); }
+    }
+    if (cur) cur.forEach((row, y) => row.forEach((v, x) => {
+      if (v && py + y >= 0){ g.fillStyle = COLORS[ci]; g.fillRect((px + x) * CS + 1, (py + y) * CS + 1, CS - 2, CS - 2); }
+    }));
+    if (over){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, cv.width, cv.height);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('gm.over'), cv.width / 2, cv.height / 2);
+    }
+  }
+
+  function updHud(){
+    $('#tet-score', body).textContent = score;
+    $('#tet-lines', body).textContent = lines;
+  }
+
+  function start(){
+    grid = empty(); score = 0; lines = 0; speed = 700; over = false;
+    spawn(); restartTimer(); updHud(); draw();
+  }
+
+  win.keyHandler = e => {
+    if (over){ if (e.key === 'Enter') start(); return; }
+    if (['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', ' '].includes(e.key)) e.preventDefault();
+    if (e.key === 'ArrowLeft' && !collide(cur, px - 1, py)) px--;
+    if (e.key === 'ArrowRight' && !collide(cur, px + 1, py)) px++;
+    if (e.key === 'ArrowDown'){ if (!collide(cur, px, py + 1)){ py++; score++; } else lock(); }
+    if (e.key === 'ArrowUp'){
+      const rot = cur[0].map((_, i) => cur.map(r => r[i]).reverse());
+      if (!collide(rot, px, py)) cur = rot;
+    }
+    if (e.key === ' '){ while (!collide(cur, px, py + 1)){ py++; score += 2; } lock(); }
+    updHud(); draw();
+  };
+  win.onClose = () => { if (timer) clearInterval(timer); };
+  start();
+}
+
+/* ============================================================
+   АРКАНОИД (2D)
+   ============================================================ */
+function mountBreakout(body, win){
+  const W = 560, H = 380;
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('ar.score')}: <b id="ar-score">0</b></span><span>${t('ar.lives')}: <b id="ar-lives">3</b></span><span>${t('fl.best')}: <b id="ar-best">${Store.data.bestBreakout || 0}</b></span></div>
+    <canvas id="ar-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('ar.hint')}</div>
+  </div>`;
+  const cv = $('#ar-cv', body), g = cv.getContext('2d');
+  let px = W / 2 - 50, ball = null, score = 0, lives = 3, bricks = [], raf = 0, over = false;
+
+  function newBall(){ ball = { x: W / 2, y: H - 60, vx: 3.2, vy: -3.6 }; }
+  function build(){
+    bricks = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 10; c++)
+      bricks.push({ x: 12 + c * 54, y: 42 + r * 24, on: true, col: ['#ff7a1a', '#ff9433', '#e8641a', '#ffa24d', '#ffb066'][r] });
+  }
+
+  function draw(){
+    g.fillStyle = '#0d0d0d';
+    g.fillRect(0, 0, W, H);
+    bricks.forEach(b => { if (b.on){ g.fillStyle = b.col; g.fillRect(b.x, b.y, 50, 18); } });
+    g.fillStyle = '#ff7a1a';
+    g.fillRect(px, H - 26, 100, 10);
+    g.beginPath();
+    g.arc(ball.x, ball.y, 6, 0, Math.PI * 2);
+    g.fill();
+    if (over){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('gm.over'), W / 2, H / 2);
+    }
+  }
+
+  function endGame(){
+    over = true;
+    if (!Store.data.bestBreakout || score > Store.data.bestBreakout){
+      Store.set('bestBreakout', score);
+      $('#ar-best', body).textContent = score;
+    }
+    Notify.push(appName(APPS.breakout), 'gamepad', t('gm.over'), t('ar.score') + ': ' + score);
+  }
+
+  function step(){
+    if (over) return;
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+    if (ball.x < 6 || ball.x > W - 6) ball.vx *= -1;
+    if (ball.y < 6) ball.vy = Math.abs(ball.vy);
+    if (ball.vy > 0 && ball.y > H - 34 && ball.y < H - 18 && ball.x > px - 6 && ball.x < px + 106){
+      ball.vy = -Math.abs(ball.vy);
+      ball.vx += ((ball.x - (px + 50)) / 50) * 2;
+      ball.vx = Math.max(-6, Math.min(6, ball.vx));
+    }
+    if (ball.y > H + 10){
+      lives--;
+      $('#ar-lives', body).textContent = lives;
+      if (lives <= 0){ draw(); endGame(); return; }
+      newBall();
+    }
+    bricks.forEach(b => {
+      if (b.on && ball.x > b.x - 6 && ball.x < b.x + 56 && ball.y > b.y - 6 && ball.y < b.y + 24){
+        b.on = false;
+        score += 10;
+        $('#ar-score', body).textContent = score;
+        ball.vy *= -1;
+        Sound.click();
+      }
+    });
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    px = Math.max(0, Math.min(W - 100, (e.clientX - r.left) * (W / Math.max(1, r.width)) - 50));
+  });
+  win.keyHandler = e => {
+    if (e.key === 'ArrowLeft') px = Math.max(0, px - 30);
+    if (e.key === 'ArrowRight') px = Math.min(W - 100, px + 30);
+  };
+  win.onClose = () => cancelAnimationFrame(raf);
+  newBall();
+  build();
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
+/* ============================================================
+   ФЛАППИ-КЛАУДИК (2D)
+   ============================================================ */
+function mountFlappy(body, win){
+  const W = 420, H = 480, GAP = 150, PW = 60;
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('fl.score')}: <b id="fl-score">0</b></span><span>${t('fl.best')}: <b id="fl-best">${Store.data.bestFlappy || 0}</b></span></div>
+    <canvas id="fl-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('fl.hint')}</div>
+  </div>`;
+  const cv = $('#fl-cv', body), g = cv.getContext('2d');
+  let y = H / 2, v = 0, pipes = [], score = 0, dead = false, raf = 0, tick = 0;
+
+  function reset(){ y = H / 2; v = 0; pipes = []; score = 0; dead = false; tick = 0; $('#fl-score', body).textContent = 0; }
+  function flap(){ if (dead){ reset(); return; } v = -7.6; Sound.click(); }
+
+  function die(){
+    if (dead) return;
+    dead = true;
+    Sound.notify();
+    if (!Store.data.bestFlappy || score > Store.data.bestFlappy){
+      Store.set('bestFlappy', score);
+      $('#fl-best', body).textContent = score;
+    }
+  }
+
+  function draw(){
+    g.fillStyle = '#0d0d0d';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#e8641a';
+    pipes.forEach(p => { g.fillRect(p.x, 0, PW, p.top); g.fillRect(p.x, p.top + GAP, PW, H); });
+    /* Клаудик летит сквозь трубы */
+    g.fillStyle = '#ff9433';
+    g.beginPath();
+    g.arc(120, y - 6, 15, Math.PI, 0);
+    g.arc(104, y + 2, 10, Math.PI * .9, Math.PI * 1.9);
+    g.arc(136, y + 2, 10, Math.PI * 1.1, Math.PI * .1);
+    g.closePath();
+    g.fill();
+    if (dead){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('gm.over') + ' — ' + score, W / 2, H / 2);
+    }
+  }
+
+  function step(){
+    tick++;
+    if (!dead){
+      v += .45;
+      y += v;
+      if (tick % 110 === 0) pipes.push({ x: W + 40, top: 60 + Math.random() * (H - GAP - 180), passed: false });
+      pipes.forEach(p => { p.x -= 2.6; });
+      pipes = pipes.filter(p => p.x > -PW - 20);
+      pipes.forEach(p => {
+        if (!p.passed && p.x + PW < 102){ p.passed = true; score++; $('#fl-score', body).textContent = score; }
+        if (138 > p.x && 102 < p.x + PW && (y - 14 < p.top || y + 14 > p.top + GAP)) die();
+      });
+      if (y > H - 14 || y < -20) die();
+    }
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+
+  cv.addEventListener('pointerdown', flap);
+  win.keyHandler = e => { if (e.key === ' '){ e.preventDefault(); flap(); } };
+  win.onClose = () => cancelAnimationFrame(raf);
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
+/* ============================================================
+   ПАМЯТЬ (2D, пары иконок)
+   ============================================================ */
+function mountMemory(body, win){
+  const ICONS8 = ['cloud', 'globe', 'bell', 'brush', 'calc', 'folder', 'music', 'sun'];
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('mem.moves')}: <b id="mem-moves">0</b></span><span>${t('fl.best')}: <b id="mem-best">${Store.data.bestMemory || 0}</b></span></div>
+    <div class="mem-grid" id="mem-grid"></div>
+    <div class="gm-hint">${t('mem.hint')}</div>
+  </div>`;
+  const grid = $('#mem-grid', body);
+  let opened = [], moves = 0, lock = false;
+
+  function start(){
+    const deck = ICONS8.concat(ICONS8).sort(() => Math.random() - .5);
+    opened = []; moves = 0; lock = false;
+    $('#mem-moves', body).textContent = 0;
+    grid.innerHTML = '';
+    deck.forEach(ic => {
+      const c = el('div', 'mem-card', icon(ic));
+      c.onclick = () => flip(c, ic);
+      grid.appendChild(c);
+    });
+  }
+
+  function flip(c, ic){
+    if (lock || c.classList.contains('open') || c.classList.contains('done')) return;
+    c.classList.add('open');
+    Sound.click();
+    opened.push({ c, ic });
+    if (opened.length === 2){
+      moves++;
+      $('#mem-moves', body).textContent = moves;
+      if (opened[0].ic === opened[1].ic){
+        opened.forEach(o => o.c.classList.add('done'));
+        opened = [];
+        if ($$('.mem-card.done', grid).length === 16){
+          if (!Store.data.bestMemory || moves < Store.data.bestMemory){
+            Store.set('bestMemory', moves);
+            $('#mem-best', body).textContent = moves;
+          }
+          Notify.push(appName(APPS.memory), 'copy', t('mem.win'), t('mem.moves') + ': ' + moves);
+          Sound.notify();
+        }
+      } else {
+        lock = true;
+        setTimeout(() => {
+          opened.forEach(o => o.c.classList.remove('open'));
+          opened = [];
+          lock = false;
+        }, 650);
+      }
+    }
+  }
+  start();
+}
+
+/* ============================================================
+   ЛАБИРИНТ 3D (рейкастинг, как в классических шутерах)
+   ============================================================ */
+function mountMaze3d(body, win){
+  const W = 560, H = 380, FOV = Math.PI / 3;
+  const MAP = [
+    '################',
+    '#S.............#',
+    '#.###.#####.##.#',
+    '#.#.....#...#..#',
+    '#.#.###.#.#.#.##',
+    '#...#...#.#....#',
+    '#.###.###.####.#',
+    '#.....#...#....#',
+    '#####.###.####.#',
+    '#.....#.....#..#',
+    '#.#########.#.##',
+    '#.#.......#...##',
+    '#.#.#####.###..#',
+    '#...#...#.....E#',
+    '#.###.#.#####.##',
+    '################'
+  ];
+  const ORBS = [[3.5, 1.5], [11.5, 1.5], [3.5, 3.5], [9.5, 7.5], [5.5, 13.5]];
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('m3.orbs')}: <b id="m3-orbs">0</b>/${ORBS.length}</span><span>${t('m3.time')}: <b id="m3-time">0</b></span><span>${t('fl.best')}: <b>${Store.data.bestMaze ? Store.data.bestMaze + ' s' : '—'}</b></span></div>
+    <canvas id="m3-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('m3.hint')}</div>
+  </div>`;
+  const cv = $('#m3-cv', body), g = cv.getContext('2d');
+  const isWall = (x, y) => ((MAP[Math.floor(y)] || '')[Math.floor(x)] || '#') === '#';
+  let px = 1.5, py = 1.5, ang = 0, orbs = [], got = 0, t0 = Date.now(), keys = {}, raf = 0, won = false;
+
+  function reset(){
+    px = 1.5; py = 1.5; ang = 0; got = 0; t0 = Date.now(); won = false;
+    orbs = ORBS.map(o => ({ x: o[0], y: o[1], on: true }));
+  }
+
+  /* Маршевый луч: шагаем вперёд, пока не врежемся в стену */
+  function castRay(a){
+    const step = 0.02;
+    let d = 0, x = px, y = py, side = 0;
+    while (d < 20){
+      d += step;
+      x = px + Math.cos(a) * d;
+      y = py + Math.sin(a) * d;
+      if (isWall(x, y)){
+        side = Math.floor(y) !== Math.floor(y - Math.sin(a) * step) ? 1 : 0;
+        break;
+      }
+    }
+    return { d: Math.min(d, 20), side };
+  }
+
+  function draw(){
+    g.fillStyle = '#0d0d0d';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#141414';
+    g.fillRect(0, H / 2, W, H / 2);
+    const n = 240;
+    for (let i = 0; i < n; i++){
+      const a = ang - FOV / 2 + FOV * i / n;
+      const hit = castRay(a);
+      /* коррекция «рыбьего глаза» */
+      const dist = Math.max(.05, hit.d * Math.cos(a - ang));
+      const h = Math.min(H, H / dist);
+      const shade = Math.max(.22, 1 - hit.d / 13) * (hit.side ? .72 : 1);
+      g.fillStyle = 'rgb(' + Math.round(255 * shade) + ',' + Math.round(122 * shade) + ',' + Math.round(26 * shade) + ')';
+      g.fillRect(i * (W / n), (H - h) / 2, W / n + 1, h);
+    }
+    /* орбы — светящиеся сферы с проверкой перекрытия стенами */
+    orbs.forEach(o => {
+      if (!o.on) return;
+      const dx = o.x - px, dy = o.y - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < .01) return;
+      let ra = Math.atan2(dy, dx) - ang;
+      while (ra > Math.PI) ra -= Math.PI * 2;
+      while (ra < -Math.PI) ra += Math.PI * 2;
+      if (Math.abs(ra) > FOV / 2) return;
+      for (let st = .1; st < dist - .1; st += .05){
+        if (isWall(px + dx * st / dist, py + dy * st / dist)) return;
+      }
+      const sxp = (ra / FOV + .5) * W;
+      const r = Math.max(2, 26 / dist);
+      g.fillStyle = '#ffb066';
+      g.beginPath();
+      g.arc(sxp, H / 2, r, 0, Math.PI * 2);
+      g.fill();
+    });
+    if (won){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('m3.win'), W / 2, H / 2);
+    }
+  }
+
+  function step(){
+    if (!WM.wins.has(win.id)) return;
+    const sp = .06, rs = .045;
+    if (keys.KeyW || keys.ArrowUp){
+      const nx = px + Math.cos(ang) * sp, ny = py + Math.sin(ang) * sp;
+      if (!isWall(nx, py)) px = nx;
+      if (!isWall(px, ny)) py = ny;
+    }
+    if (keys.KeyS || keys.ArrowDown){
+      const nx = px - Math.cos(ang) * sp, ny = py - Math.sin(ang) * sp;
+      if (!isWall(nx, py)) px = nx;
+      if (!isWall(px, ny)) py = ny;
+    }
+    if (keys.KeyA || keys.ArrowLeft) ang -= rs;
+    if (keys.KeyD || keys.ArrowRight) ang += rs;
+    orbs.forEach(o => {
+      if (o.on && Math.hypot(o.x - px, o.y - py) < .5){
+        o.on = false;
+        got++;
+        $('#m3-orbs', body).textContent = got;
+        Sound.click();
+      }
+    });
+    $('#m3-time', body).textContent = Math.floor((Date.now() - t0) / 1000) + ' s';
+    if (!won && got === ORBS.length){
+      won = true;
+      const sec = Math.floor((Date.now() - t0) / 1000);
+      if (!Store.data.bestMaze || sec < Store.data.bestMaze) Store.set('bestMaze', sec);
+      Notify.push(appName(APPS.maze3d), 'cube', t('m3.win'), t('m3.time') + ': ' + sec);
+    }
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+
+  const kd = e => { keys[e.code] = true; };
+  const ku = e => { keys[e.code] = false; };
+  window.addEventListener('keydown', kd);
+  window.addEventListener('keyup', ku);
+  win.onClose = () => {
+    cancelAnimationFrame(raf);
+    window.removeEventListener('keydown', kd);
+    window.removeEventListener('keyup', ku);
+  };
+  reset();
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
 const STORE_CATALOG = [
   { id: 'explorer', cat: 'apps', desc_ru: 'Файлы, папки и Корзина системы.', desc_en: 'Files, folders and the system Trash.' },
   { id: 'notepad', cat: 'apps', desc_ru: 'Текстовый редактор с сохранением в файловую систему.', desc_en: 'Text editor that saves into the file system.' },
@@ -4466,7 +5609,14 @@ const STORE_CATALOG = [
   { id: 'game2048', cat: 'games', desc_ru: 'Классическая головоломка со сдвигом плиток.', desc_en: 'The classic tile-sliding puzzle.' },
   { id: 'mines', cat: 'games', desc_ru: 'Сапёр 9×9 с флажками и таймером.', desc_en: '9×9 minesweeper with flags and a timer.' },
   { id: 'snake', cat: 'games', desc_ru: 'Змейка на поле 20×20: еда, стены и рекорд.', desc_en: 'Snake on a 20×20 field: food, walls and a best score.', optional: true },
-  { id: 'fifteen', cat: 'games', desc_ru: 'Пятнашки 4×4: соберите числа по порядку.', desc_en: 'Fifteen puzzle 4×4: order the numbers.', optional: true }
+  { id: 'fifteen', cat: 'games', desc_ru: 'Пятнашки 4×4: соберите числа по порядку.', desc_en: 'Fifteen puzzle 4×4: order the numbers.', optional: true },
+  { id: 'ai', cat: 'apps', desc_ru: 'Клаудик ИИ — умный ассистент: открывает приложения, создаёт и ищет файлы, меняет обои, считает и шутит. Работает офлайн, без ключей.', desc_en: 'Claudik AI — smart assistant: opens apps, creates and finds files, changes wallpaper, calculates and jokes. Fully offline, no keys.', optional: true },
+  { id: 'photos', cat: 'apps', desc_ru: 'Ярнекс Фото — многослойный редактор: слои, фильтры, заливка, фигуры, история действий. Мощнее Кисти.', desc_en: 'Yarnex Photos — layered editor: layers, filters, fill, shapes, undo history. More powerful than Brush.', optional: true },
+  { id: 'tetris', cat: 'games', desc_ru: 'Классический Тетрис с ускорением, поворотами и рекордом.', desc_en: 'Classic Tetris with speed-up, rotation and a best score.', optional: true },
+  { id: 'breakout', cat: 'games', desc_ru: 'Арканоид: разбей все кирпичи, управляя платформой мышью или стрелками.', desc_en: 'Breakout: smash all bricks with a paddle controlled by mouse or arrows.', optional: true },
+  { id: 'flappy', cat: 'games', desc_ru: 'Флаппи Клаудик: проведите облако сквозь трубы одним кликом.', desc_en: 'Flappy Claudik: guide the cloud through pipes with a single click.', optional: true },
+  { id: 'memory', cat: 'games', desc_ru: 'Память: найдите все пары иконок за минимум ходов.', desc_en: 'Memory: find all icon pairs in as few moves as possible.', optional: true },
+  { id: 'maze3d', cat: 'games', desc_ru: 'Лабиринт 3D: сборите 5 орбов в настоящем трёхмерном лабиринте (рейкастинг).', desc_en: 'Maze 3D: collect 5 orbs in a true 3D raycast maze.', optional: true }
 ];
 
 function mountStore(body, win){
@@ -4703,7 +5853,14 @@ const appName = a => (LANG() === 'en' && a.nameEn) ? a.nameEn : a.name;
 function registerApp(id){
   const defs = {
     snake:   { name: 'Змейка',     nameEn: 'Snake',        icon: 'snake',  w: 480, h: 560, singleton: true, mount: mountSnake },
-    fifteen: { name: 'Пятнашки',   nameEn: 'Fifteen Puzzle', icon: 'puzzle', w: 420, h: 520, singleton: true, mount: mountFifteen }
+    fifteen: { name: 'Пятнашки',   nameEn: 'Fifteen Puzzle', icon: 'puzzle', w: 420, h: 520, singleton: true, mount: mountFifteen },
+    ai:      { name: 'Клаудик ИИ', nameEn: 'Claudik AI',   icon: 'sparkle', w: 520, h: 620, singleton: true, mount: mountAI },
+    photos:  { name: 'Ярнекс Фото', nameEn: 'Yarnex Photos', icon: 'layers', w: 980, h: 640, singleton: true, mount: mountPhotos },
+    tetris:  { name: 'Тетрис',     nameEn: 'Tetris',       icon: 'blocks',  w: 420, h: 640, singleton: true, mount: mountTetris },
+    breakout:{ name: 'Арканоид',   nameEn: 'Breakout',     icon: 'gamepad', w: 620, h: 520, singleton: true, mount: mountBreakout },
+    flappy:  { name: 'Флаппи Клаудик', nameEn: 'Flappy Claudik', icon: 'cloud', w: 480, h: 560, singleton: true, mount: mountFlappy },
+    memory:  { name: 'Память',     nameEn: 'Memory',       icon: 'copy',    w: 520, h: 560, singleton: true, mount: mountMemory },
+    maze3d:  { name: 'Лабиринт 3D', nameEn: 'Maze 3D',     icon: 'cube',    w: 720, h: 520, singleton: true, mount: mountMaze3d }
   };
   if (defs[id] && !APPS[id]) APPS[id] = defs[id];
 }
@@ -4827,6 +5984,10 @@ const Boot = {
       /* Файловая система + реакция рабочего стола на её изменения */
       FS.init();
       FS.on(debounce(() => Desktop.render(), 80));
+      if (FS.corrupted){
+        FS.corrupted = false;
+        Modal.open({ title: t('modal.error'), body: t('fs.repaired'), ic: 'info' });
+      }
 
       Desktop.render();
       Desktop.bindSelection();
