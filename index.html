@@ -3768,7 +3768,7 @@ const Boot = {
     const sh = $('#shutdown');
     sh.classList.remove('on');
     const boot = $('#boot');
-    boot.classList.remove('done');
+    boot.classList.remove('gone');
     boot.hidden = false;
 
     const fill = $('#boot-fill');
@@ -3784,23 +3784,36 @@ const Boot = {
     let step = 0;
     msg.textContent = steps[0];
 
+    /* Быстрая загрузка: 1.5 с; клик/клавиша — пропустить ожидание */
     const t0 = performance.now();
-    const DUR = 2600;
+    const DUR = 1500;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      fill.style.width = '100%';
+      boot.classList.add('gone');
+      boot.removeEventListener('pointerdown', finish);
+      window.removeEventListener('keydown', finish);
+      setTimeout(() => {
+        boot.hidden = true;
+        this.running = false;
+        this.showLock();
+      }, 450);
+    };
     const anim = () => {
+      if (finished) return;
       const p = Math.min(1, (performance.now() - t0) / DUR);
       fill.style.width = Math.round(p * 100) + '%';
       const want = Math.min(steps.length - 1, Math.floor(p * steps.length));
       if (want !== step){ step = want; msg.textContent = steps[step]; }
       if (p < 1){ requestAnimationFrame(anim); return; }
       /* Плавный уход экрана загрузки → экран блокировки */
-      boot.classList.add('done');
-      setTimeout(() => {
-        boot.hidden = true;
-        this.running = false;
-        this.showLock();
-      }, 650);
+      finish();
     };
     requestAnimationFrame(anim);
+    boot.addEventListener('pointerdown', finish);
+    window.addEventListener('keydown', finish);
   },
 
   /* Экран блокировки: время, аватар, подсказка пароля */
@@ -3813,7 +3826,7 @@ const Boot = {
     $('#lock-pass').value = '';
     $('#lock-err').textContent = '';
     System.tick();
-    setTimeout(() => $('#lock-pass').focus(), 350);
+    setTimeout(() => $('#lock-pass').focus(), 250);
   },
 
   /* Вход: пустой пароль или «yarnex» — принимаются, иначе ошибка */
