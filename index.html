@@ -708,6 +708,96 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   #toasts{width:calc(100vw - 28px)}
 }
 </style>
+
+<style>
+/* ============================================================
+   ДОПОЛНЕНИЯ 2: Пуск v2 (центрированный), Стор, игры, светлая тема,
+   ночной свет, переключатели эффектов, локализация
+   ============================================================ */
+
+/* ---------- Пуск v2: центрированная панель, как в других ОС ---------- */
+#start-menu{left:50%;transform:translateX(-50%) translateY(16px) scale(.98);width:580px;
+  max-width:calc(100vw - 24px);bottom:calc(var(--tb-h) + 12px);border-radius:16px}
+#start-menu.open{transform:translateX(-50%) translateY(0) scale(1)}
+.sm-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px}
+.sm-head h4{font-size:13px;font-weight:600;color:var(--text)}
+.sm-head button{font-size:12px;color:var(--accent-2);padding:4px 10px;border-radius:8px}
+.sm-head button:hover{background:var(--accent-dim)}
+.sm-search{margin:8px 16px 4px}
+.sm-grid{grid-template-columns:repeat(6,1fr);gap:2px;padding:6px 10px}
+.sm-app{padding:10px 2px 8px;border-radius:10px}
+.sm-app span{font-size:11px}
+.sm-all{padding:2px 14px 10px;max-height:320px;overflow-y:auto}
+.sm-all-row{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.sm-all-row:hover{background:var(--panel-light)}
+.sm-all-row .icon{color:var(--accent-2)}
+.sm-all-row span{font-size:13px}
+.sm-cat{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:6px 18px 2px}
+
+/* ---------- Стор ---------- */
+.store{display:flex;flex-direction:column;height:100%}
+.st-hero{margin:14px 16px 0;padding:18px 20px;border-radius:14px;border:1px solid var(--accent-line);
+  background:linear-gradient(120deg,rgba(255,122,26,.16),rgba(255,122,26,.04));display:flex;align-items:center;gap:16px}
+.st-hero .icon{width:38px;height:38px;color:var(--accent)}
+.st-hero h2{font-size:17px;font-weight:600}
+.st-hero p{font-size:12px;color:var(--muted)}
+.st-tabs{display:flex;gap:6px;padding:12px 16px 4px;flex-wrap:wrap}
+.st-tab{padding:6px 14px;border-radius:99px;font-size:12.5px;color:var(--muted);border:1px solid var(--stroke)}
+.st-tab.on{color:var(--accent-2);border-color:var(--accent-line);background:var(--accent-dim)}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:10px 16px 16px;overflow-y:auto}
+.st-card{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;border:1px solid var(--stroke);background:var(--panel-light);transition:border-color .2s}
+.st-card:hover{border-color:var(--accent-line)}
+.st-card .top{display:flex;align-items:center;gap:10px}
+.st-card .top .icon{width:30px;height:30px;color:var(--accent)}
+.st-card b{font-size:13.5px}
+.st-card p{font-size:11.5px;color:var(--muted);flex:1;line-height:1.5}
+.st-card .row{display:flex;align-items:center;justify-content:space-between}
+.st-badge{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tbtn.sm{padding:6px 14px;font-size:12px}
+
+/* ---------- Змейка ---------- */
+.snk-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;height:100%;justify-content:center}
+.snk-canvas{border-radius:12px;border:1px solid var(--stroke);background:#0d0d0d}
+.snk-bar{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.snk-bar b{color:var(--accent-2)}
+
+/* ---------- Пятнашки ---------- */
+.fift-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px;height:100%;justify-content:center}
+.fift-grid{display:grid;grid-template-columns:repeat(4,64px);gap:6px;padding:10px;border-radius:14px;border:1px solid var(--stroke);background:var(--panel-light)}
+.fift-cell{width:64px;height:64px;border-radius:10px;background:#1e1e1e;border:1px solid var(--stroke);
+  display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:var(--text);cursor:pointer;transition:transform .15s,background .2s}
+.fift-cell:hover{background:#262626}
+.fift-cell.empty{background:transparent;border:none;cursor:default}
+
+/* ---------- Светлая облачная тема ---------- */
+body.light{--bg:#e9e6e1;--panel:rgba(252,251,249,.8);--panel-solid:#f6f4f1;--panel-light:rgba(255,255,255,.65);
+  --stroke:rgba(20,15,8,.12);--stroke-soft:rgba(20,15,8,.07);--text:#241d15;--muted:#7a7268;
+  --shadow-win:0 24px 60px rgba(60,40,20,.25),0 4px 16px rgba(60,40,20,.15);--shadow-pop:0 16px 44px rgba(60,40,20,.22)}
+body.light #wallpaper{filter:none}
+body.light .win,body.light .pop,body.light #start-menu,body.light #notif-center,body.light #taskbar,body.light .modal-card{color:var(--text)}
+body.light .lock-blur{background:rgba(240,238,234,.4)}
+
+/* ---------- Отключение эффектов/анимаций ---------- */
+body.no-effects .win,body.no-effects .pop,body.no-effects #start-menu,body.no-effects #notif-center,
+body.no-effects #taskbar,body.no-effects .modal-card,body.no-effects .ctx,body.no-effects .widget{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.no-effects .win{background:var(--panel-solid)}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!important;animation:none!important}
+
+/* ---------- Ночной свет ---------- */
+#nightlight{position:fixed;inset:0;z-index:950;pointer-events:none;background:#ff9a3c;opacity:0;transition:opacity .6s}
+
+/* ---------- Поповер языка ---------- */
+.lang-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+.lang-item:hover{background:var(--panel-light)}
+.lang-item.sel{color:var(--accent-2)}
+.lang-item .icon{width:15px;height:15px}
+
+/* ---------- Курсоры ссылок браузера ---------- */
+.br-page a,.br-page .sr-item,.br-page .news-item{cursor:pointer}
+.br-page a{color:var(--accent-2)}
+.br-page a:hover{text-decoration:underline}
+.ibtn:disabled{opacity:.35;cursor:default}
+</style>
 </head>
 <body>
 
@@ -777,6 +867,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9.5 20h5M12 16.5V20"/></symbol>
 <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5 8 8M18.5 5.5 16 8M5.5 18.5 8 16M18.5 18.5 16 16"/></symbol>
 <symbol id="i-ram" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="1.5"/><path d="M7 17v2.5M12 17v2.5M17 17v2.5M7.5 11h9"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 8.5h15l-1.2 11a1.8 1.8 0 0 1-1.8 1.6H7.5a1.8 1.8 0 0 1-1.8-1.6l-1.2-11Z"/><path d="M8.5 11V6.8a3.5 3.5 0 0 1 7 0V11"/></symbol>
+<symbol id="i-snake" viewBox="0 0 24 24"><path d="M4 18h9a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/><circle cx="19" cy="6" r="1" fill="currentColor" stroke="none"/><path d="M17.5 4.5 19 6l-1.5 1.5"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8 8 0 0 1 10.5 4 8 8 0 1 0 20 13.5Z"/></symbol>
 </defs>
 </svg>
 
@@ -785,7 +879,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   <div class="boot-logo">
     <svg class="boot-cloud" viewBox="0 0 24 24"><use href="#i-cloud" style="color:#ff7a1a"/></svg>
     <div class="boot-name">ЯРНЕ<b>КС</b></div>
-    <div class="boot-ver">версия 1.0 · облачная сборка</div>
+    <div class="boot-ver" id="boot-ver">версия 1.0 · облачная сборка</div>
   </div>
   <div class="boot-bar"><i id="boot-fill"></i></div>
   <div class="boot-msg" id="boot-msg">Инициализация ядра Ярнекс</div>
@@ -808,10 +902,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <div class="lock-avatar" id="lock-avatar"></div>
     <div class="lock-user" id="lock-user">Пользователь</div>
     <form class="lock-pass" id="lock-form">
-      <input type="password" id="lock-pass" placeholder="Пароль" autocomplete="off">
+      <input type="password" id="lock-pass" placeholder="Пароль" autocomplete="off" aria-label="Пароль">
       <button class="lock-go" type="submit" title="Войти"><svg class="icon" style="width:16px;height:16px"><use href="#i-chevR"/></svg></button>
     </form>
-    <div class="lock-hint">Пароль по умолчанию: <b>yarnex</b> — или просто нажмите Enter</div>
+    <div class="lock-hint" id="lock-hint">Пароль по умолчанию: <b>yarnex</b> — или просто нажмите Enter</div>
     <div class="lock-err" id="lock-err"></div>
   </div>
   <div class="lock-power">
@@ -831,20 +925,20 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
   <div id="widgets">
     <div class="widget w-clock">
-      <h4>Время</h4>
+      <h4 id="w-clock-h">Время</h4>
       <div class="t" id="w-clock-t">00:00</div>
       <div class="d" id="w-clock-d"></div>
     </div>
     <div class="widget w-load">
-      <h4>Загруженность системы</h4>
-      <div class="row"><span>Процессор</span><span id="w-cpu-v">0%</span></div>
+      <h4 id="w-load-h">Загруженность системы</h4>
+      <div class="row"><span id="w-cpu-l">Процессор</span><span id="w-cpu-v">0%</span></div>
       <div class="bar"><i id="w-cpu"></i></div>
-      <div class="row"><span>Память</span><span id="w-ram-v">0%</span></div>
+      <div class="row"><span id="w-ram-l">Память</span><span id="w-ram-v">0%</span></div>
       <div class="bar"><i id="w-ram"></i></div>
     </div>
     <div class="widget w-weather">
       <svg class="ic" viewBox="0 0 24 24"><use href="#i-weather"/></svg>
-      <div><div class="deg" id="w-w-deg">−3°</div><div class="city">Облачный Город</div></div>
+      <div><div class="deg" id="w-w-deg">−3°</div><div class="city" id="w-w-city">Облачный Город</div></div>
     </div>
   </div>
 
@@ -878,6 +972,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 </div>
 
 <div id="brightness"></div>
+<div id="nightlight"></div>
 <script>
 'use strict';
 /* ============================================================
@@ -892,12 +987,19 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 const icon = (name, style) => `<svg class="icon" viewBox="0 0 24 24"${style ? ` style="${style}"` : ''}><use href="#i-${name}"/></svg>`;
 const pad = n => String(n).padStart(2, '0');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const fmtTime = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+/* Формат времени учитывает настройку 24ч/12ч (Параметры → Система) */
+const fmtTime = d => {
+  if (Store.data && Store.data.timeFmt === '12'){
+    const h = d.getHours() % 12 || 12;
+    return h + ':' + pad(d.getMinutes()) + ' ' + (d.getHours() < 12 ? 'AM' : 'PM');
+  }
+  return pad(d.getHours()) + ':' + pad(d.getMinutes());
+};
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const MONTHS_RU_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const DAYS_RU = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
-const fmtDate = d => `${d.getDate()} ${MONTHS_RU_GEN[d.getMonth()]} ${d.getFullYear()} г.`;
+const fmtDate = d => `${d.getDate()} ${monthGen(d.getMonth())} ${d.getFullYear()} ${LANG() === 'en' ? '' : 'г.'}`;
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 /* ---------- Хранилище состояния (localStorage) ---------- */
@@ -916,6 +1018,13 @@ const Store = {
       net: 'Облако-5G',
       widgets: true,
       dnd: false,
+      theme: 'dark',
+      effects: true,
+      anims: true,
+      nightlight: 0,
+      timeFmt: '24',
+      showIcons: true,
+      sndNotif: true,
       best2048: 0,
       iconPos: {},
       notes: [
@@ -1245,7 +1354,7 @@ const Notify = {
     this.list.unshift(item);
     if (this.list.length > 40) this.list.pop();
     this.renderCenter();
-    if (!Store.data.dnd){
+    if (!Store.data.dnd && Store.data.sndNotif !== false){
       Sound.notify();
       const toast = el('div', 'toast',
         `${icon(ic)}<div><b>${esc(title)}</b><p>${esc(text)}</p></div>`);
@@ -1261,16 +1370,16 @@ const Notify = {
     if (!nc) return;
     const dnd = Store.data.dnd;
     nc.innerHTML = `
-      <div class="nc-head"><b>Центр уведомлений</b>
+      <div class="nc-head"><b>${t('nc.title')}</b>
         <div class="nc-actions">
-          <button class="ibtn" id="nc-clear" title="Очистить всё">${icon('trash')}</button>
+          <button class="ibtn" id="nc-clear" title="${t('nc.clear')}">${icon('trash')}</button>
         </div></div>
       <div class="nc-list">${this.list.length ? this.list.map(n => `
-        <div class="nc-item">${icon(n.ic)}<div><b>${esc(n.title)}</b><p>${esc(n.text)}</p><time>${new Date(n.time).toLocaleTimeString('ru-RU', {hour:'2-digit',minute:'2-digit'})}</time></div></div>`).join('')
-        : `<div class="nc-empty">Пока тихо. Уведомления появятся здесь.</div>`}</div>
+        <div class="nc-item">${icon(n.ic)}<div><b>${esc(n.title)}</b><p>${esc(n.text)}</p><time>${fmtTime(new Date(n.time))}</time></div></div>`).join('')
+        : `<div class="nc-empty">${t('nc.empty')}</div>`}</div>
       <div class="nc-foot">
-        <div class="dnd ${dnd ? 'on' : ''}" id="nc-dnd"><div class="sw"></div>Не беспокоить</div>
-        <span style="font-size:11px;color:var(--muted)">${this.list.length} шт.</span>
+        <div class="dnd ${dnd ? 'on' : ''}" id="nc-dnd"><div class="sw"></div>${t('nc.dnd')}</div>
+        <span style="font-size:11px;color:var(--muted)">${t('nc.count').replace('{n}', this.list.length)}</span>
       </div>`;
     $('#nc-clear').onclick = () => { this.list = []; this.renderCenter(); };
     $('#nc-dnd').onclick = e => { Store.set('dnd', !Store.data.dnd); this.renderCenter(); e.stopPropagation(); };
@@ -1288,7 +1397,7 @@ const Notify = {
    МОДАЛЬНЫЕ ОКНА системы (вместо confirm/prompt/alert)
    ============================================================ */
 const Modal = {
-  open({ title, ic = 'info', body = '', buttons = [{ label: 'ОК', cls: 'primary', value: true }] }){
+  open({ title, ic = 'info', body = '', buttons = [{ label: t('modal.ok'), cls: 'primary', value: true }] }){
     return new Promise(resolve => {
       const root = $('#modal-root');
       const finish = v => { root.classList.remove('open'); root.innerHTML = ''; resolve(v); };
@@ -1319,8 +1428,8 @@ const Modal = {
       title, ic: 'pencil',
       body: `<div style="margin-bottom:4px">${esc(label)}</div><input type="text" id="modal-input" value="${esc(value)}">`,
       buttons: [
-        { label: 'Отмена', value: null },
-        { label: 'ОК', cls: 'primary', value: true,
+        { label: t('modal.cancel'), value: null },
+        { label: t('modal.ok'), cls: 'primary', value: true,
           onClick(m){ const v = $('#modal-input', m).value.trim(); if (!v) return false; result = v; } }
       ]
     }).then(() => result);
@@ -1328,7 +1437,7 @@ const Modal = {
   confirm(title, text, danger = true){
     return this.open({
       title, ic: danger ? 'trash' : 'info', body: esc(text),
-      buttons: [{ label: 'Отмена', value: false }, { label: danger ? 'Удалить' : 'ОК', cls: danger ? 'danger' : 'primary', value: true }]
+      buttons: [{ label: t('modal.cancel'), value: false }, { label: danger ? t('modal.delete') : t('modal.ok'), cls: danger ? 'danger' : 'primary', value: true }]
     });
   }
 };
@@ -1423,10 +1532,10 @@ const WM = {
     e.innerHTML = `
       <div class="win-title">
         ${icon(app.icon)}
-        <b>${esc(app.name)}</b>
+        <b>${esc(appName(app))}</b>
         <div class="win-ctrl">
-          <button class="wc-min" title="Свернуть">${icon('minus')}</button>
-          <button class="wc-max" title="Развернуть">${icon('max')}</button>
+          <button class="wc-min" title="${t('tb.minimize')}">${icon('minus')}</button>
+          <button class="wc-max" title="${t('tb.maximize')}">${icon('max')}</button>
           <button class="wc-close" title="Закрыть">${icon('x')}</button>
         </div>
       </div>
@@ -1681,11 +1790,12 @@ const Desktop = {
   /* Иконки: ярлыки приложений + содержимое папки «Рабочий стол» */
   entries(){
     const out = [
-      { key: 'app:explorer', name: 'Проводник', ic: 'folder', open: () => WM.open('explorer') },
-      { key: 'app:terminal', name: 'Терминал', ic: 'terminal', open: () => WM.open('terminal') },
-      { key: 'app:browser', name: 'Обозреватель', ic: 'globe', open: () => WM.open('browser') },
-      { key: 'app:music', name: 'Музыка', ic: 'music', open: () => WM.open('music') },
-      { key: 'trash', name: 'Корзина', ic: 'trash', open: () => WM.open('explorer', { path: TRASH_DIR }) }
+      { key: 'app:explorer', name: appName(APPS.explorer), ic: 'folder', open: () => WM.open('explorer') },
+      { key: 'app:store', name: appName(APPS.store), ic: 'store', open: () => WM.open('store') },
+      { key: 'app:terminal', name: appName(APPS.terminal), ic: 'terminal', open: () => WM.open('terminal') },
+      { key: 'app:browser', name: appName(APPS.browser), ic: 'globe', open: () => WM.open('browser') },
+      { key: 'app:music', name: appName(APPS.music), ic: 'music', open: () => WM.open('music') },
+      { key: 'trash', name: t('app.trash'), ic: 'trash', open: () => WM.open('explorer', { path: TRASH_DIR }) }
     ];
     FS.list(DESKTOP_DIR).forEach(f => out.push({
       key: 'fs:' + f.path, name: f.name,
@@ -1722,49 +1832,74 @@ const Desktop = {
       d.style.left = pos.x + 'px'; d.style.top = pos.y + 'px';
       d.dataset.key = en.key;
 
+      /* Перетаскивание: одиночной иконки или всей выделенной группы,
+         с бросанием группы в папку — как в настоящей ОС */
       d.addEventListener('pointerdown', e => {
         if (e.button === 2) return;
         if (!this.selKeys.has(en.key)){
           if (!e.ctrlKey){ $$('.dicon').forEach(x => x.classList.remove('sel')); this.selKeys.clear(); }
           d.classList.add('sel'); this.selKeys.add(en.key);
         }
-        /* перетаскивание иконки */
+        const dragEls = $$('.dicon.sel');
+        const start = new Map(dragEls.map(x => [x, { x: parseFloat(x.style.left), y: parseFloat(x.style.top) }]));
         let moved = false;
         const sx = e.clientX, sy = e.clientY;
-        const ox = parseFloat(d.style.left), oy = parseFloat(d.style.top);
-        d.setPointerCapture(e.pointerId);
         const mv = ev => {
           const dx = ev.clientX - sx, dy = ev.clientY - sy;
           if (!moved && Math.hypot(dx, dy) < 5) return;
           moved = true;
-          d.style.left = clamp(ox + dx, 0, deskW() - 96) + 'px';
-          d.style.top = clamp(oy + dy, 0, deskH() - 100) + 'px';
+          dragEls.forEach(x => {
+            const o = start.get(x);
+            x.style.left = clamp(o.x + dx, 0, deskW() - 96) + 'px';
+            x.style.top = clamp(o.y + dy, 0, deskH() - 100) + 'px';
+          });
         };
         const up = ev => {
-          d.releasePointerCapture(e.pointerId);
-          d.removeEventListener('pointermove', mv);
-          d.removeEventListener('pointerup', up);
-          if (moved){
-            const newPos = { ...positions, [en.key]: { x: parseFloat(d.style.left), y: parseFloat(d.style.top) } };
-            Store.set('iconPos', newPos);
+          window.removeEventListener('pointermove', mv);
+          window.removeEventListener('pointerup', up);
+          if (!moved) return;
+          /* Бросок в папку: переносим все файловые элементы группы */
+          const under = document.elementFromPoint(ev.clientX, ev.clientY);
+          const target = under && under.closest ? under.closest('.dicon') : null;
+          if (target && !dragEls.includes(target)){
+            const tEn = this.entries().find(x => x.key === target.dataset.key);
+            if (tEn && tEn.isDir){
+              let movedCount = 0;
+              this.entries().forEach(x => {
+                if (!this.selKeys.has(x.key) || !x.path || x.key === tEn.key) return;
+                if (FS.move(x.path, FS.join(tEn.path, FS.baseName(x.path)))){
+                  delete positions[x.key]; movedCount++;
+                }
+              });
+              if (movedCount){
+                this.selKeys.clear();
+                Store.set('iconPos', positions);
+                this.render();
+                return;
+              }
+            }
           }
+          /* Обычное перемещение: сохраняем позиции всей группы */
+          const newPos = { ...Store.data.iconPos };
+          dragEls.forEach(x => { newPos[x.dataset.key] = { x: parseFloat(x.style.left), y: parseFloat(x.style.top) }; });
+          Store.set('iconPos', newPos);
         };
-        d.addEventListener('pointermove', mv);
-        d.addEventListener('pointerup', up);
+        window.addEventListener('pointermove', mv);
+        window.addEventListener('pointerup', up);
       });
       d.addEventListener('dblclick', () => en.open());
       d.addEventListener('contextmenu', e => {
         e.preventDefault(); e.stopPropagation();
         this.selKeys.clear(); $$('.dicon').forEach(x => x.classList.remove('sel'));
         d.classList.add('sel'); this.selKeys.add(en.key);
-        const items = [{ label: 'Открыть', ic: 'openfold', fn: en.open }];
+        const items = [{ label: t('ctx.open'), ic: 'openfold', fn: en.open }];
         if (en.path){
-          items.push({ label: 'Переименовать', ic: 'pencil', fn: async () => {
-            const nn = await Modal.prompt('Переименовать', 'Новое имя', en.name);
-            if (nn && !FS.rename(en.path, nn)) Modal.open({ title: 'Ошибка', body: 'Такое имя уже занято в этой папке.' });
+          items.push({ label: t('ctx.rename'), ic: 'pencil', fn: async () => {
+            const nn = await Modal.prompt(t('ctx.rename'), t('modal.newName'), en.name);
+            if (nn && !FS.rename(en.path, nn)) Modal.open({ title: t('modal.error'), body: t('modal.nameTaken') });
           }});
-          items.push({ label: 'Удалить', ic: 'trash', danger: true, fn: async () => {
-            if (await Modal.confirm('Удалить в корзину', `«${en.name}» будет перемещён в Корзину.`)) FS.remove(en.path);
+          items.push({ label: t('ctx.delete'), ic: 'trash', danger: true, fn: async () => {
+            if (await Modal.confirm(t('modal.trashTitle'), t('modal.trashBody').replace('{n}', en.name))) FS.remove(en.path);
           }});
         }
         Ctx.open(e.clientX, e.clientY, items);
@@ -1782,10 +1917,13 @@ const Desktop = {
       if (e.button !== 0) return;
       $$('.dicon').forEach(x => x.classList.remove('sel')); this.selKeys.clear();
       const sx = e.clientX, sy = e.clientY;
-      box.style.display = 'block';
+      /* Сброс прошлой рамки: прячем и обнуляем до первого движения,
+         иначе при следующем зажатии мелькает старый прямоугольник */
+      Object.assign(box.style, { left: sx + 'px', top: sy + 'px', width: '0px', height: '0px', display: 'none' });
       const mv = ev => {
         const x = Math.min(sx, ev.clientX), y = Math.min(sy, ev.clientY);
         const w = Math.abs(ev.clientX - sx), h = Math.abs(ev.clientY - sy);
+        box.style.display = 'block';
         Object.assign(box.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
         $$('.dicon').forEach(icn => {
           const r = icn.getBoundingClientRect();
@@ -1797,6 +1935,9 @@ const Desktop = {
         box.style.display = 'none';
         desk.removeEventListener('pointermove', mv);
         desk.removeEventListener('pointerup', up);
+        /* Синхронизируем набор выделения с видимыми классами */
+        this.selKeys.clear();
+        $$('.dicon.sel').forEach(x => this.selKeys.add(x.dataset.key));
       };
       desk.addEventListener('pointermove', mv);
       desk.addEventListener('pointerup', up);
@@ -1805,28 +1946,30 @@ const Desktop = {
       if (e.target !== desk && e.target !== $('#icons')) return;
       e.preventDefault();
       Ctx.open(e.clientX, e.clientY, [
-        { label: 'Обновить', ic: 'refresh', fn: () => this.render() },
+        { label: t('ctx.refresh'), ic: 'refresh', fn: () => this.render() },
         'sep',
-        { label: 'Новая папка', ic: 'folder', fn: async () => {
-          const name = await Modal.prompt('Новая папка', 'Имя папки', 'Новая папка');
+        { label: t('ctx.newFolder'), ic: 'folder', fn: async () => {
+          const name = await Modal.prompt(t('ctx.newFolder'), t('modal.folderName'), t('ctx.newFolder'));
           if (name) FS.mkdir(FS.join(DESKTOP_DIR, FS.uniqueName(DESKTOP_DIR, name)));
         }},
-        { label: 'Новый текстовый файл', ic: 'file-text', fn: async () => {
-          const name = await Modal.prompt('Новый текстовый файл', 'Имя файла', 'Новый файл.txt');
+        { label: t('ctx.newFile'), ic: 'file-text', fn: async () => {
+          const name = await Modal.prompt(t('ctx.newFile'), t('modal.fileName'), t('ctx.newFileName'));
           if (name){
             const fname = /\.\w+$/.test(name) ? name : name + '.txt';
             FS.writeFile(FS.join(DESKTOP_DIR, FS.uniqueName(DESKTOP_DIR, fname)), '');
           }
         }},
         'sep',
-        { label: 'Сменить обои', ic: 'image', fn: () => {
+        { label: t('ctx.changeWallpaper'), ic: 'image', fn: () => {
           const i = WALLPAPERS.findIndex(w => w.id === Store.data.wallpaper);
           applyWallpaper(WALLPAPERS[(i + 1) % WALLPAPERS.length].id);
         }},
-        { label: 'Упорядочить иконки', ic: 'grid', fn: () => { Store.set('iconPos', {}); this.render(); } },
+        { label: t('ctx.arrange'), ic: 'grid', fn: () => { Store.set('iconPos', {}); this.render(); } },
         'sep',
-        { label: 'Персонализация', ic: 'brush', fn: () => WM.open('settings', { section: 'personal' }) },
-        { label: 'Диспетчер задач', ic: 'chart', fn: () => WM.open('taskmgr') }
+        { label: t('app.store'), ic: 'store', fn: () => WM.open('store') },
+        { label: t('ctx.personalize'), ic: 'brush', fn: () => WM.open('settings', { section: 'personal' }) },
+        { label: t('ctx.taskmgr'), ic: 'chart', fn: () => WM.open('taskmgr') },
+        { label: t('ctx.properties'), ic: 'info', fn: () => WM.open('settings', { section: 'about' }) }
       ]);
     });
   }
@@ -1841,7 +1984,7 @@ const Taskbar = {
     box.innerHTML = '';
     WM.wins.forEach(w => {
       const b = el('button', 'tb-win' + (w.id === WM.activeId ? ' active' : '') + (w.minned ? ' minned' : ''),
-        `${icon(w.app.icon)}<span>${esc(w.app.name)}</span>`);
+        `${icon(w.app.icon)}<span>${esc(appName(w.app))}</span>`);
       b.dataset.id = w.id;
       b.onclick = () => {
         if (w.minned) { WM.restore(w); WM.focus(w); }
@@ -1851,42 +1994,59 @@ const Taskbar = {
       b.oncontextmenu = e => {
         e.preventDefault();
         Ctx.open(e.clientX, e.clientY, [
-          { label: 'Развернуть', ic: 'max', fn: () => { WM.restore(w); WM.applyMax(w, true); WM.focus(w); } },
-          { label: 'Свернуть', ic: 'minus', fn: () => WM.minimize(w) },
+          { label: t('tb.maximize'), ic: 'max', fn: () => { WM.restore(w); WM.applyMax(w, true); WM.focus(w); } },
+          { label: t('tb.minimize'), ic: 'minus', fn: () => WM.minimize(w) },
           'sep',
-          { label: 'Закрыть окно', ic: 'x', danger: true, fn: () => WM.close(w) }
+          { label: t('tb.close'), ic: 'x', danger: true, fn: () => WM.close(w) }
         ]);
       };
       box.appendChild(b);
     });
   },
 
-  /* Меню «Пуск» со мгновенным поиском по приложениям и файлам */
+  /* Меню «Пуск»: центрированная панель с поиском, закреплёнными,
+     полным списком приложений и нижней панелью пользователя */
   buildStart(){
     const sm = $('#start-menu');
-    const pinned = ['explorer', 'notepad', 'terminal', 'browser', 'music', 'paint', 'calc', 'clock', 'notes'];
+    const pinned = ['explorer', 'store', 'browser', 'notepad', 'terminal', 'music', 'paint', 'calc', 'clock', 'notes', 'settings', 'game2048'];
     sm.innerHTML = `
-      <div class="sm-search">${icon('search')}<input type="text" id="sm-q" placeholder="Поиск приложений и файлов"></div>
-      <div class="sm-section" id="sm-sec-apps">Приложения</div>
+      <div class="sm-search">${icon('search')}<input type="text" id="sm-q" placeholder="${t('start.searchPh')}"></div>
+      <div class="sm-head"><h4 id="sm-sec-apps">${t('start.pinned')}</h4><button id="sm-all-btn">${t('start.allApps')}</button></div>
       <div class="sm-grid" id="sm-grid"></div>
-      <div class="sm-section" id="sm-sec-files" hidden>Файлы</div>
+      <div class="sm-all" id="sm-all" hidden></div>
+      <div class="sm-cat" id="sm-sec-files" hidden>${t('start.files')}</div>
       <div class="sm-list" id="sm-files" hidden></div>
       <div class="sm-footer">
         <div class="sm-user"><div class="av">${avatarHTML()}</div>
-          <div><b id="sm-user-name">${esc(Store.data.user)}</b><i>Учётная запись Ярнекс</i></div></div>
+          <div><b id="sm-user-name">${esc(Store.data.user)}</b><i>${t('start.account')}</i></div></div>
         <div class="sm-power">
-          <button class="tb-btn" id="sm-restart" title="Перезагрузка">${icon('restart')}</button>
-          <button class="tb-btn" id="sm-shutdown" title="Завершение работы">${icon('power')}</button>
+          <button class="tb-btn" id="sm-restart" title="${t('sys.restart')}">${icon('restart')}</button>
+          <button class="tb-btn" id="sm-shutdown" title="${t('sys.shutdown')}">${icon('power')}</button>
         </div>
       </div>`;
     const grid = $('#sm-grid');
     pinned.forEach(id => {
       const a = APPS[id];
       if (!a) return;
-      const b = el('button', 'sm-app', `${icon(a.icon)}<span>${esc(a.name)}</span>`);
+      const b = el('button', 'sm-app', `${icon(a.icon)}<span>${esc(appName(a))}</span>`);
       b.onclick = () => { closeAllPops(); WM.open(id); };
       grid.appendChild(b);
     });
+    /* Полный список всех приложений — по кнопке «Все приложения» */
+    const all = $('#sm-all');
+    Object.keys(APPS).sort((a, b) => appName(APPS[a]).localeCompare(appName(APPS[b]))).forEach(id => {
+      const a = APPS[id];
+      const r = el('div', 'sm-all-row', `${icon(a.icon)}<span>${esc(appName(a))}</span>`);
+      r.onclick = () => { closeAllPops(); WM.open(id); };
+      all.appendChild(r);
+    });
+    $('#sm-all-btn').onclick = () => {
+      const show = all.hidden;
+      all.hidden = !show;
+      grid.style.display = show ? 'none' : '';
+      $('#sm-sec-apps').textContent = show ? t('start.allApps') : t('start.pinned');
+      $('#sm-all-btn').textContent = show ? t('start.back') : t('start.allApps');
+    };
     $('#sm-shutdown').onclick = () => { closeAllPops(); System.shutdown(); };
     $('#sm-restart').onclick = () => { closeAllPops(); System.restart(); };
 
@@ -1894,7 +2054,7 @@ const Taskbar = {
     q.addEventListener('input', () => this.searchStart(q.value));
     q.addEventListener('keydown', e => {
       if (e.key === 'Enter'){
-        const first = $('.sm-file, .sm-app', sm);
+        const first = $('.sm-file, .sm-app, .sm-all-row', sm);
         if (first) first.click();
       }
       if (e.key === 'Escape') closeAllPops();
@@ -1903,22 +2063,28 @@ const Taskbar = {
 
   searchStart(qs){
     const q = qs.trim().toLowerCase();
-    const grid = $('#sm-grid');
+    const grid = $('#sm-grid'), allBox = $('#sm-all');
     const secF = $('#sm-sec-files'), listF = $('#sm-files');
     if (!q){
       secF.hidden = true; listF.hidden = true;
-      $('#sm-sec-apps').textContent = 'Приложения';
-      grid.style.display = '';
+      $('#sm-sec-apps').textContent = allBox.hidden ? t('start.pinned') : t('start.allApps');
+      grid.style.display = allBox.hidden ? '' : 'none';
       $$('.sm-app', grid).forEach(b => b.style.display = '');
+      $$('.sm-all-row', allBox).forEach(b => b.style.display = '');
       return;
     }
+    let any = false;
     $$('.sm-app', grid).forEach(b => {
-      const name = $('span', b).textContent.toLowerCase();
-      b.style.display = name.includes(q) ? '' : 'none';
+      const hit = $('span', b).textContent.toLowerCase().includes(q);
+      b.style.display = hit ? '' : 'none'; if (hit) any = true;
+    });
+    $$('.sm-all-row', allBox).forEach(b => {
+      const hit = $('span', b).textContent.toLowerCase().includes(q);
+      b.style.display = hit ? '' : 'none'; if (hit) any = true;
     });
     const files = FS.search(q);
     secF.hidden = false; listF.hidden = false;
-    secF.textContent = files.length ? 'Файлы' : 'Файлы не найдены';
+    secF.textContent = files.length ? t('start.files') : t('start.filesNone');
     listF.innerHTML = '';
     files.forEach(f => {
       const b = el('div', 'sm-file',
@@ -1974,9 +2140,9 @@ const Tray = {
 
   buildVol(){
     const p = $('#pop-vol');
-    p.innerHTML = `<h5>Громкость</h5>
+    p.innerHTML = `<h5>${t('tray.volume')}</h5>
       <div class="pop-row">${icon('volume')}<input type="range" id="vol-range" min="0" max="100" value="${Store.data.volume}"><span class="pop-val" id="vol-val">${Store.data.volume}%</span></div>
-      <button class="tbtn" id="vol-test">Проверить звук</button>`;
+      <button class="tbtn" id="vol-test">${t('tray.testSound')}</button>`;
     const r = $('#vol-range');
     r.oninput = () => { Sound.setVolume(+r.value); $('#vol-val').textContent = r.value + '%'; };
     $('#vol-test').onclick = () => { Sound.ensure(); Sound.tone(523, .14, 'sine', .14); Sound.tone(784, .2, 'sine', .1, .12); };
@@ -1984,7 +2150,7 @@ const Tray = {
 
   buildBright(){
     const p = $('#pop-bright');
-    p.innerHTML = `<h5>Яркость экрана</h5>
+    p.innerHTML = `<h5>${t('tray.brightness')}</h5>
       <div class="pop-row">${icon('sun')}<input type="range" id="br-range" min="25" max="100" value="${Store.data.brightness}"><span class="pop-val" id="br-val">${Store.data.brightness}%</span></div>`;
     const r = $('#br-range');
     r.oninput = () => {
@@ -2001,23 +2167,28 @@ const Tray = {
 
   buildNet(){
     const p = $('#pop-net');
-    p.innerHTML = `<h5>Сеть</h5>` + NETWORKS.map(n => `
+    p.innerHTML = `<h5>${t('tray.network')}</h5>` + NETWORKS.map(n => `
       <div class="net-item ${n.name === Store.data.net ? 'sel' : ''}" data-net="${esc(n.name)}">
         ${icon('wifi')}<div><b>${esc(n.name)}</b><small>${esc(n.sig)}</small></div>
         ${n.name === Store.data.net ? `<span style="margin-left:auto;color:var(--accent-2)">${icon('check')}</span>` : ''}
       </div>`).join('');
     $$('.net-item', p).forEach(it => it.onclick = () => {
       Store.set('net', it.dataset.net);
-      Notify.push('Сеть', 'wifi', 'Подключено', `Сеть «${it.dataset.net}» — соединение установлено.`);
+      Notify.push(t('tray.network'), 'wifi', t('notify.connected'), t('notify.netBody').replace('{n}', it.dataset.net));
       this.buildNet();
     });
   },
 
+  /* Выбор языка интерфейса — применяется ко всей системе мгновенно */
   buildLang(){
     const p = $('#pop-lang');
-    p.innerHTML = `<h5>Раскладка клавиатуры</h5>` + ['RU', 'EN'].map(l => `
-      <div class="net-item ${l === Store.data.lang ? 'sel' : ''}" data-l="${l}">${icon('keyboard')}<div><b>${l === 'RU' ? 'Русская' : 'English'}</b><small>${l}</small></div></div>`).join('');
-    $$('.net-item', p).forEach(it => it.onclick = () => { Store.set('lang', it.dataset.l); this.buildLang(); });
+    p.innerHTML = `<h5>${t('tray.lang')}</h5>` + ['RU', 'EN'].map(l => `
+      <div class="net-item lang-item ${l === Store.data.lang ? 'sel' : ''}" data-l="${l}">${icon('keyboard')}<div><b>${l === 'RU' ? 'Русский' : 'English'}</b><small>${l === 'RU' ? t('tray.langRu') : t('tray.langEn')}</small></div></div>`).join('');
+    $$('.net-item', p).forEach(it => it.onclick = () => {
+      Store.set('lang', it.dataset.l);
+      this.buildLang();
+      applyLang();
+    });
   },
 
   calMonth: null,
@@ -2029,16 +2200,16 @@ const Tray = {
     const first = new Date(m.getFullYear(), m.getMonth(), 1);
     const startDow = (first.getDay() + 6) % 7;   /* неделя с понедельника */
     const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-    p.innerHTML = `<h5>${MONTHS_RU[m.getMonth()]} ${m.getFullYear()}</h5>
+    p.innerHTML = `<h5>${monthNom(m.getMonth())} ${m.getFullYear()}</h5>
       <div class="cal-head" style="justify-content:space-between">
         <button class="ibtn" id="cal-prev">${icon('chevL')}</button>
-        <span>${MONTHS_RU[m.getMonth()]}</span>
+        <span>${monthNom(m.getMonth())}</span>
         <button class="ibtn" id="cal-next">${icon('chevR')}</button>
       </div>
       <table class="cal"></table>`;
     /* сборка строк календаря: неделя начинается с понедельника */
     const tbl = $('.cal', p);
-    let html = '<tr>' + ['пн','вт','ср','чт','пт','сб','вс'].map(d => `<th>${d}</th>`).join('') + '</tr>';
+    let html = '<tr>' + [0,1,2,3,4,5,6].map(i => `<th>${dayAbbr(i)}</th>`).join('') + '</tr>';
     let tds = '';
     for (let i = 0; i < startDow; i++) tds += '<td></td>';
     for (let d = 1; d <= days; d++){
@@ -2082,27 +2253,31 @@ const System = {
 
   shutdown(){
     Modal.open({
-      title: 'Завершение работы', ic: 'power',
-      body: 'Выключить Ярнекс? Все данные сохранены.',
-      buttons: [{ label: 'Отмена', value: false }, { label: 'Выключить', cls: 'primary', value: true }]
+      title: t('sys.shutdown'), ic: 'power',
+      body: t('sys.shutdownQ'),
+      buttons: [{ label: t('sys.cancel'), value: false }, { label: t('sys.turnOff'), cls: 'primary', value: true }]
     }).then(ok => {
       if (!ok) return;
-      Store.save();
-      const sh = $('#shutdown');
-      $('#shutdown-text').textContent = 'Завершение работы…';
-      $('#btn-power-on').hidden = true;
-      sh.classList.add('on');
-      setTimeout(() => {
-        $('#shutdown-text').textContent = 'Ярнекс выключен';
-        $('#btn-power-on').hidden = false;
-      }, 1400);
+      this.powerOff();
     });
+  },
+
+  powerOff(){
+    Store.save();
+    const sh = $('#shutdown');
+    $('#shutdown-text').textContent = t('sys.shutdownMsg');
+    $('#btn-power-on').hidden = true;
+    sh.classList.add('on');
+    setTimeout(() => {
+      $('#shutdown-text').textContent = t('sys.offDone');
+      $('#btn-power-on').hidden = false;
+    }, 1400);
   },
 
   restart(){
     Store.save();
     const sh = $('#shutdown');
-    $('#shutdown-text').textContent = 'Перезагрузка…';
+    $('#shutdown-text').textContent = t('sys.restartMsg');
     $('#btn-power-on').hidden = true;
     sh.classList.add('on');
     setTimeout(() => { sh.classList.remove('on'); Boot.run(); }, 1600);
@@ -2123,14 +2298,14 @@ const System = {
   tick(){
     const d = new Date();
     $('#tb-time').textContent = fmtTime(d);
-    $('#tb-date').textContent = `${d.getDate()} ${MONTHS_RU_GEN[d.getMonth()].slice(0, 3)}`;
+    $('#tb-date').textContent = `${d.getDate()} ${monthGen(d.getMonth()).slice(0, 3)}`;
     const wt = $('#w-clock-t'), wd = $('#w-clock-d');
     if (wt){
       wt.textContent = fmtTime(d) + ':' + pad(d.getSeconds());
-      wd.textContent = `${DAYS_RU[d.getDay()]}, ${d.getDate()} ${MONTHS_RU_GEN[d.getMonth()]}`;
+      wd.textContent = `${dayName(d.getDay())}, ${d.getDate()} ${monthGen(d.getMonth())}`;
     }
     const lt = $('#lock-time'), ld = $('#lock-date');
-    if (lt){ lt.textContent = fmtTime(d); ld.textContent = `${DAYS_RU[d.getDay()]}, ${d.getDate()} ${MONTHS_RU_GEN[d.getMonth()]}`; }
+    if (lt){ lt.textContent = fmtTime(d); ld.textContent = `${dayName(d.getDay())}, ${d.getDate()} ${monthGen(d.getMonth())}`; }
     /* вымышленная загруженность системы */
     const busy = WM.wins.size;
     this.fakeLoad.cpu = clamp(Math.round(this.fakeLoad.cpu + (Math.random() - .48) * 9 + busy * .4), 2, 97);
@@ -2152,7 +2327,7 @@ const System = {
     applyAccent(Store.data.accent);
     Tray.applyBrightness();
     Desktop.render();
-    Notify.push('Система', 'refresh', 'Сброс выполнен', 'Ярнекс восстановил заводские настройки.');
+    Notify.push('Yarnex', 'refresh', t('set.resetDone'), t('set.resetDoneBody'));
   }
 };
 </script>
@@ -2179,26 +2354,26 @@ function mountExplorer(body, win, args){
   body.innerHTML = `
     <div class="explorer">
       <div class="ex-side">
-        <h6>Быстрый доступ</h6>
-        <div data-go="/Рабочий стол" class="ex-quick">${icon('monitor')}Рабочий стол</div>
-        <div data-go="/Документы" class="ex-quick">${icon('docs')}Документы</div>
-        <div data-go="/Загрузки" class="ex-quick">${icon('download')}Загрузки</div>
-        <div data-go="/Изображения" class="ex-quick">${icon('image')}Изображения</div>
-        <div data-go="/Музыка" class="ex-quick">${icon('musicfile')}Музыка</div>
-        <h6>Система</h6>
-        <div data-go="/Корзина" class="ex-quick">${icon('trash')}Корзина</div>
-        <div data-go="/" class="ex-quick">${icon('home')}Этот компьютер</div>
+        <h6>${t('exp.quick')}</h6>
+        <div data-go="/Рабочий стол" class="ex-quick">${icon('monitor')}${t('exp.desk')}</div>
+        <div data-go="/Документы" class="ex-quick">${icon('docs')}${t('exp.docs')}</div>
+        <div data-go="/Загрузки" class="ex-quick">${icon('download')}${t('exp.down')}</div>
+        <div data-go="/Изображения" class="ex-quick">${icon('image')}${t('exp.img')}</div>
+        <div data-go="/Музыка" class="ex-quick">${icon('musicfile')}${t('exp.mus')}</div>
+        <h6>${t('set.system')}</h6>
+        <div data-go="/Корзина" class="ex-quick">${icon('trash')}${t('app.trash')}</div>
+        <div data-go="/" class="ex-quick">${icon('home')}${t('exp.pc')}</div>
       </div>
       <div class="ex-main">
         <div class="ex-crumbs"></div>
         <div class="ex-tools">
-          <button class="ibtn" data-a="up" title="Вверх">${icon('chevU')}</button>
-          <button class="ibtn" data-a="newdir" title="Новая папка">${icon('folder')}</button>
-          <button class="ibtn" data-a="newfile" title="Новый файл">${icon('file-text')}</button>
-          <button class="ibtn" data-a="paste" title="Вставить">${icon('copy')}</button>
-          <button class="ibtn" data-a="view" title="Вид: сетка/список">${icon('grid')}</button>
-          <input class="app-input" data-a="q" placeholder="Поиск в папке">
-          <div class="ex-sort" data-a="sort">${icon('sort')}<span>по имени</span></div>
+          <button class="ibtn" data-a="up" title="${t('exp.up')}">${icon('chevU')}</button>
+          <button class="ibtn" data-a="newdir" title="${t('exp.newFolder')}">${icon('folder')}</button>
+          <button class="ibtn" data-a="newfile" title="${t('exp.newFile')}">${icon('file-text')}</button>
+          <button class="ibtn" data-a="paste" title="${t('exp.paste')}">${icon('copy')}</button>
+          <button class="ibtn" data-a="view" title="${t('exp.view')}">${icon('grid')}</button>
+          <input class="app-input" data-a="q" placeholder="${t('exp.searchPh')}">
+          <div class="ex-sort" data-a="sort">${icon('sort')}<span>${t('exp.sortBy').replace('{n}', t('exp.sortName'))}</span></div>
         </div>
         <div class="ex-body"></div>
         <div class="status-bar"><span data-s="count"></span><span data-s="sel"></span><span data-s="path" style="margin-left:auto"></span></div>
@@ -2252,11 +2427,11 @@ function mountExplorer(body, win, args){
     const items = sortedList();
     const box = bodyEl;
     box.className = st.view === 'grid' ? 'ex-body' : 'ex-body ex-list';
-    box.innerHTML = items.length ? '' : `<div class="ex-empty">${st.path === '/Корзина' ? 'Корзина пуста' : 'Папка пуста'}</div>`;
+    box.innerHTML = items.length ? '' : `<div class="ex-empty">${st.path === '/Корзина' ? t('exp.trashEmpty') : t('exp.empty')}</div>`;
     items.forEach(it => {
       const meta = it.node.t === 'd' ? '' : FS.fmtSize(FS.sizeOf(it.node));
       const d = el('div', 'ex-item' + (st.sel === it.path ? ' sel' : ''),
-        `${icon(fileIcon(it.name, it.node), it.node.t === 'd' ? 'color:var(--accent-2)' : '')}<span>${esc(it.name)}</span>${st.view === 'list' ? `<small>${meta || 'папка'}</small>` : ''}`);
+        `${icon(fileIcon(it.name, it.node), it.node.t === 'd' ? 'color:var(--accent-2)' : '')}<span>${esc(it.name)}</span>${st.view === 'list' ? `<small>${meta || t('exp.folderWord')}</small>` : ''}`);
       d.draggable = true;
       d.dataset.path = it.path;
 
@@ -2282,29 +2457,29 @@ function mountExplorer(body, win, args){
         const inTrash = st.path === '/Корзина';
         const items = [];
         if (inTrash){
-          items.push({ label: 'Восстановить', ic: 'restart', fn: () => FS.restore(it.path) });
-          items.push({ label: 'Удалить навсегда', ic: 'trash', danger: true, fn: async () => {
-            if (await Modal.confirm('Удалить навсегда', `«${it.name}» будет удалён безвозвратно.`)) FS.purge(it.path);
+          items.push({ label: t('exp.restore'), ic: 'restart', fn: () => FS.restore(it.path) });
+          items.push({ label: t('exp.deleteForever'), ic: 'trash', danger: true, fn: async () => {
+            if (await Modal.confirm(t('exp.deleteForever'), t('exp.delForeverBody').replace('{n}', it.name))) FS.purge(it.path);
           }});
         } else {
-          items.push({ label: 'Открыть', ic: 'openfold', fn: () => d.ondblclick() });
-          items.push({ label: 'Копировать', ic: 'copy', fn: () => { CLIPBOARD = { op: 'copy', path: it.path }; } });
-          items.push({ label: 'Вырезать', ic: 'copy', fn: () => { CLIPBOARD = { op: 'cut', path: it.path }; } });
+          items.push({ label: t('ctx.open'), ic: 'openfold', fn: () => d.ondblclick() });
+          items.push({ label: t('exp.copy'), ic: 'copy', fn: () => { CLIPBOARD = { op: 'copy', path: it.path }; } });
+          items.push({ label: t('exp.cut'), ic: 'copy', fn: () => { CLIPBOARD = { op: 'cut', path: it.path }; } });
           items.push('sep',
             { label: 'Переименовать', ic: 'pencil', fn: async () => {
-              const nn = await Modal.prompt('Переименовать', 'Новое имя', it.name);
-              if (nn && !FS.rename(it.path, nn)) Modal.open({ title: 'Ошибка', body: 'Имя занято или некорректно.' });
+              const nn = await Modal.prompt(t('ctx.rename'), t('modal.newName'), it.name);
+              if (nn && !FS.rename(it.path, nn)) Modal.open({ title: t('modal.error'), body: t('modal.nameTaken') });
             }});
-          items.push({ label: 'Удалить', ic: 'trash', danger: true, fn: async () => {
-            if (await Modal.confirm('Удалить в корзину', `«${it.name}» будет перемещён в Корзину.`)) FS.remove(it.path);
+          items.push({ label: t('ctx.delete'), ic: 'trash', danger: true, fn: async () => {
+            if (await Modal.confirm(t('modal.trashTitle'), t('modal.trashBody').replace('{n}', it.name))) FS.remove(it.path);
           }});
           items.push('sep',
-            { label: 'Копировать путь', ic: 'copy', fn: () => {
+            { label: t('exp.copyPath'), ic: 'copy', fn: () => {
               navigator.clipboard?.writeText(it.path).catch(() => {});
-              Notify.push('Проводник', 'folder', 'Путь скопирован', it.path);
+              Notify.push(appName(APPS.explorer), 'folder', t('exp.copied'), it.path);
             }});
         }
-        items.push({ label: 'Свойства', ic: 'info', fn: () => props(it) });
+        items.push({ label: t('exp.properties'), ic: 'info', fn: () => props(it) });
         Ctx.open(e.clientX, e.clientY, items);
       };
       box.appendChild(d);
@@ -2319,11 +2494,11 @@ function mountExplorer(body, win, args){
     };
 
     const selName = st.sel ? FS.baseName(st.sel) : '';
-    $('[data-s=count]', body).textContent = `Элементов: ${items.length}`;
-    $('[data-s=sel]', body).textContent = st.sel ? `Выделено: ${selName}` : '';
+    $('[data-s=count]', body).textContent = t('exp.count').replace('{n}', items.length);
+    $('[data-s=sel]', body).textContent = st.sel ? t('exp.sel').replace('{n}', selName) : '';
     $('[data-s=path]', body).textContent = st.path;
     if (st.path === '/Корзина'){
-      $('[data-a=view]', body).title = 'Корзина';
+      $('[data-a=view]', body).title = t('app.trash');
     }
   }
 
@@ -2333,33 +2508,33 @@ function mountExplorer(body, win, args){
     let items = 0;
     if (isD) items = Object.keys(n.c).length;
     Modal.open({
-      title: 'Свойства', ic: 'info',
+      title: t('exp.properties'), ic: 'info',
       body: `
-        <div class="kv"><span>Имя</span><b>${esc(it.name)}</b></div>
-        <div class="kv"><span>Тип</span><b>${isD ? 'Папка' : 'Файл'}</b></div>
-        <div class="kv"><span>Расположение</span><b>${esc(FS.parentPath(it.path))}</b></div>
-        <div class="kv"><span>Размер</span><b>${FS.fmtSize(FS.sizeOf(n))}</b></div>
-        ${isD ? `<div class="kv"><span>Содержит</span><b>${items} элем.</b></div>` : ''}
-        <div class="kv"><span>Изменён</span><b>${n.m ? new Date(n.m).toLocaleString('ru-RU') : '—'}</b></div>`,
-      buttons: [{ label: 'Закрыть', cls: 'primary', value: true }]
+        <div class="kv"><span>${t('exp.name')}</span><b>${esc(it.name)}</b></div>
+        <div class="kv"><span>${t('exp.type')}</span><b>${isD ? t('exp.folder') : t('exp.file')}</b></div>
+        <div class="kv"><span>${t('exp.location')}</span><b>${esc(FS.parentPath(it.path))}</b></div>
+        <div class="kv"><span>${t('exp.size')}</span><b>${FS.fmtSize(FS.sizeOf(n))}</b></div>
+        ${isD ? `<div class="kv"><span>${t('exp.contains')}</span><b>${t('exp.items').replace('{n}', items)}</b></div>` : ''}
+        <div class="kv"><span>${t('exp.modified')}</span><b>${n.m ? new Date(n.m).toLocaleString(LANG() === 'en' ? 'en-US' : 'ru-RU') : '—'}</b></div>`,
+      buttons: [{ label: t('modal.close'), cls: 'primary', value: true }]
     });
   }
 
   /* события панели инструментов */
   $('[data-a=up]', body).onclick = () => { if (st.path !== '/') go(FS.parentPath(st.path)); };
   $('[data-a=newdir]', body).onclick = async () => {
-    const name = await Modal.prompt('Новая папка', 'Имя папки', 'Новая папка');
+    const name = await Modal.prompt(t('exp.newFolder'), t('modal.folderName'), t('ctx.newFolder'));
     if (name) FS.mkdir(FS.join(st.path, FS.uniqueName(st.path, name)));
   };
   $('[data-a=newfile]', body).onclick = async () => {
-    const name = await Modal.prompt('Новый файл', 'Имя файла', 'Новый файл.txt');
+    const name = await Modal.prompt(t('exp.newFile'), t('modal.fileName'), t('ctx.newFileName'));
     if (name){
       const fname = /\.\w+$/.test(name) ? name : name + '.txt';
       FS.writeFile(FS.join(st.path, FS.uniqueName(st.path, fname)), '');
     }
   };
   $('[data-a=paste]', body).onclick = () => {
-    if (!CLIPBOARD) { Notify.push('Проводник', 'copy', 'Пусто', 'Буфер обмена файловой системы пуст.'); return; }
+    if (!CLIPBOARD) { Notify.push(appName(APPS.explorer), 'copy', t('modal.cancel') && t('exp.pc') && t('set.notif') && t('nc.empty'), t('exp.clipEmpty')); return; }
     if (CLIPBOARD.op === 'copy') FS.copy(CLIPBOARD.path, st.path);
     else { FS.move(CLIPBOARD.path, st.path); CLIPBOARD = null; }
   };
@@ -2370,7 +2545,7 @@ function mountExplorer(body, win, args){
   };
   $('.ex-sort', body).onclick = () => {
     st.sort = st.sort === 'name' ? 'size' : st.sort === 'size' ? 'date' : 'name';
-    $('.ex-sort span', body).textContent = 'по ' + ({ name: 'имени', size: 'размеру', date: 'дате' }[st.sort]);
+    $('.ex-sort span', body).textContent = t('exp.sortBy').replace('{n}', { name: t('exp.sortName'), size: t('exp.sortSize'), date: t('exp.sortDate') }[st.sort]);
     render();
   };
   qEl.oninput = () => { st.query = qEl.value; render(); };
@@ -2382,25 +2557,25 @@ function mountExplorer(body, win, args){
     e.preventDefault(); e.stopPropagation();
     const inTrash = st.path === '/Корзина';
     Ctx.open(e.clientX, e.clientY, inTrash ? [
-      { label: 'Очистить корзину', ic: 'trash', danger: true, fn: async () => {
-        if (await Modal.confirm('Очистить корзину', 'Все элементы будут удалены безвозвратно.')) FS.emptyTrash();
+      { label: t('exp.emptyTrash'), ic: 'trash', danger: true, fn: async () => {
+        if (await Modal.confirm(t('exp.emptyTrash'), t('exp.emptyTrashConfirm'))) FS.emptyTrash();
       }}
     ] : [
-      { label: 'Обновить', ic: 'refresh', fn: render },
+      { label: t('ctx.refresh'), ic: 'refresh', fn: render },
       'sep',
-      { label: 'Новая папка', ic: 'folder', fn: async () => {
-        const name = await Modal.prompt('Новая папка', 'Имя папки', 'Новая папка');
+      { label: t('exp.newFolder'), ic: 'folder', fn: async () => {
+        const name = await Modal.prompt(t('exp.newFolder'), t('modal.folderName'), t('ctx.newFolder'));
         if (name) FS.mkdir(FS.join(st.path, FS.uniqueName(st.path, name)));
       }},
-      { label: 'Новый текстовый файл', ic: 'file-text', fn: async () => {
-        const name = await Modal.prompt('Новый файл', 'Имя файла', 'Новый файл.txt');
+      { label: t('ctx.newFile'), ic: 'file-text', fn: async () => {
+        const name = await Modal.prompt(t('exp.newFile'), t('modal.fileName'), t('ctx.newFileName'));
         if (name){
           const fname = /\.\w+$/.test(name) ? name : name + '.txt';
           FS.writeFile(FS.join(st.path, FS.uniqueName(st.path, fname)), '');
         }
       }},
       'sep',
-      { label: 'Вставить', ic: 'copy', fn: () => $('[data-a=paste]', body).click() }
+      { label: t('exp.paste'), ic: 'copy', fn: () => $('[data-a=paste]', body).click() }
     ]);
   };
 
@@ -2416,43 +2591,43 @@ function mountNotepad(body, win, args){
   let cur = path || null;
   body.innerHTML = `
     <div class="app-bar">
-      <button class="ibtn" data-a="save" title="Сохранить (Ctrl+S)">${icon('save')}</button>
-      <button class="ibtn" data-a="saveas" title="Сохранить как…">${icon('openfold')}</button>
-      <button class="ibtn" data-a="wrap" title="Перенос строк">${icon('sort')}</button>
+      <button class="ibtn" data-a="save" title="${t('np.save')} (Ctrl+S)">${icon('save')}</button>
+      <button class="ibtn" data-a="saveas" title="${t('np.saveAs')}…">${icon('openfold')}</button>
+      <button class="ibtn" data-a="wrap" title="${t('np.wrap')}">${icon('sort')}</button>
       <span style="flex:1"></span>
-      <span style="font-size:11.5px;color:var(--muted)" data-a="file">${cur ? esc(cur) : 'Новый файл'}</span>
+      <span style="font-size:11.5px;color:var(--muted)" data-a="file">${cur ? esc(cur) : t('np.newFile')}</span>
     </div>
     <textarea class="np-area" spellcheck="false"></textarea>
-    <div class="status-bar"><span data-a="chars">0 символов</span><span data-a="saved" style="margin-left:auto"></span></div>`;
+    <div class="status-bar"><span data-a="chars">${t('np.chars').replace('{n}', 0)}</span><span data-a="saved" style="margin-left:auto"></span></div>`;
   const ta = $('.np-area', body);
   if (path){
     const c = FS.readFile(path);
     ta.value = c == null ? '' : c;
-    win.el.querySelector('.win-title b').textContent = FS.baseName(path) + ' — Блокнот';
+    win.el.querySelector('.win-title b').textContent = FS.baseName(path) + ' — ' + t('np.appTitle');
   }
-  const chars = () => { $('[data-a=chars]', body).textContent = `${ta.value.length} символов · ${ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0} слов`; };
+  const chars = () => { $('[data-a=chars]', body).textContent = `${ta.value.length} ${t('np.charsWord')} · ${ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0} ${t('np.wordsWord')}`; };
   chars();
   ta.oninput = chars;
 
   async function saveAs(){
-    const name = await Modal.prompt('Сохранить как', 'Имя файла (в папке «Документы»)', cur ? FS.baseName(cur) : 'Безымянный.txt');
+    const name = await Modal.prompt(t('np.saveAs'), t('np.saveIn').replace('{n}', t('exp.docs')), cur ? FS.baseName(cur) : t('np.untitled') + '.txt');
     if (!name) return false;
     const fname = /\.\w+$/.test(name) ? name : name + '.txt';
     const target = FS.join('/Документы', FS.uniqueName('/Документы', fname));
     FS.writeFile(target, ta.value);
     cur = target;
     $('[data-a=file]', body).textContent = cur;
-    win.el.querySelector('.win-title b').textContent = FS.baseName(cur) + ' — Блокнот';
-    $('[data-a=saved]', body).textContent = 'Сохранено';
+    win.el.querySelector('.win-title b').textContent = FS.baseName(cur) + ' — ' + t('np.appTitle');
+    $('[data-a=saved]', body).textContent = t('nt.saved');
     setTimeout(() => { const s = $('[data-a=saved]', body); if (s) s.textContent = ''; }, 2000);
     return true;
   }
   async function save(){
     if (!cur) return saveAs();
     FS.writeFile(cur, ta.value);
-    $('[data-a=saved]', body).textContent = 'Сохранено';
+    $('[data-a=saved]', body).textContent = t('nt.saved');
     setTimeout(() => { const s = $('[data-a=saved]', body); if (s) s.textContent = ''; }, 2000);
-    Notify.push('Блокнот', 'notepad', 'Файл сохранён', FS.baseName(cur));
+    Notify.push(t('np.appTitle'), 'notepad', t('np.saved'), FS.baseName(cur));
   }
   $('[data-a=save]', body).onclick = save;
   $('[data-a=saveas]', body).onclick = saveAs;
@@ -2488,81 +2663,69 @@ function mountTerminal(body, win){
   };
   const printText = (text, cls) => print(esc(text), cls);
 
-  printText('Ярнекс 1.0 — терминал NimbusShell. Введите «help» для списка команд.', 'dim');
+  printText(t('term.welcome'), 'dim');
 
   const CMD = {
     help(){
-      print(`<span class="acc">Команды NimbusShell:</span>`);
-      print(`  ls [путь]          список файлов
-  cd <путь>          сменить папку
-  cat <файл>         показать файл
-  mkdir <имя>        создать папку
-  touch <имя>        создать файл
-  rm <путь>          удалить в корзину
-  echo <текст>       вывести текст
-  date               дата и время
-  whoami             текущий пользователь
-  clear              очистить экран
-  neofetch           о системе
-  open <приложение>  запустить приложение
-  theme <оранжевый|монохром>  сменить акцент`);
+      print(`<span class="acc">${LANG() === 'en' ? 'NimbusShell commands' : 'Команды NimbusShell'}:</span>`);
+      print(t('term.help'));
     },
     ls(a){
       const p = FS.norm(a[0] ? (a[0].startsWith('/') ? a[0] : FS.join(cwd, a[0])) : cwd);
       const n = FS.node(p);
-      if (!n || n.t !== 'd') return printText('ls: папка не найдена: ' + (a[0] || cwd), 'er');
+      if (!n || n.t !== 'd') return printText(t('term.lsNotFound').replace('{n}', a[0] || cwd), 'er');
       const items = FS.list(p);
-      if (!items.length) return printText('(пусто)', 'dim');
+      if (!items.length) return printText(t('term.empty'), 'dim');
       print(items.map(i => i.node.t === 'd'
         ? `<span class="acc">${esc(i.name)}/</span>`
         : esc(i.name)).join('  '));
     },
     cd(a){
-      if (!a[0]) return printText('cd: укажите путь', 'er');
+      if (!a[0]) return printText(t('term.cdArg'), 'er');
       const p = FS.norm(a[0].startsWith('/') ? a[0] : FS.join(cwd, a[0]));
-      if (!FS.isDir(p)) return printText('cd: папка не найдена: ' + a[0], 'er');
+      if (!FS.isDir(p)) return printText(t('term.cdNotFound').replace('{n}', a[0]), 'er');
       cwd = p; setPrompt();
     },
     cat(a){
-      if (!a[0]) return printText('cat: укажите файл', 'er');
+      if (!a[0]) return printText(t('term.catArg'), 'er');
       const p = FS.norm(a[0].startsWith('/') ? a[0] : FS.join(cwd, a[0]));
       const c = FS.readFile(p);
-      if (c == null) return printText('cat: файл не найден: ' + a[0], 'er');
+      if (c == null) return printText(t('term.catNotFound').replace('{n}', a[0]), 'er');
       printText(c);
     },
     mkdir(a){
-      if (!a[0]) return printText('mkdir: укажите имя', 'er');
+      if (!a[0]) return printText(t('term.mkdirArg'), 'er');
       const p = FS.norm(a[0].startsWith('/') ? a[0] : FS.join(cwd, a[0]));
-      if (!FS.mkdir(p)) printText('mkdir: не удалось создать (имя занято?)', 'er');
+      if (!FS.mkdir(p)) printText(t('term.mkdirFail'), 'er');
     },
     touch(a){
-      if (!a[0]) return printText('touch: укажите имя', 'er');
+      if (!a[0]) return printText(t('term.touchArg'), 'er');
       const p = FS.norm(a[0].startsWith('/') ? a[0] : FS.join(cwd, a[0]));
-      if (!FS.writeFile(p, '')) printText('touch: не удалось создать', 'er');
+      if (!FS.writeFile(p, '')) printText(t('term.touchFail'), 'er');
     },
     rm(a){
-      if (!a[0]) return printText('rm: укажите путь', 'er');
+      if (!a[0]) return printText(t('term.rmArg'), 'er');
       const p = FS.norm(a[0].startsWith('/') ? a[0] : FS.join(cwd, a[0]));
-      if (!FS.remove(p)) printText('rm: не найдено или нельзя удалить: ' + a[0], 'er');
-      else printText('перемещено в Корзину: ' + FS.baseName(p), 'ok');
+      if (!FS.remove(p)) printText(t('term.rmFail').replace('{n}', a[0]), 'er');
+      else printText(t('term.movedTrash').replace('{n}', FS.baseName(p)), 'ok');
     },
     echo(a){ printText(a.join(' ')); },
-    date(){ printText(new Date().toLocaleString('ru-RU')); },
+    date(){ printText(new Date().toLocaleString(LANG() === 'en' ? 'en-US' : 'ru-RU')); },
     whoami(){ printText(Store.data.user); },
     clear(){ out.innerHTML = ''; },
     neofetch(){
       /* ASCII-логотип — оранжевое облако Клаудик */
       const logoLines = ['      .--.', '   .-(    ).', '  (___.__)__)', ' /         \\', '|  ЯРНЕКС   |', ' \\         /', "  '-.__.-'"];
       const info = [
-        ['Пользователь', Store.data.user],
-        ['ОС', 'Ярнекс 1.0 «Облачная»'],
-        ['Ядро', 'YarnCore 1.0'],
-        ['Оболочка', 'NimbusShell'],
-        ['Аптайм', Math.floor(System.uptime() / 60) + ' мин ' + (System.uptime() % 60) + ' с'],
-        ['Файлов', FS.countAll().files + ' в ' + FS.countAll().dirs + ' папках'],
-        ['Разрешение', window.innerWidth + 'x' + window.innerHeight],
-        ['Сеть', Store.data.net],
-        ['Акцент', Store.data.accent]
+        [t('nf.user'), Store.data.user],
+        [t('nf.os'), t('set.osVal')],
+        [t('nf.kernel'), 'YarnCore 1.0'],
+        [t('nf.shell'), 'NimbusShell'],
+        [t('nf.uptime'), Math.floor(System.uptime() / 60) + ' min ' + (System.uptime() % 60) + ' s'],
+        [t('nf.files'), FS.countAll().files + ' / ' + FS.countAll().dirs],
+        [t('nf.res'), window.innerWidth + 'x' + window.innerHeight],
+        [t('nf.net'), Store.data.net],
+        [t('nf.accent'), Store.data.accent]
       ];
       const rows = Math.max(logoLines.length, info.length);
       let html = '';
@@ -2575,16 +2738,16 @@ function mountTerminal(body, win){
     },
     open(a){
       const aliases = { 'проводник': 'explorer', 'блокнот': 'notepad', 'терминал': 'terminal', 'калькулятор': 'calc', 'настройки': 'settings', 'браузер': 'browser', 'обозреватель': 'browser', 'музыка': 'music', 'кисть': 'paint', 'погода': 'weather', 'часы': 'clock', 'заметки': 'notes', 'игра': 'game2048', 'сапёр': 'mines', 'диспетчер': 'taskmgr' };
-      if (!a[0]) return printText('open: укажите приложение, например: open терминал', 'er');
+      if (!a[0]) return printText(t('term.openArg'), 'er');
       const id = APPS[a[0]] ? a[0] : aliases[a[0].toLowerCase()];
-      if (!id || !APPS[id]) return printText(`open: неизвестное приложение «${a[0]}». Доступно: ${Object.keys(APPS).join(', ')}`, 'er');
+      if (!id || !APPS[id]) return printText(t('term.openUnknown').replace('{n}', a[0]).replace('{l}', Object.keys(APPS).join(', ')), 'er');
       WM.open(id);
-      printText('запуск: ' + APPS[id].name, 'ok');
+      printText(t('term.run').replace('{n}', appName(APPS[id])), 'ok');
     },
     theme(a){
-      if (a[0] === 'оранжевый' || a[0] === 'orange') { applyAccent('#ff7a1a'); printText('акцент: оранжевый', 'ok'); }
-      else if (a[0] === 'монохром' || a[0] === 'mono') { applyAccent('#b8b8b8'); printText('акцент: монохром', 'ok'); }
-      else printText('theme: укажите «оранжевый» или «монохром»', 'er');
+      if (a[0] === 'оранжевый' || a[0] === 'orange') { applyAccent('#ff7a1a'); printText(t('term.accOrange'), 'ok'); }
+      else if (a[0] === 'монохром' || a[0] === 'mono') { applyAccent('#b8b8b8'); printText(t('term.accMono'), 'ok'); }
+      else printText(t('term.themeArg'), 'er');
     }
   };
 
@@ -2594,8 +2757,8 @@ function mountTerminal(body, win){
     if (!line) return;
     hist.push(raw); hIdx = hist.length;
     const [cmd, ...args] = line.split(/\s+/);
-    if (CMD[cmd]) { try { CMD[cmd](args); } catch(e){ printText('ошибка выполнения: ' + e.message, 'er'); } }
-    else { printText(`${cmd}: неизвестная команда. Введите «help».`, 'er'); Sound.error(); }
+    if (CMD[cmd]) { try { CMD[cmd](args); } catch(e){ printText(t('term.err').replace('{n}', e.message), 'er'); } }
+    else { printText(t('term.unknown').replace('{c}', cmd), 'er'); Sound.error(); }
   }
 
   inp.addEventListener('keydown', e => {
@@ -2645,10 +2808,10 @@ function mountCalc(body, win){
       case '+': r = x + y; break;
       case '−': r = x - y; break;
       case '×': r = x * y; break;
-      case '÷': if (y === 0) return 'Ошибка'; r = x / y; break;
+      case '÷': if (y === 0) return t('calc.err'); r = x / y; break;
       default: r = y;
     }
-    if (!isFinite(r)) return 'Ошибка';
+    if (!isFinite(r)) return t('calc.err');
     return String(Math.round(r * 1e10) / 1e10).replace('.', ',');
   }
   function press(k){
@@ -2658,7 +2821,7 @@ function mountCalc(body, win){
     else if (k === '±'){ cur = cur.startsWith('−') ? cur.slice(1) : (cur !== '0' ? '−' + cur : cur); }
     else if (k === '%'){ cur = String(parseFloat(cur.replace(',', '.')) / 100).replace('.', ','); }
     else if ('÷×−+'.includes(k)){
-      if (expr && !fresh) { const r = calc(expr.slice(0, -1), expr.slice(-1), cur); if (r === 'Ошибка'){ cur = r; expr=''; render(); return; } cur = r; }
+      if (expr && !fresh) { const r = calc(expr.slice(0, -1), expr.slice(-1), cur); if (r === t('calc.err')){ cur = r; expr=''; render(); return; } cur = r; }
       expr = cur + k; fresh = true;
     }
     else if (k === '='){
@@ -2695,10 +2858,10 @@ function mountClock(body, win){
   body.innerHTML = `
     <div class="clockapp">
       <div class="clock-side">
-        <div class="clock-tab" data-t="clock">${icon('clock')}Часы</div>
-        <div class="clock-tab" data-t="cal">${icon('docs')}Календарь</div>
-        <div class="clock-tab" data-t="sw">${icon('refresh')}Секундомер</div>
-        <div class="clock-tab" data-t="timer">${icon('bell')}Таймер</div>
+        <div class="clock-tab" data-t="clock">${icon('clock')}${t('clk.clock')}</div>
+        <div class="clock-tab" data-t="cal">${icon('docs')}${t('clk.calendar')}</div>
+        <div class="clock-tab" data-t="sw">${icon('refresh')}${t('clk.stopwatch')}</div>
+        <div class="clock-tab" data-t="timer">${icon('bell')}${t('clk.timer')}</div>
       </div>
       <div class="clock-view"></div>
     </div>`;
@@ -2752,15 +2915,15 @@ function mountClock(body, win){
     if (tab === 'clock'){
       view.innerHTML = `<canvas width="170" height="170"></canvas>
         <div class="clock-digital">${fmtTime(now)}<small>:${pad(now.getSeconds())}</small></div>
-        <div style="color:var(--muted)">${DAYS_RU[now.getDay()]}, ${now.getDate()} ${MONTHS_RU_GEN[now.getMonth()]} ${now.getFullYear()}</div>`;
+        <div style="color:var(--muted)">${dayName(now.getDay())}, ${now.getDate()} ${monthGen(now.getMonth())} ${now.getFullYear()}</div>`;
       clockLoop();
     }
     else if (tab === 'cal'){
       const y = now.getFullYear(), m = now.getMonth();
       const first = new Date(y, m, 1), startDow = (first.getDay() + 6) % 7;
       const days = new Date(y, m + 1, 0).getDate();
-      let html = `<div class="cal-head"><span>${MONTHS_RU[m]} ${y}</span></div>
-        <table class="cal"><tr>${['пн','вт','ср','чт','пт','сб','вс'].map(d => `<th>${d}</th>`).join('')}</tr>`;
+      let html = `<div class="cal-head"><span>${monthNom(m)} ${y}</span></div>
+        <table class="cal"><tr>${[0,1,2,3,4,5,6].map(i => `<th>${dayAbbr(i)}</th>`).join('')}</tr>`;
       let row = '<tr>';
       for (let i = 0; i < startDow; i++) row += '<td></td>';
       for (let d = 1; d <= days; d++){
@@ -2774,9 +2937,9 @@ function mountClock(body, win){
     else if (tab === 'sw'){
       view.innerHTML = `<div class="sw-digits">00:00.0</div>
         <div style="display:flex;gap:8px">
-          <button class="tbtn primary" data-a="go">Старт</button>
-          <button class="tbtn" data-a="lap">Круг</button>
-          <button class="tbtn" data-a="reset">Сброс</button>
+          <button class="tbtn primary" data-a="go">${t('clk.start')}</button>
+          <button class="tbtn" data-a="lap">${t('clk.lap')}</button>
+          <button class="tbtn" data-a="reset">${t('clk.reset')}</button>
         </div><div class="sw-laps"></div>`;
       let t0 = null, acc = 0, laps = [];
       const dig = $('.sw-digits', view);
@@ -2785,33 +2948,33 @@ function mountClock(body, win){
       loop();
       swInt = setInterval(loop, 50);
       $('[data-a=go]', view).onclick = e => {
-        if (t0){ acc += Date.now() - t0; t0 = null; e.target.textContent = 'Старт'; }
-        else { t0 = Date.now(); e.target.textContent = 'Пауза'; }
+        if (t0){ acc += Date.now() - t0; t0 = null; e.target.textContent = t('clk.start'); }
+        else { t0 = Date.now(); e.target.textContent = t('clk.pause'); }
       };
       $('[data-a=lap]', view).onclick = () => {
         if (!t0 && !acc) return;
         laps.unshift(fmt(acc + (t0 ? Date.now() - t0 : 0)));
-        $('.sw-laps', view).innerHTML = laps.map((l, i) => `<div><span>Круг ${laps.length - i}</span><span>${l}</span></div>`).join('');
+        $('.sw-laps', view).innerHTML = laps.map((l, i) => `<div><span>${t('clk.lapN').replace('{n}', laps.length - i)}</span><span>${l}</span></div>`).join('');
       };
       $('[data-a=reset]', view).onclick = () => { t0 = null; acc = 0; laps = []; $('.sw-laps', view).innerHTML = ''; loop(); };
     }
     else if (tab === 'timer'){
       view.innerHTML = `<div class="timer-disp">00:00</div>
         <div style="display:flex;gap:8px">
-          <button class="tbtn" data-a="m1">+1 мин</button>
-          <button class="tbtn" data-a="m5">+5 мин</button>
-          <button class="tbtn" data-a="s30">+30 с</button>
+          <button class="tbtn" data-a="m1">${t('clk.m1')}</button>
+          <button class="tbtn" data-a="m5">${t('clk.m5')}</button>
+          <button class="tbtn" data-a="s30">${t('clk.s30')}</button>
         </div>
         <div style="display:flex;gap:8px">
-          <button class="tbtn primary" data-a="go">Старт</button>
-          <button class="tbtn" data-a="reset">Сброс</button>
+          <button class="tbtn primary" data-a="go">${t('clk.start')}</button>
+          <button class="tbtn" data-a="reset">${t('clk.reset')}</button>
         </div>
-        <div style="color:var(--muted);font-size:12px">По завершении придёт уведомление</div>`;
+        <div style="color:var(--muted);font-size:12px">${t('clk.timerHint')}</div>`;
       let total = 0, left = 0, running = false;
       const dispT = $('.timer-disp', view);
       const fmt = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
       const show = () => dispT.textContent = fmt(Math.max(0, left));
-      const renderBtn = () => $('[data-a=go]', view).textContent = running ? 'Пауза' : 'Старт';
+      const renderBtn = () => $('[data-a=go]', view).textContent = running ? t('clk.pause') : t('clk.start');
       $('[data-a=m1]', view).onclick = () => { total += 60; if (!running) left = total; show(); };
       $('[data-a=m5]', view).onclick = () => { total += 300; if (!running) left = total; show(); };
       $('[data-a=s30]', view).onclick = () => { total += 30; if (!running) left = total; show(); };
@@ -2825,7 +2988,7 @@ function mountClock(body, win){
             show();
             if (left <= 0){
               running = false; clearInterval(tmInt); renderBtn();
-              Notify.push('Таймер', 'bell', 'Время вышло', 'Таймер завершил отсчёт.');
+              Notify.push(t('clk.timer'), 'bell', t('clk.timerDone'), t('clk.timerDoneBody'));
               [0, .25, .5].forEach(t => Sound.tone(880, .16, 'sine', .14, t));
             }
           }, 1000);
@@ -2843,66 +3006,129 @@ function mountClock(body, win){
 /* ---------- Настройки ---------- */
 function mountSettings(body, win, args){
   const sections = [
-    { id: 'personal', name: 'Персонализация', ic: 'brush' },
-    { id: 'sound', name: 'Звук', ic: 'volume' },
-    { id: 'account', name: 'Учётная запись', ic: 'user' },
-    { id: 'about', name: 'О системе', ic: 'info' },
-    { id: 'reset', name: 'Сброс', ic: 'refresh' }
+    { id: 'personal', name: t('set.personal'), ic: 'brush' },
+    { id: 'system', name: t('set.system'), ic: 'monitor' },
+    { id: 'notif', name: t('set.notif'), ic: 'bell' },
+    { id: 'sound', name: t('set.sound'), ic: 'volume' },
+    { id: 'account', name: t('set.account'), ic: 'user' },
+    { id: 'about', name: t('set.about'), ic: 'info' },
+    { id: 'reset', name: t('set.reset'), ic: 'refresh' }
   ];
   let cur = (args && args.section) || 'personal';
   body.innerHTML = `<div class="settings"><div class="set-side"></div><div class="set-view"></div></div>`;
   const side = $('.set-side', body), view = $('.set-view', body);
 
+  /* Строка настройки с тумблером */
+  function rowSwitch(id, title, sub, on){
+    return `<div class="set-row"><div class="lbl"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</div>
+      <div class="dnd ${on ? 'on' : ''}" id="${id}"><div class="sw"></div></div></div>`;
+  }
+
   function renderSide(){
     side.innerHTML = sections.map(s =>
       `<div class="clock-tab ${s.id === cur ? 'sel' : ''}" data-s="${s.id}">${icon(s.ic)}${s.name}</div>`).join('');
-    $$('.clock-tab', side).forEach(t => t.onclick = () => { cur = t.dataset.s; render(); });
+    $$('.clock-tab', side).forEach(t2 => t2.onclick = () => { cur = t2.dataset.s; render(); });
   }
 
   function render(){
     renderSide();
     if (cur === 'personal'){
-      view.innerHTML = `<h2>Персонализация</h2>
-        <div class="set-group"><h3>Обои рабочего стола</h3>
+      view.innerHTML = `<h2>${t('set.personal')}</h2>
+        <div class="set-group"><h3>${t('set.wallpapers')}</h3>
           <div class="wp-pick">${WALLPAPERS.map(w => `
-            <div class="wp-thumb ${w.id === Store.data.wallpaper ? 'sel' : ''}" data-wp="${w.id}" title="${w.name}">
+            <div class="wp-thumb ${w.id === Store.data.wallpaper ? 'sel' : ''}" data-wp="${w.id}" title="${esc(w.name)}">
               <div class="mini wp ${w.id}"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
             </div>`).join('')}</div>
         </div>
-        <div class="set-group"><h3>Акцентный цвет</h3>
+        <div class="set-group"><h3>${t('set.accent')}</h3>
           <div class="acc-pick">${ACCENTS.map(c => `<div class="acc-dot ${c === Store.data.accent ? 'sel' : ''}" data-c="${c}" style="background:${c}"></div>`).join('')}</div>
         </div>
-        <div class="set-group"><h3>Виджеты рабочего стола</h3>
-          <div class="set-row"><div class="lbl"><b>Показывать виджеты</b><small>Часы, загруженность, погода</small></div>
-            <div class="dnd ${Store.data.widgets ? 'on' : ''}" id="set-widgets"><div class="sw"></div></div></div>
+        <div class="set-group"><h3>${t('set.theme')}</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="tbtn ${Store.data.theme !== 'light' ? 'primary' : ''}" id="th-dark">${t('set.themeDark')}</button>
+            <button class="tbtn ${Store.data.theme === 'light' ? 'primary' : ''}" id="th-light">${t('set.themeLight')}</button>
+          </div>
+        </div>
+        <div class="set-group">
+          ${rowSwitch('set-effects', t('set.effects'), t('set.effectsSub'), Store.data.effects !== false)}
+          ${rowSwitch('set-anims', t('set.anims'), t('set.animsSub'), Store.data.anims !== false)}
+          ${rowSwitch('set-widgets', t('set.widgets'), t('set.widgetsSub'), Store.data.widgets)}
         </div>`;
-      $$('.wp-thumb', view).forEach(t => t.onclick = () => { applyWallpaper(t.dataset.wp); render(); });
-      $$('.acc-dot', view).forEach(t => t.onclick = () => { applyAccent(t.dataset.c); render(); });
+      $$('.wp-thumb', view).forEach(el2 => el2.onclick = () => { applyWallpaper(el2.dataset.wp); render(); });
+      $$('.acc-dot', view).forEach(el2 => el2.onclick = () => { applyAccent(el2.dataset.c); render(); });
+      $('#th-dark').onclick = () => { Store.set('theme', 'dark'); applyTheme(); render(); };
+      $('#th-light').onclick = () => { Store.set('theme', 'light'); applyTheme(); render(); };
+      $('#set-effects').onclick = () => { Store.set('effects', Store.data.effects === false); applyEffects(); render(); };
+      $('#set-anims').onclick = () => { Store.set('anims', Store.data.anims === false); applyAnims(); render(); };
       $('#set-widgets').onclick = () => {
         Store.set('widgets', !Store.data.widgets);
         $('#widgets').classList.toggle('hidden', !Store.data.widgets);
         render();
       };
     }
+    else if (cur === 'system'){
+      view.innerHTML = `<h2>${t('set.system')}</h2>
+        <div class="set-group"><h3>${t('set.lang')}</h3>
+          <div style="display:flex;gap:8px">
+            <button class="tbtn ${LANG() !== 'en' ? 'primary' : ''}" id="lg-ru">${t('tray.langRu')}</button>
+            <button class="tbtn ${LANG() === 'en' ? 'primary' : ''}" id="lg-en">${t('tray.langEn')}</button>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">${t('set.langSub')}</p>
+        </div>
+        <div class="set-group"><h3>${t('set.timeFmt')}</h3>
+          <div style="display:flex;gap:8px">
+            <button class="tbtn ${Store.data.timeFmt !== '12' ? 'primary' : ''}" id="tf-24">${t('set.time24')}</button>
+            <button class="tbtn ${Store.data.timeFmt === '12' ? 'primary' : ''}" id="tf-12">${t('set.time12')}</button>
+          </div>
+        </div>
+        <div class="set-group"><h3>${t('set.night')}</h3>
+          <div class="set-row">${icon('moon')}<input type="range" id="nl-range" min="0" max="100" value="${Store.data.nightlight || 0}" style="flex:1">
+            <span style="font-size:12px;color:var(--muted);width:38px;text-align:right">${Store.data.nightlight || 0}%</span></div>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">${t('set.nightSub')}</p>
+        </div>
+        <div class="set-group">
+          ${rowSwitch('set-icons', t('set.icons'), t('set.iconsSub'), Store.data.showIcons !== false)}
+        </div>`;
+      $('#lg-ru').onclick = () => { win.args = Object.assign({}, win.args, { section: 'system' }); Store.set('lang', 'RU'); applyLang(); };
+      $('#lg-en').onclick = () => { win.args = Object.assign({}, win.args, { section: 'system' }); Store.set('lang', 'EN'); applyLang(); };
+      $('#tf-24').onclick = () => { Store.set('timeFmt', '24'); System.tick(); render(); };
+      $('#tf-12').onclick = () => { Store.set('timeFmt', '12'); System.tick(); render(); };
+      const nl = $('#nl-range');
+      nl.oninput = () => {
+        Store.set('nightlight', +nl.value);
+        applyNightlight();
+        nl.nextElementSibling.textContent = nl.value + '%';
+      };
+      $('#set-icons').onclick = () => { Store.set('showIcons', Store.data.showIcons === false); applyIcons(); render(); };
+    }
+    else if (cur === 'notif'){
+      view.innerHTML = `<h2>${t('set.notif')}</h2>
+        <div class="set-group">
+          ${rowSwitch('set-dnd', t('set.dnd'), t('set.dndSub'), Store.data.dnd)}
+          ${rowSwitch('set-sndn', t('set.sndNotif'), t('set.sndNotifSub'), Store.data.sndNotif !== false)}
+        </div>`;
+      $('#set-dnd').onclick = () => { Store.set('dnd', !Store.data.dnd); render(); };
+      $('#set-sndn').onclick = () => { Store.set('sndNotif', Store.data.sndNotif === false); render(); };
+    }
     else if (cur === 'sound'){
-      view.innerHTML = `<h2>Звук</h2>
-        <div class="set-group"><h3>Громкость системы</h3>
+      view.innerHTML = `<h2>${t('set.sound')}</h2>
+        <div class="set-group"><h3>${t('set.volume')}</h3>
           <div class="set-row">${icon('volume')}<input type="range" id="snd-vol" min="0" max="100" value="${Store.data.volume}" style="flex:1">
             <span style="font-size:12px;color:var(--muted);width:38px;text-align:right">${Store.data.volume}%</span></div>
-          <button class="tbtn" id="snd-test">Тест звука</button>
-          <p style="font-size:12px;color:var(--muted);margin-top:10px">Звук синтезируется через Web Audio — ползунок влияет на все приложения системы.</p>
+          <button class="tbtn" id="snd-test">${t('set.test')}</button>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">${t('set.soundNote')}</p>
         </div>`;
       const r = $('#snd-vol');
       r.oninput = () => { Sound.setVolume(+r.value); r.nextElementSibling.textContent = r.value + '%'; };
       $('#snd-test').onclick = () => { Sound.ensure(); Sound.tone(523, .15, 'sine', .15); Sound.tone(659, .15, 'sine', .12, .13); Sound.tone(784, .22, 'sine', .12, .26); };
     }
     else if (cur === 'account'){
-      view.innerHTML = `<h2>Учётная запись</h2>
-        <div class="set-group"><h3>Имя пользователя</h3>
+      view.innerHTML = `<h2>${t('set.account')}</h2>
+        <div class="set-group"><h3>${t('set.name')}</h3>
           <div class="set-row"><input class="app-input" id="acc-name" value="${esc(Store.data.user)}" style="flex:1">
-            <button class="tbtn primary" id="acc-save">Сохранить</button></div>
+            <button class="tbtn primary" id="acc-save">${t('set.save')}</button></div>
         </div>
-        <div class="set-group"><h3>Аватар</h3>
+        <div class="set-group"><h3>${t('set.avatar')}</h3>
           <div class="av-pick">${AVATARS.map((a, i) => `<div class="av-opt ${i === Store.data.avatar ? 'sel' : ''}" data-i="${i}">${a}</div>`).join('')}</div>
         </div>`;
       $('#acc-save').onclick = () => {
@@ -2910,7 +3136,7 @@ function mountSettings(body, win, args){
         if (v){
           Store.set('user', v);
           $('#lock-user').textContent = v;
-          Notify.push('Настройки', 'user', 'Профиль обновлён', `Имя изменено на «${v}».`);
+          Notify.push(t('set.notif'), 'user', t('set.profileUpd'), t('set.nameChanged').replace('{n}', v));
         }
       };
       $$('.av-opt', view).forEach(a => a.onclick = () => {
@@ -2922,32 +3148,31 @@ function mountSettings(body, win, args){
     else if (cur === 'about'){
       const up = System.uptime();
       const cnt = FS.countAll();
-      view.innerHTML = `<h2>О системе</h2>
+      view.innerHTML = `<h2>${t('set.about')}</h2>
         <div class="set-group">
-          <div class="kv"><span>Система</span><b>Ярнекс 1.0 «Облачная»</b></div>
-          <div class="kv"><span>Ядро</span><b>YarnCore 1.0</b></div>
-          <div class="kv"><span>Оболочка</span><b>NimbusShell</b></div>
-          <div class="kv"><span>Маскот</span><b>Клаудик, оранжевое облако</b></div>
-          <div class="kv"><span>Время работы</span><b>${pad(Math.floor(up / 3600))}:${pad(Math.floor(up / 60) % 60)}:${pad(up % 60)}</b></div>
+          <div class="kv"><span>${t('set.sys')}</span><b>${t('set.osVal')}</b></div>
+          <div class="kv"><span>${t('set.kernel')}</span><b>YarnCore 1.0</b></div>
+          <div class="kv"><span>${t('set.shell')}</span><b>NimbusShell</b></div>
+          <div class="kv"><span>${t('set.mascot')}</span><b>${t('set.mascotVal')}</b></div>
+          <div class="kv"><span>${t('set.uptime')}</span><b>${pad(Math.floor(up / 3600))}:${pad(Math.floor(up / 60) % 60)}:${pad(up % 60)}</b></div>
         </div>
-        <div class="set-group"><h3>«Железо»</h3>
-          <div class="kv"><span>Процессор</span><b>Nimbus N1 · 4 облако-ядра</b></div>
-          <div class="kv"><span>Память</span><b>16 ТиБ туманной памяти</b></div>
-          <div class="kv"><span>Накопитель</span><b>localStorage, ${FS.fmtSize(JSON.stringify(FS.root).length)} занято</b></div>
-          <div class="kv"><span>Файловая система</span><b>${cnt.files} файлов в ${cnt.dirs} папках</b></div>
-          <div class="kv"><span>Разрешение</span><b>${window.innerWidth}×${window.innerHeight}</b></div>
-          <div class="kv"><span>Сеть</span><b>${esc(Store.data.net)}</b></div>
+        <div class="set-group"><h3>${t('set.hw')}</h3>
+          <div class="kv"><span>${t('set.cpu')}</span><b>${t('set.cpuVal')}</b></div>
+          <div class="kv"><span>${t('set.ram')}</span><b>${t('set.ramVal')}</b></div>
+          <div class="kv"><span>${t('set.disk')}</span><b>localStorage, ${FS.fmtSize(JSON.stringify(FS.root).length)} ${t('set.used')}</b></div>
+          <div class="kv"><span>${t('set.fs')}</span><b>${t('set.filesIn').replace('{f}', cnt.files).replace('{d}', cnt.dirs)}</b></div>
+          <div class="kv"><span>${t('set.res')}</span><b>${window.innerWidth}×${window.innerHeight}</b></div>
+          <div class="kv"><span>${t('set.net')}</span><b>${esc(Store.data.net)}</b></div>
         </div>`;
     }
     else if (cur === 'reset'){
-      view.innerHTML = `<h2>Сброс системы</h2>
+      view.innerHTML = `<h2>${t('set.resetTitle')}</h2>
         <div class="set-group">
-          <p style="font-size:13px;color:#c7c7c7;line-height:1.7;margin-bottom:14px">
-            Заводской сброс удалит все файлы, заметки и настройки Ярнекс в этом браузере и восстановит исходное состояние системы.</p>
-          <button class="btn danger" id="set-reset">Сбросить Ярнекс до заводских настроек</button>
+          <p style="font-size:13px;color:#c7c7c7;line-height:1.7;margin-bottom:14px">${t('set.resetText')}</p>
+          <button class="btn danger" id="set-reset">${t('set.resetBtn')}</button>
         </div>`;
       $('#set-reset').onclick = async () => {
-        const ok = await Modal.confirm('Сброс системы', 'Все файлы, заметки и настройки будут удалены безвозвратно. Продолжить?');
+        const ok = await Modal.confirm(t('set.resetTitle'), t('set.resetConfirm'));
         if (ok) System.reset();
       };
     }
@@ -2962,11 +3187,11 @@ function mountTaskmgr(body, win){
   body.innerHTML = `
     <div class="tmgr">
       <div class="tmgr-graphs">
-        <div class="tmgr-g"><h5>Процессор <b data-g="cpu">0%</b></h5><canvas data-c="cpu"></canvas></div>
-        <div class="tmgr-g"><h5>Память <b data-g="ram">0%</b></h5><canvas data-c="ram"></canvas></div>
+        <div class="tmgr-g"><h5>${t('tm.cpu')} <b data-g="cpu">0%</b></h5><canvas data-c="cpu"></canvas></div>
+        <div class="tmgr-g"><h5>${t('tm.ram')} <b data-g="ram">0%</b></h5><canvas data-c="ram"></canvas></div>
       </div>
       <div class="tmgr-table">
-        <div class="tmgr-row head"><span>Процесс</span><span>ЦП</span><span>Память</span><span></span></div>
+        <div class="tmgr-row head"><span>${t('tm.proc')}</span><span>${t('tm.cpuCol')}</span><span>${t('tm.ram')}</span><span></span></div>
         <div data-t="rows"></div>
       </div>
     </div>`;
@@ -3029,7 +3254,7 @@ function mountTaskmgr(body, win){
       const r = el('div', 'tmgr-row',
         `<span class="nm">${icon(w.app.icon)}${esc(w.app.name)} <span style="color:var(--muted);font-size:11px">· ${w.id}</span></span>
          <span>${s.c.toFixed(1)}%</span><span>${Math.round(s.r)} МБ</span>
-         <button>Снять задачу</button>`);
+         <button>${t('tm.endTask')}</button>`);
       $('button', r).onclick = () => WM.close(w);
       rowsEl.appendChild(r);
     });
@@ -3049,23 +3274,23 @@ function mountPaint(body, win, args){
   body.innerHTML = `
     <div class="paint">
       <div class="paint-tools">
-        <button class="ibtn on" data-t="brush" title="Кисть">${icon('brush')}</button>
-        <button class="ibtn" data-t="eraser" title="Ластик">${icon('eraser')}</button>
-        <button class="ibtn" data-t="line" title="Линия">${icon('line')}</button>
-        <button class="ibtn" data-t="rect" title="Прямоугольник">${icon('rect')}</button>
+        <button class="ibtn on" data-t="brush" title="${t('pn.brush')}">${icon('brush')}</button>
+        <button class="ibtn" data-t="eraser" title="${t('pn.eraser')}">${icon('eraser')}</button>
+        <button class="ibtn" data-t="line" title="${t('pn.line')}">${icon('line')}</button>
+        <button class="ibtn" data-t="rect" title="${t('pn.rect')}">${icon('rect')}</button>
         <span class="tb-sep"></span>
         <div class="swatch-wrap" style="display:flex;gap:5px;align-items:center">
           ${COLORS.map((c, i) => `<div class="swatch ${i === 1 ? 'sel' : ''}" data-c="${c}" style="background:${c}"></div>`).join('')}
         </div>
         <span class="tb-sep"></span>
-        <input type="range" class="paint-size" min="1" max="40" value="4" title="Размер">
+        <input type="range" class="paint-size" min="1" max="40" value="4" title="${t('pn.size')}">
         <span style="font-size:11.5px;color:var(--muted)" data-s="size">4 px</span>
         <span style="flex:1"></span>
-        <button class="ibtn" data-a="clear" title="Очистить">${icon('trash')}</button>
-        <button class="tbtn" data-a="save">Сохранить</button>
+        <button class="ibtn" data-a="clear" title="${t('pn.clear')}">${icon('trash')}</button>
+        <button class="tbtn" data-a="save">${t('pn.save')}</button>
       </div>
       <div class="paint-wrap"><canvas width="${W}" height="${H}"></canvas></div>
-      <div class="status-bar"><span data-s="info">${path ? esc(path) : 'Новый рисунок'}</span><span style="margin-left:auto">инструмент: кисть</span></div>
+      <div class="status-bar"><span data-s="info">${path ? esc(path) : t('pn.newPic')}</span><span style="margin-left:auto">${t('pn.tool').replace('{n}', t('pn.brush'))}</span></div>
     </div>`;
   const cv = $('canvas', body);
   const ctx = cv.getContext('2d');
@@ -3126,7 +3351,7 @@ function mountPaint(body, win, args){
   $$('.paint-tools [data-t]', body).forEach(b => b.onclick = () => {
     tool = b.dataset.t;
     $$('.paint-tools [data-t]', body).forEach(x => x.classList.toggle('on', x === b));
-    $('[data-s=info]', body).parentElement.lastElementChild.textContent = 'инструмент: ' + ({ brush: 'кисть', eraser: 'ластик', line: 'линия', rect: 'прямоугольник' }[tool]);
+    $('[data-s=info]', body).parentElement.lastElementChild.textContent = t('pn.tool').replace('{n}', ({ brush: t('pn.brush'), eraser: t('pn.eraser'), line: t('pn.line'), rect: t('pn.rect') }[tool]));
   });
   $$('.swatch', body).forEach(s => s.onclick = () => {
     color = s.dataset.c;
@@ -3137,20 +3362,20 @@ function mountPaint(body, win, args){
     $('[data-s=size]', body).textContent = size + ' px';
   };
   $('[data-a=clear]', body).onclick = async () => {
-    if (await Modal.confirm('Очистить холст', 'Рисунок будет полностью стёрт.')){
+    if (await Modal.confirm(t('pn.clearTitle'), t('pn.clearBody'))){
       ctx.fillStyle = '#101010'; ctx.fillRect(0, 0, W, H);
     }
   };
   $('[data-a=save]', body).onclick = async () => {
-    let name = curPath ? FS.baseName(curPath) : 'рисунок.yarnpic';
-    const nm = await Modal.prompt('Сохранить рисунок', 'Имя файла (в папке «Изображения»)', name);
+    let name = curPath ? FS.baseName(curPath) : t('pn.defaultName');
+    const nm = await Modal.prompt(t('pn.saveTitle'), t('pn.saveIn'), name);
     if (!nm) return;
     const fname = /\.yarnpic$/i.test(nm) ? nm : nm + '.yarnpic';
     const target = FS.join('/Изображения', FS.uniqueName('/Изображения', fname));
     FS.writeFile(target, JSON.stringify({ w: W, h: H, data: cv.toDataURL('image/png') }), 'file-img');
     curPath = target;
     $('[data-s=info]', body).textContent = target;
-    Notify.push('Кисть', 'brush', 'Рисунок сохранён', FS.baseName(target) + ' → папка «Изображения»');
+    Notify.push(appName(APPS.paint), 'brush', t('pn.saved'), t('pn.savedBody').replace('{n}', FS.baseName(target)));
   };
 }
 </script>
@@ -3188,8 +3413,8 @@ function mountMusic(body, win){
         <div class="music-art">${icon('music')}</div>
         <div><b data-a="name"></b><small data-a="author"></small></div>
         <span style="flex:1"></span>
-        <button class="ibtn" data-a="vol-" title="Тише">${icon('minus')}</button>
-        <button class="ibtn" data-a="vol+" title="Громче">${icon('plus')}</button>
+        <button class="ibtn" data-a="vol-" title="${t('mu.quieter')}">${icon('minus')}</button>
+        <button class="ibtn" data-a="vol+" title="${t('mu.louder')}">${icon('plus')}</button>
       </div>
       <div class="music-prog"><time data-a="t1">0:00</time><input type="range" data-a="seek" min="0" max="100" value="0"><time data-a="t2">0:00</time></div>
       <div class="music-ctrl">
@@ -3218,7 +3443,7 @@ function mountMusic(body, win){
       listEl.appendChild(d);
     });
     $('[data-a=name]', body).textContent = TRACKS[cur].name;
-    $('[data-a=author]', body).textContent = TRACKS[cur].author + ' · Ярнекс-синтез';
+    $('[data-a=author]', body).textContent = TRACKS[cur].author + ' · ' + t('mu.synth');
     $('[data-a=t2]', body).textContent = fmtDur(dur());
   }
   const fmtDur = s => Math.floor(s / 60) + ':' + pad(Math.round(s % 60));
@@ -3290,7 +3515,8 @@ function mountMusic(body, win){
 
 /* ---------- Браузер: локальные страницы, вкладки ---------- */
 function mountBrowser(body, win, args){
-  const tabs = [{ url: 'start', title: 'Старт' }];
+  /* У каждой вкладки своя история — работают назад/вперёд */
+  const tabs = [{ url: 'start', hist: ['start'], hIdx: 0 }];
   let active = 0;
 
   const WIKI = {
@@ -3317,22 +3543,22 @@ function mountBrowser(body, win, args){
   function siteStart(){
     return `<div class="site">
       <h1>Ярне<em>кс</em> Старт</h1>
-      <div class="sub">Локальная страница обозревателя Облако-Навигатор</div>
-      <div class="site-search"><input data-a="q" placeholder="Найти в Ярнексе или в вики…"><button data-a="go">Найти</button></div>
-      <h2>Сайты Ярнекса</h2>
+      <div class="sub">${t('br.homeSub')}</div>
+      <div class="site-search"><input data-a="q" placeholder="${t('br.homePh')}"><button data-a="go">${t('br.find')}</button></div>
+      <h2>${t('br.sites')}</h2>
       <p><a data-href="wiki">Вики Ярнекса</a> — статьи об оконном менеджере, файловой системе и Клаудике.<br>
       <a data-href="news">Облачные новости</a> — что нового в системе.<br>
       <a data-href="about">О системе</a> — версия, ядро, маскот.</p>
-      <h2>Быстрый запуск</h2>
+      <h2>${t('br.quick')}</h2>
       <p><a data-open="terminal">Терминал</a> · <a data-open="notepad">Блокнот</a> · <a data-open="paint">Кисть</a> · <a data-open="music">Музыка</a></p>
     </div>`;
   }
   function siteSearch(q){
     const hits = Object.keys(WIKI).filter(k => k.toLowerCase().includes(q.toLowerCase()) || WIKI[k].toLowerCase().includes(q.toLowerCase()));
     return `<div class="site">
-      <h1>Поиск: <em>${esc(q)}</em></h1>
-      <div class="sub">${hits.length} совпадений в вики</div>
-      ${hits.map(h => `<div class="sr-item" data-href="wiki:${h}"><b>${esc(h)}</b><p>${WIKI[h].replace(/<[^>]+>/g, ' ').slice(0, 120)}…</p></div>`).join('') || '<p>Ничего не найдено. Попробуйте «облако», «окна», «файлы».</p>'}
+      <h1>${t('br.searchTitle')}: <em>${esc(q)}</em></h1>
+      <div class="sub">${t('br.hits').replace('{n}', hits.length)}</div>
+      ${hits.map(h => `<div class="sr-item" data-href="wiki:${h}"><b>${esc(h)}</b><p>${WIKI[h].replace(/<[^>]+>/g, ' ').slice(0, 120)}…</p></div>`).join('') || `<p>${t('br.noHits')}</p>`}
     </div>`;
   }
   function siteWiki(key){
@@ -3373,9 +3599,9 @@ function mountBrowser(body, win, args){
     if (url === 'about') return siteAbout();
     if (url.startsWith('wiki')) return siteWiki(url.startsWith('wiki:') ? url.slice(5) : '');
     if (url.startsWith('search:')) return siteSearch(url.slice(7));
-    return `<div class="site"><h1>Страница не найдена</h1><div class="sub">Адрес «${esc(url)}» не существует в сети Ярнекса.</div><p><a data-href="start">На главную</a></p></div>`;
+    return `<div class="site"><h1>${t('br.notFound')}</h1><div class="sub">${t('br.addr404').replace('{n}', esc(url))}</div><p><a data-href="start">${t('br.home')}</a></p></div>`;
   }
-  const pageTitle = url => url === 'start' ? 'Старт' : url === 'news' ? 'Новости' : url === 'about' ? 'О системе' : url.startsWith('wiki:') ? 'Вики: ' + url.slice(5) : url.startsWith('search:') ? 'Поиск' : url;
+  const pageTitle = url => url === 'start' ? t('br.home') : url === 'news' ? t('br.news') : url === 'about' ? t('br.about') : url.startsWith('wiki:') ? t('br.wiki') + ': ' + url.slice(5) : url.startsWith('search:') ? t('br.search') : url;
 
   function renderTabs(){
     const tb = $('.br-tabs', body);
@@ -3392,22 +3618,37 @@ function mountBrowser(body, win, args){
       tb.appendChild(d);
     });
     const add = el('button', 'ibtn', icon('plus'));
-    add.onclick = () => { tabs.push({ url: 'start', title: 'Старт' }); active = tabs.length - 1; render(); };
+    add.onclick = () => { tabs.push({ url: 'start', hist: ['start'], hIdx: 0 }); active = tabs.length - 1; render(); };
     tb.appendChild(add);
   }
   function render(){
     renderTabs();
-    const url = tabs[active].url;
-    $('.br-url input', body).value = url === 'start' ? 'start://домашняя' : url;
+    const tab = tabs[active];
+    const url = tab.url;
+    $('.br-url input', body).value = url === 'start' ? 'start://home' : url;
     const page = $('.br-page', body);
     page.innerHTML = pageHTML(url);
     page.scrollTop = 0;
     $$('[data-href]', page).forEach(a => a.onclick = () => nav(a.dataset.href));
     $$('[data-open]', page).forEach(a => a.onclick = () => WM.open(a.dataset.open));
+    $('[data-a=back]', body).disabled = tab.hIdx <= 0;
+    $('[data-a=fwd]', body).disabled = tab.hIdx >= tab.hist.length - 1;
   }
   function nav(url){
-    tabs[active].url = url;
-    tabs[active].title = pageTitle(url);
+    const tab = tabs[active];
+    tab.url = url;
+    /* Обрезаем «вперёд» при переходе с середины истории */
+    tab.hist = tab.hist.slice(0, tab.hIdx + 1);
+    tab.hist.push(url);
+    tab.hIdx = tab.hist.length - 1;
+    render();
+  }
+  function goHist(step){
+    const tab = tabs[active];
+    const i = clamp(tab.hIdx + step, 0, tab.hist.length - 1);
+    if (i === tab.hIdx) return;
+    tab.hIdx = i;
+    tab.url = tab.hist[i];
     render();
   }
 
@@ -3415,9 +3656,11 @@ function mountBrowser(body, win, args){
     <div class="browser">
       <div class="br-tabs"></div>
       <div class="br-nav">
-        <button class="ibtn" data-a="home" title="Домой">${icon('home')}</button>
+        <button class="ibtn" data-a="back" title="${t('br.back')}">${icon('chevL')}</button>
+        <button class="ibtn" data-a="fwd" title="${t('br.fwd')}">${icon('chevR')}</button>
+        <button class="ibtn" data-a="home" title="${t('br.homeTt')}">${icon('home')}</button>
         <div class="br-url">${icon('wifi')}<input spellcheck="false"></div>
-        <button class="ibtn" data-a="go" title="Перейти">${icon('chevR')}</button>
+        <button class="ibtn" data-a="go" title="${t('br.go')}">${icon('chevR')}</button>
       </div>
       <div class="br-page"></div>
     </div>`;
@@ -3429,6 +3672,8 @@ function mountBrowser(body, win, args){
     else nav('search:' + v.replace(/^start:\/\//, '').replace(/^https?:\/\//, ''));
   };
   $('[data-a=go]', body).onclick = go;
+  $('[data-a=back]', body).onclick = () => goHist(-1);
+  $('[data-a=fwd]', body).onclick = () => goHist(1);
   $('[data-a=home]', body).onclick = () => nav('start');
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
   render();
@@ -3438,25 +3683,25 @@ function mountBrowser(body, win, args){
 function mountWeather(body, win){
   const ic = { sun: 'sun', cloud: 'weather', rain: 'weather', snow: 'weather' };
   const week = [
-    { d: 'Сегодня',    ic: 'weather', desc: 'Облачно, туман',   hi: 2,  lo: -4 },
-    { d: 'Завтра',     ic: 'sun',     desc: 'Ясно, морозно',    hi: 4,  lo: -6 },
-    { d: 'Среда',      ic: 'weather', desc: 'Переменная облачность', hi: 1, lo: -3 },
-    { d: 'Четверг',    ic: 'weather', desc: 'Снег с дождём',    hi: 0,  lo: -2 },
-    { d: 'Пятница',    ic: 'weather', desc: 'Небольшой снег',   hi: -1, lo: -7 },
-    { d: 'Суббота',    ic: 'sun',     desc: 'Солнечно',         hi: 3,  lo: -5 },
-    { d: 'Воскресенье',ic: 'weather', desc: 'Облачно',          hi: 2,  lo: -3 }
+    { d: t('we.today'),   ic: 'weather', desc: t('we.desc1'), hi: 2,  lo: -4 },
+    { d: t('we.tomorrow'),ic: 'sun',     desc: t('we.desc2'), hi: 4,  lo: -6 },
+    { d: dayName(3),      ic: 'weather', desc: t('we.desc3'), hi: 1,  lo: -3 },
+    { d: dayName(4),      ic: 'weather', desc: t('we.desc4'), hi: 0,  lo: -2 },
+    { d: dayName(5),      ic: 'weather', desc: t('we.desc5'), hi: -1, lo: -7 },
+    { d: dayName(6),      ic: 'sun',     desc: t('we.desc6'), hi: 3,  lo: -5 },
+    { d: dayName(0),      ic: 'weather', desc: t('we.desc7'), hi: 2,  lo: -3 }
   ];
   body.innerHTML = `<div class="weather">
     <div class="now">
       <svg class="ic" viewBox="0 0 24 24"><use href="#i-weather"/></svg>
-      <div><div class="city">Облачный Город</div><div class="temp">−3°</div><div class="desc">Облачно, лёгкий туман · ветер 3 м/с · влажность 84%</div></div>
+      <div><div class="city">${t('we.city')}</div><div class="temp">−3°</div><div class="desc">${t('we.mainDesc')}</div></div>
     </div>
-    <h2 style="font-size:15px;font-weight:600;margin-bottom:12px">Прогноз на неделю</h2>
+    <h2 style="font-size:15px;font-weight:600;margin-bottom:12px">${t('we.week')}</h2>
     <div class="wdays">${week.map(d => `
       <div class="wday"><b>${d.d}</b><svg class="icon" viewBox="0 0 24 24"><use href="#i-${d.ic}"/></svg>
         <span style="font-size:11.5px;color:var(--muted)">${d.desc}</span>
         <span class="hi">${d.hi > 0 ? '+' : ''}${d.hi}°</span><span class="lo">${d.lo}°</span></div>`).join('')}</div>
-    <p style="margin-top:20px;font-size:12px;color:var(--muted)">Прогноз подготовлен метеослужбой «Стратосфера». Данные вымышленные, облака настоящие.</p>
+    <p style="margin-top:20px;font-size:12px;color:var(--muted)">${t('we.src')}</p>
   </div>`;
 }
 
@@ -3467,15 +3712,15 @@ function mountNotes(body, win){
     <div class="notes">
       <div class="notes-side">
         <div class="app-bar" style="border-bottom:1px solid var(--stroke-soft)">
-          <button class="ibtn" data-a="new" title="Новая заметка">${icon('plus')}</button>
-          <button class="ibtn" data-a="del" title="Удалить заметку">${icon('trash')}</button>
+          <button class="ibtn" data-a="new" title="${t('nt.new')}">${icon('plus')}</button>
+          <button class="ibtn" data-a="del" title="${t('nt.del')}">${icon('trash')}</button>
         </div>
         <div class="notes-list"></div>
       </div>
       <div class="notes-area">
-        <input class="note-title" placeholder="Заголовок">
-        <textarea class="note-text" placeholder="Текст заметки — сохраняется автоматически…"></textarea>
-        <div class="status-bar"><span data-a="status">автосохранение включено</span></div>
+        <input class="note-title" placeholder="${t('nt.titlePh')}">
+        <textarea class="note-text" placeholder="${t('nt.textPh')}"></textarea>
+        <div class="status-bar"><span data-a="status">${t('nt.autosave')}</span></div>
       </div>
     </div>`;
   const listEl = $('.notes-list', body);
@@ -3485,11 +3730,11 @@ function mountNotes(body, win){
   const save = debounce(() => {
     const n = Store.data.notes.find(x => x.id === curId);
     if (!n) return;
-    n.title = titleEl.value || 'Без названия';
+    n.title = titleEl.value || t('nt.untitled');
     n.text = textEl.value;
     n.time = Date.now();
     Store.save();
-    $('[data-a=status]', body).textContent = 'сохранено ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    $('[data-a=status]', body).textContent = t('nt.saved') + ' ' + fmtTime(new Date());
     renderList();
   }, 600);
   titleEl.oninput = save;
@@ -3499,7 +3744,7 @@ function mountNotes(body, win){
     listEl.innerHTML = '';
     Store.data.notes.slice().sort((a, b) => b.time - a.time).forEach(n => {
       const c = el('div', 'note-card' + (n.id === curId ? ' sel' : ''),
-        `<b>${esc(n.title || 'Без названия')}</b><small>${esc((n.text || '').split('\n')[0] || 'пусто')}</small>`);
+        `<b>${esc(n.title || t('nt.untitled'))}</b><small>${esc((n.text || '').split('\n')[0] || t('nt.emptyWord'))}</small>`);
       c.onclick = () => { curId = n.id; open(); };
       listEl.appendChild(c);
     });
@@ -3512,7 +3757,7 @@ function mountNotes(body, win){
   }
   $('[data-a=new]', body).onclick = () => {
     const id = Math.max(0, ...Store.data.notes.map(n => n.id)) + 1;
-    Store.data.notes.unshift({ id, title: 'Новая заметка', text: '', time: Date.now() });
+    Store.data.notes.unshift({ id, title: t('nt.new'), text: '', time: Date.now() });
     Store.save();
     curId = id; open();
     titleEl.focus();
@@ -3520,7 +3765,7 @@ function mountNotes(body, win){
   $('[data-a=del]', body).onclick = async () => {
     if (!Store.data.notes.length) return;
     const n = Store.data.notes.find(x => x.id === curId);
-    if (await Modal.confirm('Удалить заметку', `«${n ? n.title : 'Заметка'}» будет удалена.`)){
+    if (await Modal.confirm(t('nt.del'), t('nt.delBody').replace('{n}', n ? n.title : t('nt.new')))){
       Store.data.notes = Store.data.notes.filter(x => x.id !== curId);
       curId = Store.data.notes[0] ? Store.data.notes[0].id : null;
       Store.save();
@@ -3537,12 +3782,12 @@ function mount2048(body, win){
   body.innerHTML = `
     <div class="g2048">
       <div class="g2048-head">
-        <div class="g2048-score"><small>Счёт</small><b data-a="score">0</b></div>
-        <div class="g2048-score"><small>Рекорд</small><b data-a="best">${Store.data.best2048}</b></div>
-        <button class="tbtn" data-a="new">Заново</button>
+        <div class="g2048-score"><small>${t('g2048.score')}</small><b data-a="score">0</b></div>
+        <div class="g2048-score"><small>${t('g2048.best')}</small><b data-a="best">${Store.data.best2048}</b></div>
+        <button class="tbtn" data-a="new">${t('g2048.new')}</button>
       </div>
       <div class="g2048-board"></div>
-      <div class="g2048-hint">Стрелки на клавиатуре или свайп мышью. Складывайте одинаковые плитки до 2048.</div>
+      <div class="g2048-hint">${t('g2048.hint')}</div>
     </div>`;
   const board = $('.g2048-board', body);
 
@@ -3600,9 +3845,19 @@ function mount2048(body, win){
       spawn();
       if (score > Store.data.best2048) Store.set('best2048', score);
       render();
+      if (!canMoveAny()) $('.g2048-hint', body).textContent = t('g2048.over');
     }
   }
-  function newGame(){ grid = Array.from({ length: 4 }, () => Array(4).fill(0)); score = 0; spawn(); spawn(); render(); }
+  function canMoveAny(){
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++){
+      const v = grid[y][x];
+      if (!v) return true;
+      if (x < 3 && grid[y][x + 1] === v) return true;
+      if (y < 3 && grid[y + 1][x] === v) return true;
+    }
+    return false;
+  }
+  function newGame(){ grid = Array.from({ length: 4 }, () => Array(4).fill(0)); score = 0; spawn(); spawn(); $('.g2048-hint', body).textContent = t('g2048.hint'); render(); }
   $('[data-a=new]', body).onclick = newGame;
   win.keyHandler = e => {
     const m = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3 };
@@ -3627,11 +3882,11 @@ function mountMines(body, win){
     <div class="mines">
       <div class="mines-head">
         <div class="st" data-a="flags">010</div>
-        <button class="tbtn" data-a="new">Новая игра</button>
+        <button class="tbtn" data-a="new">${t('ms.new')}</button>
         <div class="st" data-a="time">000</div>
       </div>
       <div class="mines-board" style="grid-template-columns:repeat(${W},30px)"></div>
-      <div class="g2048-hint">Левый клик — открыть, правый — флажок. Обойдите все мины.</div>
+      <div class="g2048-hint">${t('ms.hint')}</div>
     </div>`;
   const boardEl = $('.mines-board', body);
   const flagsEl = $('[data-a=flags]', body);
@@ -3675,7 +3930,7 @@ function mountMines(body, win){
     if (cells[i] === -1){
       over = true; clearInterval(tInt);
       render(true);
-      Notify.push('Сапёр', 'bomb', 'Подрыв', 'Вы наткнулись на мину. Попробуйте ещё раз!');
+      Notify.push(appName(APPS.mines), 'bomb', t('ms.boomT'), t('ms.boomBody'));
       return;
     }
     if (cells[i] === 0) neighbors(i).forEach(n => open(n));
@@ -3683,7 +3938,7 @@ function mountMines(body, win){
     /* победа */
     if (opened.size === W * H - MINES){
       over = true; clearInterval(tInt);
-      Notify.push('Сапёр', 'check', 'Победа', `Поле разминировано за ${time} с!`);
+      Notify.push(appName(APPS.mines), 'check', t('ms.winT'), t('ms.winBody').replace('{n}', time));
     }
   }
   function render(revealAll){
@@ -3715,39 +3970,615 @@ function mountMines(body, win){
 <script>
 'use strict';
 /* ============================================================
+   ЛОКАЛИЗАЦИЯ (RU/EN): словарь, функция t(), мгновенное
+   переключение языка с перерисовкой всех открытых экранов
+   ============================================================ */
+const I18N = {
+  ru: {
+    'boot.steps': 'Инициализация ядра Ярнекс|Проверка облачной файловой системы|Запуск NimbusShell|Прогрев оранжевого Клаудика|Загрузка интерфейса',
+    'boot.skip': 'Нажмите любую клавишу, чтобы ускорить',
+    'lock.hint': 'Пароль по умолчанию: <b>yarnex</b> — или просто нажмите Enter',
+    'lock.err': 'Неверный пароль. Подсказка на экране.',
+    'greet.title': 'Ярнекс готов',
+    'greet.body': 'Привет, {n}. Правый клик по столу открывает меню системы.',
+    'ctx.refresh': 'Обновить', 'ctx.newFolder': 'Новая папка', 'ctx.newFile': 'Новый текстовый файл',
+    'ctx.newFileName': 'Новый файл.txt', 'ctx.changeWallpaper': 'Сменить обои', 'ctx.arrange': 'Упорядочить иконки',
+    'ctx.personalize': 'Персонализация', 'ctx.taskmgr': 'Диспетчер задач', 'ctx.properties': 'Свойства системы',
+    'ctx.open': 'Открыть', 'ctx.rename': 'Переименовать', 'ctx.delete': 'Удалить',
+    'ctx.restore': 'Восстановить', 'ctx.emptyTrash': 'Очистить Корзину',
+    'modal.folderName': 'Имя папки', 'modal.fileName': 'Имя файла', 'modal.newName': 'Новое имя',
+    'modal.error': 'Ошибка', 'modal.nameTaken': 'Такое имя уже занято в этой папке.',
+    'modal.trashTitle': 'Удалить в корзину', 'modal.trashBody': '«{n}» будет перемещён в Корзину.',
+    'modal.ok': 'ОК', 'modal.cancel': 'Отмена', 'modal.close': 'Закрыть', 'modal.delete': 'Удалить',
+    'boot.ver': 'версия 1.0 · облачная сборка', 'lock.pass': 'Пароль', 'lock.enter': 'Войти',
+    'app.trash': 'Корзина', 'app.store': 'Ярнекс Стор',
+    'start.searchPh': 'Поиск приложений и файлов', 'start.pinned': 'Закреплено', 'start.allApps': 'Все приложения',
+    'start.back': 'Назад', 'start.files': 'Файлы', 'start.filesNone': 'Файлы не найдены', 'start.account': 'Учётная запись Ярнекс',
+    'sys.shutdown': 'Завершение работы', 'sys.restart': 'Перезагрузка',
+    'sys.shutdownQ': 'Выключить Ярнекс? Все данные сохранены.',
+    'sys.shutdownTitle': 'Завершение работы', 'sys.turnOff': 'Выключить', 'sys.cancel': 'Отмена',
+    'sys.offDone': 'Ярнекс выключен', 'sys.restartMsg': 'Перезагрузка…', 'sys.shutdownMsg': 'Завершение работы…',
+    'tray.volume': 'Громкость', 'tray.testSound': 'Проверить звук', 'tray.brightness': 'Яркость экрана',
+    'tray.network': 'Сеть', 'tray.lang': 'Язык интерфейса', 'tray.langRu': 'Русский', 'tray.langEn': 'English',
+    'notify.connected': 'Подключено', 'notify.netBody': 'Сеть «{n}» — соединение установлено.',
+    'notify.dndOn': 'Не беспокоить включён', 'notify.dndOff': 'Не беспокоить выключен',
+    'nc.title': 'Уведомления', 'nc.clear': 'Очистить всё', 'nc.empty': 'Пока пусто', 'nc.dnd': 'Не беспокоить',
+    'wid.time': 'Время', 'wid.load': 'Загруженность системы', 'wid.cpu': 'Процессор', 'wid.ram': 'Память',
+    'wid.city': 'Облачный Город',
+    'tb.maximize': 'Развернуть', 'tb.minimize': 'Свернуть', 'tb.close': 'Закрыть окно',
+    'br.home': 'Старт', 'br.news': 'Новости', 'br.about': 'О системе', 'br.wiki': 'Вики', 'br.search': 'Поиск',
+    'br.back': 'Назад', 'br.fwd': 'Вперёд', 'br.homeTt': 'Домой', 'br.go': 'Перейти',
+    'set.personal': 'Персонализация', 'set.system': 'Система', 'set.notif': 'Уведомления',
+    'set.sound': 'Звук', 'set.account': 'Учётная запись', 'set.about': 'О системе', 'set.reset': 'Сброс',
+    'set.wallpapers': 'Обои рабочего стола', 'set.accent': 'Акцентный цвет',
+    'set.theme': 'Тема', 'set.themeDark': 'Тёмная', 'set.themeLight': 'Светлая облачная',
+    'set.effects': 'Эффекты прозрачности', 'set.effectsSub': 'Размытие фона панелей и окон',
+    'set.anims': 'Анимации', 'set.animsSub': 'Плавные переходы и движения окон',
+    'set.widgets': 'Показывать виджеты', 'set.widgetsSub': 'Часы, загруженность, погода',
+    'set.icons': 'Показывать иконки стола', 'set.iconsSub': 'Ярлыки и файлы на рабочем столе',
+    'set.night': 'Ночной свет', 'set.nightSub': 'Тёплый оттенок экрана вечером',
+    'set.lang': 'Язык интерфейса', 'set.langSub': 'Применяется ко всей системе мгновенно',
+    'set.timeFmt': 'Формат времени', 'set.time24': '24 часа', 'set.time12': '12 часов',
+    'set.dnd': 'Не беспокоить', 'set.dndSub': 'Скрывать всплывающие уведомления',
+    'set.sndNotif': 'Звук уведомлений', 'set.sndNotifSub': 'Короткий сигнал при уведомлении',
+    'set.volume': 'Громкость системы', 'set.test': 'Тест звука', 'set.soundNote': 'Звук синтезируется через Web Audio — ползунок влияет на все приложения системы.',
+    'set.name': 'Имя пользователя', 'set.save': 'Сохранить', 'set.avatar': 'Аватар',
+    'set.profileUpd': 'Профиль обновлён', 'set.nameChanged': 'Имя изменено на «{n}».',
+    'set.sys': 'Система', 'set.kernel': 'Ядро', 'set.shell': 'Оболочка', 'set.mascot': 'Маскот',
+    'set.uptime': 'Время работы', 'set.hw': '«Железо»', 'set.cpu': 'Процессор', 'set.ram': 'Память',
+    'set.disk': 'Накопитель', 'set.fs': 'Файловая система', 'set.res': 'Разрешение', 'set.net': 'Сеть',
+    'set.used': 'занято', 'set.filesIn': '{f} файлов в {d} папках',
+    'set.resetTitle': 'Сброс системы', 'set.resetText': 'Заводской сброс удалит все файлы, заметки и настройки Ярнекс в этом браузере и восстановит исходное состояние системы.',
+    'set.resetBtn': 'Сбросить Ярнекс до заводских настроек', 'set.resetConfirm': 'Все файлы, заметки и настройки будут удалены безвозвратно. Продолжить?',
+    'set.resetDone': 'Сброс выполнен', 'set.resetDoneBody': 'Ярнекс восстановил заводские настройки.',
+    'set.osVal': 'Ярнекс 1.0 «Облачная»', 'set.mascotVal': 'Клаудик, оранжевое облако',
+    'set.cpuVal': 'Nimbus N1 · 4 облачных ядра', 'set.ramVal': '16 ТиБ туманной памяти',
+    'nc.count': '{n} шт.',
+    'exp.desk': 'Рабочий стол', 'exp.docs': 'Документы', 'exp.down': 'Загрузки', 'exp.img': 'Изображения', 'exp.mus': 'Музыка',
+    'exp.pc': 'Этот компьютер', 'exp.up': 'Вверх', 'exp.paste': 'Вставить', 'exp.view': 'Вид: сетка/список',
+    'exp.trashEmpty': 'Корзина пуста', 'exp.folderWord': 'папка', 'exp.copy': 'Копировать', 'exp.cut': 'Вырезать',
+    'exp.sel': 'Выделено: {n}', 'exp.count': 'Элементов: {n}', 'exp.type': 'Тип', 'exp.folder': 'Папка', 'exp.file': 'Файл',
+    'exp.location': 'Расположение', 'exp.contains': 'Содержит', 'exp.clipEmpty': 'Буфер обмена файловой системы пуст.',
+    'exp.sortBy': 'по {n}', 'exp.sortName': 'имени', 'exp.sortSize': 'размеру', 'exp.sortDate': 'дате',
+    'exp.delForeverBody': '«{n}» будет удалён безвозвратно.', 'exp.emptyTrashConfirm': 'Все элементы будут удалены безвозвратно.',
+    'np.appTitle': 'Блокнот', 'np.newFile': 'Новый файл', 'np.charsWord': 'символов', 'np.wordsWord': 'слов',
+    'np.saveIn': 'Имя файла (в папке «{n}»)',
+    'term.empty': '(пусто)',
+    'term.help': '  ls [путь]          список файлов\ncd <путь>          сменить папку\ncat <файл>         показать файл\nmkdir <имя>        создать папку\ntouch <имя>        создать файл\nrm <путь>          удалить в корзину\necho <текст>       вывести текст\ndate               дата и время\nwhoami             текущий пользователь\nclear              очистить экран\nneofetch           о системе\nopen <приложение>  запустить приложение\ntheme <оранжевый|монохром>  сменить акцент',
+    'term.lsNotFound': 'ls: папка не найдена: {n}', 'term.cdArg': 'cd: укажите путь', 'term.cdNotFound': 'cd: папка не найдена: {n}',
+    'term.catArg': 'cat: укажите файл', 'term.catNotFound': 'cat: файл не найден: {n}',
+    'term.mkdirArg': 'mkdir: укажите имя', 'term.mkdirFail': 'mkdir: не удалось создать (имя занято?)',
+    'term.touchArg': 'touch: укажите имя', 'term.touchFail': 'touch: не удалось создать',
+    'term.rmArg': 'rm: укажите путь', 'term.rmFail': 'rm: не найдено или нельзя удалить: {n}',
+    'nf.user': 'Пользователь', 'nf.os': 'ОС', 'nf.kernel': 'Ядро', 'nf.shell': 'Оболочка', 'nf.uptime': 'Аптайм',
+    'nf.files': 'Файлов', 'nf.res': 'Разрешение', 'nf.net': 'Сеть', 'nf.accent': 'Акцент',
+    'term.openArg': 'open: укажите приложение, например: open terminal',
+    'term.openUnknown': 'open: неизвестное приложение «{n}». Доступно: {l}',
+    'term.run': 'запуск: {n}',
+    'term.themeArg': 'theme: укажите «оранжевый» или «монохром»',
+    'term.accOrange': 'акцент: оранжевый', 'term.accMono': 'акцент: монохром', 'term.err': 'ошибка выполнения: {n}',
+    'clk.lap': 'Круг', 'clk.lapN': 'Круг {n}', 'clk.m1': '+1 мин', 'clk.m5': '+5 мин', 'clk.s30': '+30 с',
+    'clk.timerHint': 'По завершении придёт уведомление',
+    'tm.proc': 'Процесс', 'tm.cpuCol': 'ЦП',
+    'pn.newPic': 'Новый рисунок', 'pn.tool': 'инструмент: {n}', 'pn.clearTitle': 'Очистить холст',
+    'pn.clearBody': 'Рисунок будет полностью стёрт.', 'pn.saveTitle': 'Сохранить рисунок',
+    'pn.saveIn': 'Имя файла (в папке «Изображения»)', 'pn.savedBody': '{n} → папка «Изображения»', 'pn.defaultName': 'рисунок.yarnpic',
+    'mu.quieter': 'Тише', 'mu.louder': 'Громче', 'mu.synth': 'Ярнекс-синтез',
+    'we.today': 'Сегодня', 'we.tomorrow': 'Завтра',
+    'we.desc1': 'Облачно, туман', 'we.desc2': 'Ясно, морозно', 'we.desc3': 'Переменная облачность',
+    'we.desc4': 'Снег с дождём', 'we.desc5': 'Небольшой снег', 'we.desc6': 'Солнечно', 'we.desc7': 'Облачно',
+    'we.mainDesc': 'Облачно, лёгкий туман · ветер 3 м/с · влажность 84%',
+    'nt.titlePh': 'Заголовок', 'nt.textPh': 'Текст заметки — сохраняется автоматически…', 'nt.autosave': 'автосохранение включено',
+    'nt.untitled': 'Без названия', 'nt.emptyWord': 'пусто', 'nt.delBody': '«{n}» будет удалена.',
+    'g2048.hint': 'Стрелки на клавиатуре или свайп мышью. Складывайте одинаковые плитки до 2048.',
+    'ms.hint': 'Левый клик — открыть, правый — флажок. Обойдите все мины.', 'ms.boomT': 'Подрыв', 'ms.winT': 'Победа',
+    'ms.winBody': 'Поле разминировано за {n} с!', 'ms.boomBody': 'Вы наткнулись на мину. Попробуйте ещё раз!',
+    'calc.err': 'Ошибка',
+    'br.homeSub': 'Локальная страница обозревателя Облако-Навигатор', 'br.homePh': 'Найти в Ярнексе или в вики…',
+    'br.find': 'Найти', 'br.sites': 'Сайты Ярнекса', 'br.quick': 'Быстрый запуск',
+    'br.searchTitle': 'Поиск', 'br.hits': '{n} совпадений в вики',
+    'br.noHits': 'Ничего не найдено. Попробуйте «облако», «окна», «файлы».',
+    'br.notFound': 'Страница не найдена', 'br.addr404': 'Адрес «{n}» не существует в сети Ярнекса.',
+    'st.heroTitle': 'Ярнекс Стор', 'st.heroSub': 'Приложения и игры системы — всё устанавливается мгновенно',
+    'st.all': 'Все', 'st.apps': 'Приложения', 'st.games': 'Игры', 'st.installed': 'Установлено',
+    'st.open': 'Открыть', 'st.install': 'Установить', 'st.uninstall': 'Удалить',
+    'st.searchPh': 'Поиск в Сторе', 'st.nothing': 'Ничего не найдено',
+    'st.installedT': 'Установлено', 'st.uninstalled': 'Установлено. Можно удалить.',
+    'snk.score': 'Счёт', 'snk.best': 'Рекорд', 'snk.over': 'Игра окончена', 'snk.again': 'Заново',
+    'snk.arrows': 'Управление: стрелки или кнопки',
+    'fift.moves': 'Ходы', 'fift.best': 'Лучший результат', 'fift.new': 'Перемешать', 'fift.win': 'Собрано за {m} ходов!',
+    'term.welcome': 'Ярнекс 1.0 — терминал NimbusShell. Введите «help» для списка команд.',
+    'term.unknown': '{c}: неизвестная команда. Введите «help».',
+    'term.movedTrash': 'перемещено в Корзину: {n}',
+    'exp.quick': 'Быстрый доступ', 'exp.searchPh': 'Поиск в текущей папке',
+    'exp.name': 'Имя', 'exp.size': 'Размер', 'exp.modified': 'Изменён',
+    'exp.empty': 'Папка пуста', 'exp.items': '{n} элем.',
+    'exp.properties': 'Свойства', 'exp.copyPath': 'Копировать путь', 'exp.copied': 'Путь скопирован',
+    'exp.newFolder': 'Новая папка', 'exp.newFile': 'Новый файл',
+    'exp.restore': 'Восстановить', 'exp.deleteForever': 'Удалить навсегда', 'exp.emptyTrash': 'Очистить Корзину',
+    'np.save': 'Сохранить', 'np.saveAs': 'Сохранить как', 'np.chars': 'Символов: {n}', 'np.saved': 'Файл сохранён',
+    'np.wrap': 'Перенос строк', 'np.untitled': 'Безымянный',
+    'calc.hist': 'История', 'calc.clear': 'Очистить',
+    'clk.clock': 'Часы', 'clk.stopwatch': 'Секундомер', 'clk.timer': 'Таймер', 'clk.calendar': 'Календарь',
+    'clk.start': 'Старт', 'clk.pause': 'Пауза', 'clk.reset': 'Сброс', 'clk.set': 'Установить',
+    'clk.timerDone': 'Таймер завершён', 'clk.timerDoneBody': 'Отсчёт закончился. Время вышло!',
+    'tm.endTask': 'Снять задачу', 'tm.processes': 'Процессы', 'tm.cpu': 'Процессор', 'tm.ram': 'Память',
+    'tm.noProcs': 'Нет запущенных окон',
+    'mu.playlist': 'Плейлист', 'mu.now': 'Сейчас играет', 'mu.viz': 'Визуализация',
+    'we.week': 'Прогноз на неделю', 'we.city': 'Облачный Город', 'we.src': 'Источник: Метео-Нимбус',
+    'nt.ph': 'Новая заметка…', 'nt.new': 'Новая заметка', 'nt.saved': 'Сохранено', 'nt.del': 'Удалить',
+    'g2048.score': 'Счёт', 'g2048.best': 'Рекорд', 'g2048.new': 'Новая игра', 'g2048.over': 'Ходов нет — игра окончена',
+    'ms.mines': 'Мины', 'ms.time': 'Время', 'ms.new': 'Новая игра', 'ms.boom': 'Взрыв! Попробуйте ещё раз', 'ms.win': 'Поле разминировано',
+    'pn.brush': 'Кисть', 'pn.eraser': 'Ластик', 'pn.line': 'Линия', 'pn.rect': 'Прямоугольник',
+    'pn.size': 'Размер', 'pn.clear': 'Очистить', 'pn.save': 'Сохранить', 'pn.open': 'Открыть', 'pn.saved': 'Рисунок сохранён',
+    'power.on': 'Включить Ярнекс'
+  },
+  en: {
+    'boot.steps': 'Initializing the Yarnex kernel|Checking the cloud file system|Starting NimbusShell|Warming up the orange Cloudie|Loading the interface',
+    'boot.skip': 'Press any key to skip',
+    'lock.hint': 'Default password: <b>yarnex</b> — or just press Enter',
+    'lock.err': 'Wrong password. See the hint on screen.',
+    'greet.title': 'Yarnex is ready',
+    'greet.body': 'Hi, {n}. Right-click the desktop to open the system menu.',
+    'ctx.refresh': 'Refresh', 'ctx.newFolder': 'New folder', 'ctx.newFile': 'New text file',
+    'ctx.newFileName': 'New file.txt', 'ctx.changeWallpaper': 'Change wallpaper', 'ctx.arrange': 'Arrange icons',
+    'ctx.personalize': 'Personalize', 'ctx.taskmgr': 'Task Manager', 'ctx.properties': 'System properties',
+    'ctx.open': 'Open', 'ctx.rename': 'Rename', 'ctx.delete': 'Delete',
+    'ctx.restore': 'Restore', 'ctx.emptyTrash': 'Empty Trash',
+    'modal.folderName': 'Folder name', 'modal.fileName': 'File name', 'modal.newName': 'New name',
+    'modal.error': 'Error', 'modal.nameTaken': 'That name is already taken in this folder.',
+    'modal.trashTitle': 'Move to Trash', 'modal.trashBody': '“{n}” will be moved to the Trash.',
+    'modal.ok': 'OK', 'modal.cancel': 'Cancel', 'modal.close': 'Close', 'modal.delete': 'Delete',
+    'boot.ver': 'version 1.0 · cloud build', 'lock.pass': 'Password', 'lock.enter': 'Sign in',
+    'app.trash': 'Trash', 'app.store': 'Yarnex Store',
+    'start.searchPh': 'Search apps and files', 'start.pinned': 'Pinned', 'start.allApps': 'All apps',
+    'start.back': 'Back', 'start.files': 'Files', 'start.filesNone': 'No files found', 'start.account': 'Yarnex account',
+    'sys.shutdown': 'Shut down', 'sys.restart': 'Restart',
+    'sys.shutdownQ': 'Shut down Yarnex? All data is saved.',
+    'sys.shutdownTitle': 'Shut down', 'sys.turnOff': 'Shut down', 'sys.cancel': 'Cancel',
+    'sys.offDone': 'Yarnex is powered off', 'sys.restartMsg': 'Restarting…', 'sys.shutdownMsg': 'Shutting down…',
+    'tray.volume': 'Volume', 'tray.testSound': 'Test sound', 'tray.brightness': 'Screen brightness',
+    'tray.network': 'Network', 'tray.lang': 'Interface language', 'tray.langRu': 'Russian', 'tray.langEn': 'English',
+    'notify.connected': 'Connected', 'notify.netBody': 'Network “{n}” — connection established.',
+    'notify.dndOn': 'Do not disturb is on', 'notify.dndOff': 'Do not disturb is off',
+    'nc.title': 'Notifications', 'nc.clear': 'Clear all', 'nc.empty': 'Nothing here yet', 'nc.dnd': 'Do not disturb',
+    'wid.time': 'Time', 'wid.load': 'System load', 'wid.cpu': 'CPU', 'wid.ram': 'Memory',
+    'wid.city': 'Cloud City',
+    'tb.maximize': 'Maximize', 'tb.minimize': 'Minimize', 'tb.close': 'Close window',
+    'br.home': 'Start', 'br.news': 'News', 'br.about': 'About', 'br.wiki': 'Wiki', 'br.search': 'Search',
+    'br.back': 'Back', 'br.fwd': 'Forward', 'br.homeTt': 'Home', 'br.go': 'Go',
+    'set.personal': 'Personalization', 'set.system': 'System', 'set.notif': 'Notifications',
+    'set.sound': 'Sound', 'set.account': 'Account', 'set.about': 'About', 'set.reset': 'Reset',
+    'set.wallpapers': 'Desktop wallpaper', 'set.accent': 'Accent color',
+    'set.theme': 'Theme', 'set.themeDark': 'Dark', 'set.themeLight': 'Light cloud',
+    'set.effects': 'Transparency effects', 'set.effectsSub': 'Background blur for panels and windows',
+    'set.anims': 'Animations', 'set.animsSub': 'Smooth transitions and window motion',
+    'set.widgets': 'Show widgets', 'set.widgetsSub': 'Clock, system load, weather',
+    'set.icons': 'Show desktop icons', 'set.iconsSub': 'Shortcuts and files on the desktop',
+    'set.night': 'Night light', 'set.nightSub': 'Warm screen tint for the evening',
+    'set.lang': 'Interface language', 'set.langSub': 'Applied to the whole system instantly',
+    'set.timeFmt': 'Time format', 'set.time24': '24-hour', 'set.time12': '12-hour',
+    'set.dnd': 'Do not disturb', 'set.dndSub': 'Hide pop-up notifications',
+    'set.sndNotif': 'Notification sound', 'set.sndNotifSub': 'Short beep on notification',
+    'set.volume': 'System volume', 'set.test': 'Test sound', 'set.soundNote': 'Sound is synthesized via Web Audio — the slider affects all system apps.',
+    'set.name': 'User name', 'set.save': 'Save', 'set.avatar': 'Avatar',
+    'set.profileUpd': 'Profile updated', 'set.nameChanged': 'Name changed to “{n}”.',
+    'set.sys': 'System', 'set.kernel': 'Kernel', 'set.shell': 'Shell', 'set.mascot': 'Mascot',
+    'set.uptime': 'Uptime', 'set.hw': 'Hardware', 'set.cpu': 'CPU', 'set.ram': 'Memory',
+    'set.disk': 'Storage', 'set.fs': 'File system', 'set.res': 'Resolution', 'set.net': 'Network',
+    'set.used': 'used', 'set.filesIn': '{f} files in {d} folders',
+    'set.resetTitle': 'Reset the system', 'set.resetText': 'A factory reset will delete all files, notes and Yarnex settings in this browser and restore the original state of the system.',
+    'set.resetBtn': 'Reset Yarnex to factory settings', 'set.resetConfirm': 'All files, notes and settings will be deleted permanently. Continue?',
+    'set.resetDone': 'Reset complete', 'set.resetDoneBody': 'Yarnex has restored its factory settings.',
+    'set.osVal': 'Yarnex 1.0 “Cloud”', 'set.mascotVal': 'Cloudie, the orange cloud',
+    'set.cpuVal': 'Nimbus N1 · 4 cloud cores', 'set.ramVal': '16 TiB of mist memory',
+    'nc.count': '{n} items',
+    'exp.desk': 'Desktop', 'exp.docs': 'Documents', 'exp.down': 'Downloads', 'exp.img': 'Pictures', 'exp.mus': 'Music',
+    'exp.pc': 'This PC', 'exp.up': 'Up', 'exp.paste': 'Paste', 'exp.view': 'View: grid/list',
+    'exp.trashEmpty': 'Trash is empty', 'exp.folderWord': 'folder', 'exp.copy': 'Copy', 'exp.cut': 'Cut',
+    'exp.sel': 'Selected: {n}', 'exp.count': 'Items: {n}', 'exp.type': 'Type', 'exp.folder': 'Folder', 'exp.file': 'File',
+    'exp.location': 'Location', 'exp.contains': 'Contains', 'exp.clipEmpty': 'The file system clipboard is empty.',
+    'exp.sortBy': 'by {n}', 'exp.sortName': 'name', 'exp.sortSize': 'size', 'exp.sortDate': 'date',
+    'exp.delForeverBody': '“{n}” will be deleted permanently.', 'exp.emptyTrashConfirm': 'All items will be deleted permanently.',
+    'np.appTitle': 'Notepad', 'np.newFile': 'New file', 'np.charsWord': 'chars', 'np.wordsWord': 'words',
+    'np.saveIn': 'File name (in “{n}”)',
+    'term.empty': '(empty)',
+    'term.help': '  ls [path]          list files\ncd <path>          change directory\ncat <file>         show a file\nmkdir <name>        create a folder\ntouch <name>        create a file\nrm <path>           move to Trash\necho <text>         print text\ndate                date and time\nwhoami              current user\nclear               clear the screen\nneofetch            about the system\nopen <app>          launch an app\ntheme <orange|mono>  change the accent',
+    'term.lsNotFound': 'ls: directory not found: {n}', 'term.cdArg': 'cd: specify a path', 'term.cdNotFound': 'cd: directory not found: {n}',
+    'term.catArg': 'cat: specify a file', 'term.catNotFound': 'cat: file not found: {n}',
+    'term.mkdirArg': 'mkdir: specify a name', 'term.mkdirFail': 'mkdir: could not create (name taken?)',
+    'term.touchArg': 'touch: specify a name', 'term.touchFail': 'touch: could not create',
+    'term.rmArg': 'rm: specify a path', 'term.rmFail': 'rm: not found or cannot be removed: {n}',
+    'nf.user': 'User', 'nf.os': 'OS', 'nf.kernel': 'Kernel', 'nf.shell': 'Shell', 'nf.uptime': 'Uptime',
+    'nf.files': 'Files', 'nf.res': 'Resolution', 'nf.net': 'Network', 'nf.accent': 'Accent',
+    'term.openArg': 'open: specify an app, e.g. open terminal',
+    'term.openUnknown': 'open: unknown app “{n}”. Available: {l}',
+    'term.run': 'running: {n}',
+    'term.themeArg': 'theme: use orange or mono',
+    'term.accOrange': 'accent: orange', 'term.accMono': 'accent: mono', 'term.err': 'execution error: {n}',
+    'clk.lap': 'Lap', 'clk.lapN': 'Lap {n}', 'clk.m1': '+1 min', 'clk.m5': '+5 min', 'clk.s30': '+30 s',
+    'clk.timerHint': 'A notification will arrive when it finishes',
+    'tm.proc': 'Process', 'tm.cpuCol': 'CPU',
+    'pn.newPic': 'New drawing', 'pn.tool': 'tool: {n}', 'pn.clearTitle': 'Clear canvas',
+    'pn.clearBody': 'The drawing will be erased completely.', 'pn.saveTitle': 'Save drawing',
+    'pn.saveIn': 'File name (in “Pictures”)', 'pn.savedBody': '{n} → Pictures folder', 'pn.defaultName': 'drawing.yarnpic',
+    'mu.quieter': 'Quieter', 'mu.louder': 'Louder', 'mu.synth': 'Yarnex synth',
+    'we.today': 'Today', 'we.tomorrow': 'Tomorrow',
+    'we.desc1': 'Cloudy, mist', 'we.desc2': 'Clear, frosty', 'we.desc3': 'Partly cloudy',
+    'we.desc4': 'Snow with rain', 'we.desc5': 'Light snow', 'we.desc6': 'Sunny', 'we.desc7': 'Cloudy',
+    'we.mainDesc': 'Cloudy, light mist · wind 3 m/s · humidity 84%',
+    'nt.titlePh': 'Title', 'nt.textPh': 'Note text — saved automatically…', 'nt.autosave': 'autosave on',
+    'nt.untitled': 'Untitled', 'nt.emptyWord': 'empty', 'nt.delBody': '“{n}” will be deleted.',
+    'g2048.hint': 'Arrow keys or a mouse swipe. Merge equal tiles up to 2048.',
+    'ms.hint': 'Left click — open, right click — flag. Clear all mines.', 'ms.boomT': 'Boom', 'ms.winT': 'Victory',
+    'ms.winBody': 'Field cleared in {n} s!', 'ms.boomBody': 'You hit a mine. Try again!',
+    'calc.err': 'Error',
+    'br.homeSub': 'Local page of the Cloud Navigator browser', 'br.homePh': 'Search Yarnex or the wiki…',
+    'br.find': 'Search', 'br.sites': 'Yarnex sites', 'br.quick': 'Quick launch',
+    'br.searchTitle': 'Search', 'br.hits': '{n} wiki matches',
+    'br.noHits': 'Nothing found. Try “cloud”, “windows”, “files”.',
+    'br.notFound': 'Page not found', 'br.addr404': 'The address “{n}” does not exist in the Yarnex net.',
+    'st.heroTitle': 'Yarnex Store', 'st.heroSub': 'Apps and games of the system — everything installs instantly',
+    'st.all': 'All', 'st.apps': 'Apps', 'st.games': 'Games', 'st.installed': 'Installed',
+    'st.open': 'Open', 'st.install': 'Install', 'st.uninstall': 'Uninstall',
+    'st.searchPh': 'Search the Store', 'st.nothing': 'Nothing found',
+    'st.installedT': 'Installed', 'st.uninstalled': 'Installed. You can uninstall it.',
+    'snk.score': 'Score', 'snk.best': 'Best', 'snk.over': 'Game over', 'snk.again': 'Restart',
+    'snk.arrows': 'Controls: arrow keys or buttons',
+    'fift.moves': 'Moves', 'fift.best': 'Best result', 'fift.new': 'Shuffle', 'fift.win': 'Solved in {m} moves!',
+    'term.welcome': 'Yarnex 1.0 — NimbusShell terminal. Type “help” for the command list.',
+    'term.unknown': '{c}: unknown command. Type “help”.',
+    'term.movedTrash': 'moved to Trash: {n}',
+    'exp.quick': 'Quick access', 'exp.searchPh': 'Search in current folder',
+    'exp.name': 'Name', 'exp.size': 'Size', 'exp.modified': 'Modified',
+    'exp.empty': 'This folder is empty', 'exp.items': '{n} items',
+    'exp.properties': 'Properties', 'exp.copyPath': 'Copy path', 'exp.copied': 'Path copied',
+    'exp.newFolder': 'New folder', 'exp.newFile': 'New file',
+    'exp.restore': 'Restore', 'exp.deleteForever': 'Delete permanently', 'exp.emptyTrash': 'Empty Trash',
+    'np.save': 'Save', 'np.saveAs': 'Save as', 'np.chars': 'Characters: {n}', 'np.saved': 'File saved',
+    'np.wrap': 'Word wrap', 'np.untitled': 'Untitled',
+    'calc.hist': 'History', 'calc.clear': 'Clear',
+    'clk.clock': 'Clock', 'clk.stopwatch': 'Stopwatch', 'clk.timer': 'Timer', 'clk.calendar': 'Calendar',
+    'clk.start': 'Start', 'clk.pause': 'Pause', 'clk.reset': 'Reset', 'clk.set': 'Set',
+    'clk.timerDone': 'Timer finished', 'clk.timerDoneBody': 'The countdown has ended. Time is up!',
+    'tm.endTask': 'End task', 'tm.processes': 'Processes', 'tm.cpu': 'CPU', 'tm.ram': 'Memory',
+    'tm.noProcs': 'No running windows',
+    'mu.playlist': 'Playlist', 'mu.now': 'Now playing', 'mu.viz': 'Visualization',
+    'we.week': 'Week forecast', 'we.city': 'Cloud City', 'we.src': 'Source: Nimbus Weather',
+    'nt.ph': 'New note…', 'nt.new': 'New note', 'nt.saved': 'Saved', 'nt.del': 'Delete',
+    'g2048.score': 'Score', 'g2048.best': 'Best', 'g2048.new': 'New game', 'g2048.over': 'No moves left — game over',
+    'ms.mines': 'Mines', 'ms.time': 'Time', 'ms.new': 'New game', 'ms.boom': 'Boom! Try again', 'ms.win': 'Field cleared',
+    'pn.brush': 'Brush', 'pn.eraser': 'Eraser', 'pn.line': 'Line', 'pn.rect': 'Rectangle',
+    'pn.size': 'Size', 'pn.clear': 'Clear', 'pn.save': 'Save', 'pn.open': 'Open', 'pn.saved': 'Drawing saved',
+    'power.on': 'Power on Yarnex'
+  }
+};
+
+const LANG = () => (Store.data && Store.data.lang === 'EN') ? 'en' : 'ru';
+
+/* t(key, vars): перевод с подстановкой {n}/{f}/{d}/{c}/{m} и т.п. */
+function t(key, vars){
+  const lang = LANG();
+  let s = (I18N[lang] && I18N[lang][key]) || I18N.ru[key] || key;
+  if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  return s;
+}
+
+/* Локализованные названия месяцев/дней (неделя с понедельника) */
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_EN_GEN = MONTHS_EN;
+const DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DAY_ABBR_RU = ['пн','вт','ср','чт','пт','сб','вс'];
+const DAY_ABBR_EN = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+const monthNom = i => LANG() === 'en' ? MONTHS_EN[i] : MONTHS_RU[i];
+const monthGen = i => LANG() === 'en' ? MONTHS_EN_GEN[i] : MONTHS_RU_GEN[i];
+const dayName = i => LANG() === 'en' ? DAYS_EN[i] : DAYS_RU[i];
+const dayAbbr = i => LANG() === 'en' ? DAY_ABBR_EN[i] : DAY_ABBR_RU[i];
+
+/* ---------- Применение внешнего вида: тема, эффекты, анимации, ночной свет, иконки ---------- */
+function applyTheme(){ document.body.classList.toggle('light', Store.data.theme === 'light'); }
+function applyEffects(){ document.body.classList.toggle('no-effects', Store.data.effects === false); }
+function applyAnims(){ document.body.classList.toggle('no-anim', Store.data.anims === false); }
+function applyNightlight(){
+  const nl = $('#nightlight');
+  if (nl) nl.style.opacity = ((Store.data.nightlight || 0) / 100 * 0.28).toFixed(3);
+}
+function applyIcons(){
+  const ic = $('#icons');
+  if (ic) ic.style.display = Store.data.showIcons === false ? 'none' : '';
+}
+function applyAppearance(){ applyTheme(); applyEffects(); applyAnims(); applyNightlight(); applyIcons(); }
+
+/* Применение языка: перерисовка системных экранов и перезапуск открытых окон */
+function applyLang(){
+  document.documentElement.lang = LANG();
+  Desktop.render();
+  Taskbar.buildStart();
+  Taskbar.render();
+  $('#w-clock-h').textContent = t('wid.time');
+  $('#w-load-h').textContent = t('wid.load');
+  $('#w-cpu-l').textContent = t('wid.cpu');
+  $('#w-ram-l').textContent = t('wid.ram');
+  $('#lock-hint').innerHTML = t('lock.hint');
+  $('#lock-pass').placeholder = t('lock.pass');
+  $('.lock-go').title = t('lock.enter');
+  $('#w-w-city').textContent = t('we.city');
+  $('#lock-user').textContent = Store.data.user;
+  /* Открытые окна перезапускаются на новом языке */
+  WM.wins.forEach(w => {
+    try {
+      w.body.innerHTML = '';
+      w.app.mount(w.body, w, w.args);
+    } catch(e){}
+  });
+}
+
+/* ============================================================
+   ЯРНЕКС СТОР: каталог приложений и игр, установка/удаление
+   ============================================================ */
+const STORE_CATALOG = [
+  { id: 'explorer', cat: 'apps', desc_ru: 'Файлы, папки и Корзина системы.', desc_en: 'Files, folders and the system Trash.' },
+  { id: 'notepad', cat: 'apps', desc_ru: 'Текстовый редактор с сохранением в файловую систему.', desc_en: 'Text editor that saves into the file system.' },
+  { id: 'terminal', cat: 'apps', desc_ru: 'NimbusShell: команды, история и автодополнение.', desc_en: 'NimbusShell: commands, history and completion.' },
+  { id: 'browser', cat: 'apps', desc_ru: 'Облако-Навигатор: старт, вики и новости Ярнекса.', desc_en: 'Cloud Navigator: Yarnex start page, wiki and news.' },
+  { id: 'music', cat: 'apps', desc_ru: 'Синтезированные треки и живая визуализация.', desc_en: 'Synthesized tracks and a live visualizer.' },
+  { id: 'paint', cat: 'apps', desc_ru: 'Рисование с сохранением рисунков в .yarnpic.', desc_en: 'Drawing with .yarnpic picture files.' },
+  { id: 'calc', cat: 'apps', desc_ru: 'Калькулятор с историей вычислений.', desc_en: 'Calculator with a calculation history.' },
+  { id: 'clock', cat: 'apps', desc_ru: 'Часы, секундомер, таймер и календарь.', desc_en: 'Clock, stopwatch, timer and calendar.' },
+  { id: 'notes', cat: 'apps', desc_ru: 'Заметки с автосохранением.', desc_en: 'Notes with autosave.' },
+  { id: 'weather', cat: 'apps', desc_ru: 'Прогноз Облачного Города на неделю.', desc_en: 'A week forecast for Cloud City.' },
+  { id: 'settings', cat: 'apps', desc_ru: 'Внешний вид, язык, звук, учётная запись, сброс.', desc_en: 'Look, language, sound, account, reset.' },
+  { id: 'taskmgr', cat: 'apps', desc_ru: 'Живые графики нагрузки и управление окнами.', desc_en: 'Live load graphs and window control.' },
+  { id: 'game2048', cat: 'games', desc_ru: 'Классическая головоломка со сдвигом плиток.', desc_en: 'The classic tile-sliding puzzle.' },
+  { id: 'mines', cat: 'games', desc_ru: 'Сапёр 9×9 с флажками и таймером.', desc_en: '9×9 minesweeper with flags and a timer.' },
+  { id: 'snake', cat: 'games', desc_ru: 'Змейка на поле 20×20: еда, стены и рекорд.', desc_en: 'Snake on a 20×20 field: food, walls and a best score.', optional: true },
+  { id: 'fifteen', cat: 'games', desc_ru: 'Пятнашки 4×4: соберите числа по порядку.', desc_en: 'Fifteen puzzle 4×4: order the numbers.', optional: true }
+];
+
+function mountStore(body, win){
+  let cat = 'all';
+  let q = '';
+  body.innerHTML = `<div class="store">
+    <div class="st-hero">${icon('store')}<div><h2>${t('st.heroTitle')}</h2><p>${t('st.heroSub')}</p></div></div>
+    <div class="st-tabs" id="st-tabs"></div>
+    <div class="sm-search">${icon('search')}<input type="text" id="st-q" placeholder="${t('st.searchPh')}"></div>
+    <div class="st-grid" id="st-grid"></div>
+  </div>`;
+  const tabs = [['all', t('st.all')], ['apps', t('st.apps')], ['games', t('st.games')], ['installed', t('st.installed')]];
+  function render(){
+    $('#st-tabs', body).innerHTML = tabs.map(([id, name]) =>
+      `<button class="st-tab ${cat === id ? 'on' : ''}" data-c="${id}">${name}</button>`).join('');
+    $$('.st-tab', body).forEach(b => b.onclick = () => { cat = b.dataset.c; render(); });
+    const grid = $('#st-grid', body);
+    grid.innerHTML = '';
+    const installed = Store.data.installed || [];
+    const ql = q.trim().toLowerCase();
+    STORE_CATALOG.forEach(item => {
+      const app = APPS[item.id];
+      if (!app) return;
+      const isInst = !item.optional || installed.includes(item.id);
+      if (cat === 'apps' && item.cat !== 'apps') return;
+      if (cat === 'games' && item.cat !== 'games') return;
+      if (cat === 'installed' && !isInst) return;
+      const name = appName(app);
+      const desc = LANG() === 'en' ? item.desc_en : item.desc_ru;
+      if (ql && !name.toLowerCase().includes(ql) && !desc.toLowerCase().includes(ql)) return;
+      const card = el('div', 'st-card', `
+        <div class="top">${icon(app.icon)}<b>${esc(name)}</b></div>
+        <p>${esc(desc)}</p>
+        <div class="row"><span class="st-badge">${item.cat === 'games' ? t('st.games') : t('st.apps')}</span>
+          <span class="st-actions"></span></div>`);
+      const act = $('.st-actions', card);
+      const btn = el('button', 'tbtn sm' + (isInst ? ' primary' : ''),
+        isInst ? t('st.open') : t('st.install'));
+      btn.onclick = () => {
+        if (isInst){ closeAllPops(); WM.open(item.id); return; }
+        Store.set('installed', [...(Store.data.installed || []), item.id]);
+        registerApp(item.id);
+        Notify.push(t('app.store'), 'store', t('st.installedT'), name + ' · ' + t('st.installedT'));
+        Sound.open();
+        render();
+      };
+      act.appendChild(btn);
+      if (item.optional && isInst){
+        const del = el('button', 'tbtn sm', t('st.uninstall'));
+        del.style.marginLeft = '6px';
+        del.onclick = async () => {
+          const ok = await Modal.confirm(t('st.uninstall'), t('st.uninstalled'));
+          if (!ok) return;
+          WM.byApp(item.id).forEach(w2 => WM.close(w2));
+          Store.set('installed', (Store.data.installed || []).filter(x => x !== item.id));
+          delete APPS[item.id];
+          Desktop.render();
+          Taskbar.buildStart();
+          render();
+        };
+        act.appendChild(del);
+      }
+      grid.appendChild(card);
+    });
+    if (!grid.children.length) grid.innerHTML = `<p style="color:var(--muted);padding:12px">${t('st.nothing')}</p>`;
+  }
+  $('#st-q', body).addEventListener('input', e => { q = e.target.value; render(); });
+  render();
+}
+
+/* ---------- Змейка: canvas, стрелки, рекорд ---------- */
+function mountSnake(body, win){
+  const N = 20, CS = 16;
+  let snake, dir, food, score, dead, timer = null;
+  body.innerHTML = `<div class="snk-wrap">
+    <div class="snk-bar"><span>${t('snk.score')}: <b id="snk-score">0</b></span><span>${t('snk.best')}: <b id="snk-best">${Store.data.bestSnake || 0}</b></span></div>
+    <canvas class="snk-canvas" width="${N * CS}" height="${N * CS}"></canvas>
+    <div style="display:flex;gap:8px">
+      <button class="tbtn" data-a="up">^</button>
+      <button class="tbtn" data-a="left">&lt;</button>
+      <button class="tbtn" data-a="down">v</button>
+      <button class="tbtn" data-a="right">&gt;</button>
+      <button class="tbtn primary" data-a="again">${t('snk.again')}</button>
+    </div>
+    <small style="color:var(--muted)">${t('snk.arrows')}</small>
+  </div>`;
+  const cv = $('canvas', body), ctx = cv.getContext('2d');
+  const spawnFood = () => {
+    while (true){
+      food = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) };
+      if (!snake.some(s => s.x === food.x && s.y === food.y)) break;
+    }
+  };
+  const newGame = () => {
+    snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+    dir = { x: 1, y: 0 }; score = 0; dead = false;
+    $('#snk-score', body).textContent = '0';
+    spawnFood();
+    draw();
+    clearInterval(timer);
+    timer = setInterval(step, 130);
+  };
+  const draw = () => {
+    ctx.fillStyle = '#0d0d0d';
+    ctx.fillRect(0, 0, N * CS, N * CS);
+    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent') || '#ff7a1a';
+    ctx.fillRect(food.x * CS + 3, food.y * CS + 3, CS - 6, CS - 6);
+    snake.forEach((s, i) => {
+      ctx.fillStyle = i === 0 ? '#ffb066' : 'rgba(255,148,51,.8)';
+      ctx.fillRect(s.x * CS + 1, s.y * CS + 1, CS - 2, CS - 2);
+    });
+  };
+  const step = () => {
+    if (dead) return;
+    const h = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || snake.some(s => s.x === h.x && s.y === h.y)){
+      dead = true; clearInterval(timer);
+      Sound.error();
+      if (score > (Store.data.bestSnake || 0)) Store.set('bestSnake', score);
+      $('#snk-best', body).textContent = Store.data.bestSnake || 0;
+      $('#snk-score', body).textContent = String(score) + ' — ' + t('snk.over');
+      return;
+    }
+    snake.unshift(h);
+    if (h.x === food.x && h.y === food.y){
+      score++;
+      $('#snk-score', body).textContent = score;
+      Sound.click();
+      spawnFood();
+    } else snake.pop();
+    draw();
+  };
+  const turn = d => {
+    if (d.x === -dir.x && d.y === -dir.y) return;
+    dir = d;
+  };
+  win.keyHandler = e => {
+    const m = { ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 }, ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 } };
+    if (m[e.key]){ e.preventDefault(); turn(m[e.key]); }
+  };
+  $('[data-a=up]', body).onclick = () => turn({ x: 0, y: -1 });
+  $('[data-a=down]', body).onclick = () => turn({ x: 0, y: 1 });
+  $('[data-a=left]', body).onclick = () => turn({ x: -1, y: 0 });
+  $('[data-a=right]', body).onclick = () => turn({ x: 1, y: 0 });
+  $('[data-a=again]', body).onclick = newGame;
+  win.onClose = () => clearInterval(timer);
+  newGame();
+}
+
+/* ---------- Пятнашки 4×4 ---------- */
+function mountFifteen(body, win){
+  let cells, moves;
+  body.innerHTML = `<div class="fift-wrap">
+    <div class="snk-bar"><span>${t('fift.moves')}: <b id="fift-moves">0</b></span><span>${t('fift.best')}: <b id="fift-best">${Store.data.bestFifteen || '—'}</b></span></div>
+    <div class="fift-grid" id="fift-grid"></div>
+    <button class="tbtn primary" data-a="new">${t('fift.new')}</button>
+  </div>`;
+  const grid = $('#fift-grid', body);
+  const solved = () => cells.every((v, i) => i === cells.length - 1 ? v === 0 : v === i + 1);
+  const render = () => {
+    grid.innerHTML = '';
+    cells.forEach((v, i) => {
+      const c = el('div', 'fift-cell' + (v === 0 ? ' empty' : ''), v === 0 ? '' : String(v));
+      c.onclick = () => {
+        if (v === 0) return;
+        const z = cells.indexOf(0);
+        if (Math.abs(i - z) === 1 && Math.floor(i / 4) === Math.floor(z / 4) || Math.abs(i - z) === 4){
+          [cells[i], cells[z]] = [cells[z], cells[i]];
+          moves++;
+          $('#fift-moves', body).textContent = moves;
+          Sound.click();
+          render();
+          if (solved()){
+            const best = Store.data.bestFifteen;
+            if (!best || moves < best) Store.set('bestFifteen', moves);
+            $('#fift-best', body).textContent = Store.data.bestFifteen;
+            Notify.push(t('fift.moves'), 'puzzle', t('fift.moves'), t('fift.win').replace('{m}', moves));
+            Sound.notify();
+          }
+        }
+      };
+      grid.appendChild(c);
+    });
+  };
+  const shuffle = () => {
+    cells = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+    moves = 0;
+    $('#fift-moves', body).textContent = '0';
+    /* Гарантированно собираемая перетасовка соседними обменами */
+    let z = 15;
+    for (let k = 0; k < 300; k++){
+      const opts = [z - 1, z + 1, z - 4, z + 4].filter(i =>
+        i >= 0 && i < 16 && !(Math.abs(i - z) === 1 && Math.floor(i / 4) !== Math.floor(z / 4)));
+      const pick = opts[Math.floor(Math.random() * opts.length)];
+      [cells[z], cells[pick]] = [cells[pick], cells[z]];
+      z = pick;
+    }
+    render();
+  };
+  $('[data-a=new]', body).onclick = shuffle;
+  shuffle();
+}
+</script>
+
+<script>
+'use strict';
+/* ============================================================
    РЕЕСТР ПРИЛОЖЕНИЙ И ЗАПУСК СИСТЕМЫ
    Реестр — единая точка правды: имя, иконка, размер окна,
    признак «одного экземпляра» и функция монтирования.
    ============================================================ */
 const APPS = {
-  explorer:  { name: 'Проводник',       icon: 'folder',   w: 820, h: 540, mount: mountExplorer },
-  notepad:   { name: 'Блокнот',         icon: 'notepad',  w: 640, h: 480, mount: mountNotepad },
-  terminal:  { name: 'Терминал',        icon: 'terminal', w: 660, h: 430, mount: mountTerminal },
-  calc:      { name: 'Калькулятор',     icon: 'calc',     w: 340, h: 520, singleton: true, mount: mountCalc },
-  clock:     { name: 'Часы',            icon: 'clock',    w: 580, h: 440, singleton: true, mount: mountClock },
-  settings:  { name: 'Настройки',       icon: 'settings', w: 780, h: 560, singleton: true, mount: mountSettings },
-  taskmgr:   { name: 'Диспетчер задач', icon: 'chart',    w: 660, h: 540, singleton: true, mount: mountTaskmgr },
-  paint:     { name: 'Кисть',           icon: 'brush',    w: 780, h: 580, mount: mountPaint },
-  music:     { name: 'Музыка',          icon: 'music',    w: 540, h: 620, singleton: true, mount: mountMusic },
-  browser:   { name: 'Обозреватель',    icon: 'globe',    w: 920, h: 620, singleton: true, mount: mountBrowser },
-  weather:   { name: 'Погода',          icon: 'weather',  w: 640, h: 480, singleton: true, mount: mountWeather },
-  notes:     { name: 'Заметки',         icon: 'note',     w: 720, h: 500, singleton: true, mount: mountNotes },
-  game2048:  { name: '2048',            icon: 'grid',     w: 430, h: 580, singleton: true, mount: mount2048 },
-  mines:     { name: 'Сапёр',           icon: 'bomb',     w: 430, h: 540, singleton: true, mount: mountMines }
+  explorer:  { name: 'Проводник',       nameEn: 'File Explorer', icon: 'folder',   w: 820, h: 540, mount: mountExplorer },
+  notepad:   { name: 'Блокнот',         nameEn: 'Notepad',       icon: 'notepad',  w: 640, h: 480, mount: mountNotepad },
+  terminal:  { name: 'Терминал',        nameEn: 'Terminal',      icon: 'terminal', w: 660, h: 430, mount: mountTerminal },
+  calc:      { name: 'Калькулятор',     nameEn: 'Calculator',    icon: 'calc',     w: 340, h: 520, singleton: true, mount: mountCalc },
+  clock:     { name: 'Часы',            nameEn: 'Clock',         icon: 'clock',    w: 580, h: 440, singleton: true, mount: mountClock },
+  settings:  { name: 'Параметры',       nameEn: 'Settings',      icon: 'settings', w: 840, h: 580, singleton: true, mount: mountSettings },
+  taskmgr:   { name: 'Диспетчер задач', nameEn: 'Task Manager',  icon: 'chart',    w: 660, h: 540, singleton: true, mount: mountTaskmgr },
+  paint:     { name: 'Кисть',           nameEn: 'Brush',         icon: 'brush',    w: 780, h: 580, mount: mountPaint },
+  music:     { name: 'Музыка',          nameEn: 'Music',         icon: 'music',    w: 540, h: 620, singleton: true, mount: mountMusic },
+  browser:   { name: 'Обозреватель',    nameEn: 'Browser',       icon: 'globe',    w: 920, h: 620, singleton: true, mount: mountBrowser },
+  weather:   { name: 'Погода',          nameEn: 'Weather',       icon: 'weather',  w: 640, h: 480, singleton: true, mount: mountWeather },
+  notes:     { name: 'Заметки',         nameEn: 'Notes',         icon: 'note',     w: 720, h: 500, singleton: true, mount: mountNotes },
+  game2048:  { name: '2048',            nameEn: '2048',          icon: 'grid',     w: 430, h: 580, singleton: true, mount: mount2048 },
+  mines:     { name: 'Сапёр',           nameEn: 'Minesweeper',   icon: 'bomb',     w: 430, h: 540, singleton: true, mount: mountMines },
+  store:     { name: 'Ярнекс Стор',     nameEn: 'Yarnex Store',  icon: 'store',    w: 860, h: 600, singleton: true, mount: mountStore }
 };
+
+/* Имя приложения на текущем языке интерфейса */
+const appName = a => (LANG() === 'en' && a.nameEn) ? a.nameEn : a.name;
+
+/* Регистрация устанавливаемых из Стора приложений (сохраняется в localStorage) */
+function registerApp(id){
+  const defs = {
+    snake:   { name: 'Змейка',     nameEn: 'Snake',        icon: 'snake',  w: 480, h: 560, singleton: true, mount: mountSnake },
+    fifteen: { name: 'Пятнашки',   nameEn: 'Fifteen Puzzle', icon: 'puzzle', w: 420, h: 520, singleton: true, mount: mountFifteen }
+  };
+  if (defs[id] && !APPS[id]) APPS[id] = defs[id];
+}
 
 /* ---------- Поповер яркости: создаётся кодом, т.к. содержимое динамическое ---------- */
 (function createBrightPop(){
   const pb = el('div', 'pop');
   pb.id = 'pop-bright';
-  pb.innerHTML = '<h4>Яркость</h4><div class="pop-row"><svg class="icon" style="width:15px;height:15px"><use href="#i-sun"/></svg>' +
-                 '<input type="range" id="bright-range" min="35" max="100" step="1">' +
-                 '<span id="bright-val">100</span></div>';
   $('#os').appendChild(pb);
-  $('#bright-range').addEventListener('input', e => {
-    Store.set('brightness', +e.target.value);
-    Tray.applyBrightness();
-  });
 })();
 
 /* ============================================================
@@ -3773,13 +4604,8 @@ const Boot = {
 
     const fill = $('#boot-fill');
     const msg = $('#boot-msg');
-    const steps = [
-      'Инициализация ядра Ярнекс',
-      'Проверка облачной файловой системы',
-      'Запуск NimbusShell',
-      'Прогрев оранжевого Клаудика',
-      'Загрузка интерфейса'
-    ];
+    $('#boot-ver').textContent = t('boot.ver');
+    const steps = t('boot.steps').split('|');
     fill.style.width = '0%';
     let step = 0;
     msg.textContent = steps[0];
@@ -3825,6 +4651,10 @@ const Boot = {
     $('#lock-avatar').innerHTML = avatarHTML();
     $('#lock-pass').value = '';
     $('#lock-err').textContent = '';
+    $('#lock-hint').innerHTML = t('lock.hint');
+    $('#lock-pass').placeholder = t('lock.pass');
+    $('.lock-go').title = t('lock.enter');
+    $('#w-w-city').textContent = t('we.city');
     System.tick();
     setTimeout(() => $('#lock-pass').focus(), 250);
   },
@@ -3833,7 +4663,7 @@ const Boot = {
   login(password){
     const p = password.trim();
     if (p !== '' && p.toLowerCase() !== 'yarnex'){
-      $('#lock-err').textContent = 'Неверный пароль. Подсказка на экране.';
+      $('#lock-err').textContent = t('lock.err');
       Sound.error();
       return;
     }
@@ -3852,6 +4682,8 @@ const Boot = {
     applyWallpaper(Store.data.wallpaper);
     applyAccent(Store.data.accent);
     Tray.applyBrightness();
+    (Store.data.installed || []).forEach(id => { if (APPS[id] && !APPS[id].mount) registerApp(id); });
+    applyAppearance();
     $('#widgets').classList.toggle('hidden', !Store.data.widgets);
 
     if (!this.entered){
@@ -3875,8 +4707,8 @@ const Boot = {
       /* Первое уведомление — только при самой первой загрузке */
       if (!Store.data.greeted){
         Store.set('greeted', true);
-        setTimeout(() => Notify.push('Ярнекс', 'cloud', 'Ярнекс готов',
-          'Привет, ' + Store.data.user + '. Правый клик по столу открывает меню системы.'), 1200);
+        setTimeout(() => Notify.push('Ярнекс', 'cloud', t('greet.title'),
+          t('greet.body').replace('{n}', Store.data.user)), 1200);
       }
     }
     Sound.open();
@@ -3891,7 +4723,7 @@ $('#lock-form').addEventListener('submit', e => {
 
 /* ---------- Обработчики экрана выключения ---------- */
 $('#btn-power-on').addEventListener('click', () => {
-  $('#shutdown-text').textContent = 'Завершение работы…';
+  $('#shutdown-text').textContent = t('sys.shutdownMsg');
   $('#btn-power-on').hidden = true;
   setTimeout(() => { $('#shutdown').classList.remove('on'); Boot.run(); }, 500);
 });
@@ -3910,11 +4742,11 @@ $('#lock-restart').addEventListener('click', () => {
 System.shutdownFromLock = function(){
   Store.save();
   const sh = $('#shutdown');
-  $('#shutdown-text').textContent = 'Завершение работы…';
+  $('#shutdown-text').textContent = t('sys.shutdownMsg');
   $('#btn-power-on').hidden = true;
   sh.classList.add('on');
   setTimeout(() => {
-    $('#shutdown-text').textContent = 'Ярнекс выключен';
+    $('#shutdown-text').textContent = t('sys.offDone');
     $('#btn-power-on').hidden = false;
   }, 1400);
 };
