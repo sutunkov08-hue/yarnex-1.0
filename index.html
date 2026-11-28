@@ -220,6 +220,13 @@ input,textarea{font:inherit;color:inherit}
 .tb-win.active{background:rgba(255,122,26,.13);color:#fff}
 .tb-win.active::after{background:var(--accent);width:22px}
 .tb-win.minned{opacity:.72}
+.tb-pin{height:38px;width:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#c9c9c9;position:relative;transition:background .18s,color .18s}
+.tb-pin .icon{width:20px;height:20px}
+.tb-pin:hover{background:rgba(255,255,255,.07)}
+.tb-pin::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:2.5px;border-radius:2px;background:transparent;transition:background .2s,width .2s}
+.tb-pin.run::after{background:rgba(255,255,255,.4)}
+.tb-pin.active{background:rgba(255,122,26,.13);color:#fff}
+.tb-pin.active::after{background:var(--accent);width:18px}
 #tray{display:flex;align-items:center;gap:2px}
 .tb-sep{width:1px;height:22px;background:var(--stroke);margin:0 5px}
 #tray-clock{flex-direction:column;gap:0;padding:0 11px;line-height:1.25;align-items:flex-end}
@@ -700,6 +707,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* ---------- Адаптивность ---------- */
 @media (max-width:760px){
   .tb-win span{display:none}
+  .tb-pin{width:32px;height:34px}
   .tb-win{max-width:44px;padding:0 10px}
   #widgets{display:none}
   .ex-side{width:140px}
@@ -1898,6 +1906,19 @@ const Desktop = {
             const nn = await Modal.prompt(t('ctx.rename'), t('modal.newName'), en.name);
             if (nn && !FS.rename(en.path, nn)) Modal.open({ title: t('modal.error'), body: t('modal.nameTaken') });
           }});
+          items.push({ label: t('ctx.moveFile'), ic: 'folder', fn: async () => {
+            const dest = await Modal.prompt(t('ctx.moveFile'), t('ctx.moveWhere'), '/Документы');
+            if (!dest) return;
+            const dNode = FS.node(dest.trim());
+            if (!dNode || dNode.t !== 'd'){ Modal.open({ title: t('modal.error'), body: t('ctx.moveBad') }); return; }
+            if (FS.move(en.path, FS.join(dest.trim(), FS.baseName(en.path)))){
+              const pos = { ...Store.data.iconPos };
+              delete pos['fs:' + en.path];
+              Store.set('iconPos', pos);
+              this.render();
+              Notify.push(appName(APPS.explorer), 'folder', t('ctx.moveFile'), t('ctx.moved').replace('{n}', 1));
+            } else Modal.open({ title: t('modal.error'), body: t('ctx.moveBad') });
+          }});
           items.push({ label: t('ctx.delete'), ic: 'trash', danger: true, fn: async () => {
             if (await Modal.confirm(t('modal.trashTitle'), t('modal.trashBody').replace('{n}', en.name))) FS.remove(en.path);
           }});
@@ -1965,6 +1986,26 @@ const Desktop = {
           applyWallpaper(WALLPAPERS[(i + 1) % WALLPAPERS.length].id);
         }},
         { label: t('ctx.arrange'), ic: 'grid', fn: () => { Store.set('iconPos', {}); this.render(); } },
+        { label: t('ctx.moveFile'), ic: 'folder', fn: async () => {
+          const paths = [...this.selKeys].filter(k => k.startsWith('fs:')).map(k => k.slice(3)).filter(p => FS.node(p));
+          if (!paths.length){ Notify.push(appName(APPS.explorer), 'folder', t('ctx.moveFile'), t('ctx.noSel')); return; }
+          const dest = await Modal.prompt(t('ctx.moveFile'), t('ctx.moveWhere'), '/Документы');
+          if (!dest) return;
+          const dNode = FS.node(dest.trim());
+          if (!dNode || dNode.t !== 'd'){ Modal.open({ title: t('modal.error'), body: t('ctx.moveBad') }); return; }
+          let n = 0;
+          paths.forEach(p => {
+            if (FS.move(p, FS.join(dest.trim(), FS.baseName(p)))){
+              const pos = { ...Store.data.iconPos };
+              delete pos['fs:' + p];
+              Store.set('iconPos', pos);
+              n++;
+            }
+          });
+          this.selKeys.clear();
+          this.render();
+          Notify.push(appName(APPS.explorer), 'folder', t('ctx.moveFile'), t('ctx.moved').replace('{n}', n));
+        }},
         'sep',
         { label: t('app.store'), ic: 'store', fn: () => WM.open('store') },
         { label: t('ctx.personalize'), ic: 'brush', fn: () => WM.open('settings', { section: 'personal' }) },
@@ -1978,11 +2019,38 @@ const Desktop = {
 /* ============================================================
    ПАНЕЛЬ ЗАДАЧ + МЕНЮ «ПУСК» + ТРЕЙ
    ============================================================ */
+/* Закреплённые на панели задач приложения — общий список для панели и Пуска */
+const TB_PINNED = ['explorer', 'store', 'browser', 'notepad', 'terminal', 'music', 'paint', 'calc', 'clock', 'notes', 'settings', 'game2048'];
+
 const Taskbar = {
   render(){
     const box = $('#tb-apps');
     box.innerHTML = '';
+    /* Закреплённые иконки слева: клик — запуск/разворот/сворачивание, ПКМ — меню */
+    TB_PINNED.forEach(id => {
+      const a = APPS[id];
+      if (!a) return;
+      const wins = WM.byApp(id);
+      const act = wins.some(x => x.id === WM.activeId && !x.minned);
+      const b = el('button', 'tb-pin' + (wins.length ? ' run' : '') + (act ? ' active' : ''), icon(a.icon));
+      b.title = appName(a);
+      b.onclick = () => {
+        if (!wins.length){ WM.open(id); return; }
+        const top = wins[wins.length - 1];
+        if (act) WM.minimize(top);
+        else { if (top.minned) WM.restore(top); WM.focus(top); }
+      };
+      b.oncontextmenu = e => {
+        e.preventDefault();
+        const items = [{ label: t('tb.newWin'), ic: 'plus', fn: () => WM.open(id) }];
+        if (wins.length) items.push('sep', { label: t('tb.closeAll'), ic: 'x', danger: true, fn: () => wins.forEach(x => WM.close(x)) });
+        Ctx.open(e.clientX, e.clientY, items);
+      };
+      box.appendChild(b);
+    });
+    /* Окна незакреплённых приложений — кнопки с подписями */
     WM.wins.forEach(w => {
+      if (TB_PINNED.includes(w.appId)) return;
       const b = el('button', 'tb-win' + (w.id === WM.activeId ? ' active' : '') + (w.minned ? ' minned' : ''),
         `${icon(w.app.icon)}<span>${esc(appName(w.app))}</span>`);
       b.dataset.id = w.id;
@@ -2008,7 +2076,7 @@ const Taskbar = {
      полным списком приложений и нижней панелью пользователя */
   buildStart(){
     const sm = $('#start-menu');
-    const pinned = ['explorer', 'store', 'browser', 'notepad', 'terminal', 'music', 'paint', 'calc', 'clock', 'notes', 'settings', 'game2048'];
+    const pinned = TB_PINNED;
     sm.innerHTML = `
       <div class="sm-search">${icon('search')}<input type="text" id="sm-q" placeholder="${t('start.searchPh')}"></div>
       <div class="sm-head"><h4 id="sm-sec-apps">${t('start.pinned')}</h4><button id="sm-all-btn">${t('start.allApps')}</button></div>
@@ -3548,7 +3616,8 @@ function mountBrowser(body, win, args){
       <h2>${t('br.sites')}</h2>
       <p><a data-href="wiki">Вики Ярнекса</a> — статьи об оконном менеджере, файловой системе и Клаудике.<br>
       <a data-href="news">Облачные новости</a> — что нового в системе.<br>
-      <a data-href="about">О системе</a> — версия, ядро, маскот.</p>
+      <a data-href="about">О системе</a> — версия, ядро, маскот.<br>
+      <a data-href="files">Файлы Ярнекса</a> — скачивание файлов в папку «Загрузки».</p>
       <h2>${t('br.quick')}</h2>
       <p><a data-open="terminal">Терминал</a> · <a data-open="notepad">Блокнот</a> · <a data-open="paint">Кисть</a> · <a data-open="music">Музыка</a></p>
     </div>`;
@@ -3593,15 +3662,59 @@ function mountBrowser(body, win, args){
     </div>`;
   }
 
+  /* Файлы, «скачиваемые» из сети Ярнекса, — попадают в папку «Загрузки» */
+  const DOWNLOADS = [
+    { name: 'Инструкция по Ярнексу.txt', ic: 'file-text', body: 'ЯРНЕКС 1.0 «ОБЛАЧНАЯ»\n====================\n\n1. Пуск — все приложения и поиск по файлам.\n2. Перетащите окно к краю экрана — оно прилипнет к половине.\n3. ПКМ на рабочем столе — создание файлов и «Переместить файл».\n4. Терминал: команда neofetch показывает паспорт системы.\n5. Все файлы сохраняются в localStorage и живут между сеансами.\n\nПриятной работы в облаках!' },
+    { name: 'Стихи о Клаудике.txt', ic: 'file-text', body: 'Клаудик — маленькое облако,\nоранжевое, как рассвет.\nОн парит над панелью задач\nи следит, чтобы окна не суетились.\n\nЕсли Клаудик приснился —\nзавтра будет мягкий рассвет\nи ни одного зависшего окна.' },
+    { name: 'Заметки о облаках.md', ic: 'file-text', body: '# Заметки о облаках\n\n- Тёмное матовое стекло не холодное — оно просто глубокое.\n- Оранжевый (#ff7a1a) — цвет действия, остальное — тишина.\n- Облако в ОС — это окно: тоже парит и тоже можно свернуть.\n- Хорошая панель задач похожа на горизонт: всё важное — на нём.' },
+    { name: 'облака.yarnpic', ic: 'file-img', body: null, pic: true }
+  ];
+  /* Картина «Облака»: рисуем на canvas и сохраняем в формате .yarnpic */
+  function yarnpicData(){
+    try {
+      const cv = document.createElement('canvas');
+      cv.width = 640; cv.height = 420;
+      const cx = cv.getContext('2d');
+      const g = cx.createLinearGradient(0, 0, 0, 420);
+      g.addColorStop(0, '#0a0a0a'); g.addColorStop(1, '#1a1210');
+      cx.fillStyle = g; cx.fillRect(0, 0, 640, 420);
+      [[110, 300, 46], [190, 268, 60], [282, 300, 50], [432, 178, 38], [502, 202, 52]].forEach(([x, y, r]) => {
+        cx.fillStyle = 'rgba(255,122,26,.85)';
+        cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+      });
+      return JSON.stringify({ w: 640, h: 420, data: cv.toDataURL('image/png') });
+    } catch (e){
+      return 'Картинка «Облака» (Ярнекс Кисть): оранжевые облака на тёмном небе.';
+    }
+  }
+  function siteFiles(){
+    return `<div class="site">
+      <h1>Файлы Яр<em>некса</em></h1>
+      <div class="sub">${t('br.filesSub')}</div>
+      <p style="color:var(--muted);font-size:13px">${t('br.dlHint')}</p>
+      ${DOWNLOADS.map((f, i) => `<div class="sr-item" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b style="display:flex;align-items:center;gap:8px">${icon(f.ic)} ${esc(f.name)}</b><button class="tbtn primary" data-dl="${i}">${t('br.dl')}</button></div>`).join('')}
+    </div>`;
+  }
+  function downloadItem(i){
+    const f = DOWNLOADS[i];
+    if (!f) return;
+    if (!FS.node('/Загрузки')) FS.mkdir('/Загрузки');
+    const target = FS.join('/Загрузки', FS.uniqueName('/Загрузки', f.name));
+    FS.writeFile(target, f.pic ? yarnpicData() : f.body, f.ic);
+    Notify.push(appName(APPS.browser), 'download', t('br.dlTitle'), t('br.dlBody').replace('{n}', FS.baseName(target)));
+    Sound.notify();
+  }
+
   function pageHTML(url){
     if (url === 'start') return siteStart();
     if (url === 'news') return siteNews();
     if (url === 'about') return siteAbout();
+    if (url === 'files') return siteFiles();
     if (url.startsWith('wiki')) return siteWiki(url.startsWith('wiki:') ? url.slice(5) : '');
     if (url.startsWith('search:')) return siteSearch(url.slice(7));
     return `<div class="site"><h1>${t('br.notFound')}</h1><div class="sub">${t('br.addr404').replace('{n}', esc(url))}</div><p><a data-href="start">${t('br.home')}</a></p></div>`;
   }
-  const pageTitle = url => url === 'start' ? t('br.home') : url === 'news' ? t('br.news') : url === 'about' ? t('br.about') : url.startsWith('wiki:') ? t('br.wiki') + ': ' + url.slice(5) : url.startsWith('search:') ? t('br.search') : url;
+  const pageTitle = url => url === 'start' ? t('br.home') : url === 'news' ? t('br.news') : url === 'about' ? t('br.about') : url === 'files' ? t('br.files') : url.startsWith('wiki:') ? t('br.wiki') + ': ' + url.slice(5) : url.startsWith('search:') ? t('br.search') : url;
 
   function renderTabs(){
     const tb = $('.br-tabs', body);
@@ -3631,6 +3744,15 @@ function mountBrowser(body, win, args){
     page.scrollTop = 0;
     $$('[data-href]', page).forEach(a => a.onclick = () => nav(a.dataset.href));
     $$('[data-open]', page).forEach(a => a.onclick = () => WM.open(a.dataset.open));
+    /* Кнопка «Найти» и Enter на стартовой странице */
+    const sq = $('[data-a=q]', page), sg = $('[data-a=go]', page);
+    if (sq && sg){
+      const doSearch = () => { const v = sq.value.trim(); if (v) nav('search:' + v); };
+      sg.onclick = doSearch;
+      sq.onkeydown = e => { if (e.key === 'Enter') doSearch(); };
+    }
+    /* Кнопки скачивания файлов */
+    $$('[data-dl]', page).forEach(b => b.onclick = () => downloadItem(+b.dataset.dl));
     $('[data-a=back]', body).disabled = tab.hIdx <= 0;
     $('[data-a=fwd]', body).disabled = tab.hIdx >= tab.hist.length - 1;
   }
@@ -3666,10 +3788,15 @@ function mountBrowser(body, win, args){
     </div>`;
   const inp = $('.br-url input', body);
   const go = () => {
-    const v = inp.value.trim().toLowerCase();
+    let v = inp.value.trim().toLowerCase();
     if (!v) return;
-    if (['start', 'news', 'about', 'wiki'].includes(v) || v.startsWith('wiki:') || v.startsWith('search:')) nav(v);
-    else nav('search:' + v.replace(/^start:\/\//, '').replace(/^https?:\/\//, ''));
+    v = v.replace(/^https?:\/\//, '');
+    /* Главная, известные сайты, статьи вики — иначе поиск по вики */
+    if (v === 'start://home' || v === 'start://' || v === 'home' || v === 'главная') return nav('start');
+    if (['start', 'news', 'about', 'wiki', 'files'].includes(v) || v.startsWith('wiki:') || v.startsWith('search:')) return nav(v);
+    const art = Object.keys(WIKI).find(k => k.toLowerCase() === v);
+    if (art) return nav('wiki:' + art);
+    nav('search:' + v);
   };
   $('[data-a=go]', body).onclick = go;
   $('[data-a=back]', body).onclick = () => goHist(-1);
@@ -3984,6 +4111,7 @@ const I18N = {
     'ctx.refresh': 'Обновить', 'ctx.newFolder': 'Новая папка', 'ctx.newFile': 'Новый текстовый файл',
     'ctx.newFileName': 'Новый файл.txt', 'ctx.changeWallpaper': 'Сменить обои', 'ctx.arrange': 'Упорядочить иконки',
     'ctx.personalize': 'Персонализация', 'ctx.taskmgr': 'Диспетчер задач', 'ctx.properties': 'Свойства системы',
+    'ctx.moveFile': 'Переместить файл…', 'ctx.moveWhere': 'Куда переместить (путь папки)', 'ctx.moveBad': 'Папка не найдена', 'ctx.moved': 'Перемещено: {n}', 'ctx.noSel': 'Выделите файлы на рабочем столе',
     'ctx.open': 'Открыть', 'ctx.rename': 'Переименовать', 'ctx.delete': 'Удалить',
     'ctx.restore': 'Восстановить', 'ctx.emptyTrash': 'Очистить Корзину',
     'modal.folderName': 'Имя папки', 'modal.fileName': 'Имя файла', 'modal.newName': 'Новое имя',
@@ -4006,6 +4134,7 @@ const I18N = {
     'wid.time': 'Время', 'wid.load': 'Загруженность системы', 'wid.cpu': 'Процессор', 'wid.ram': 'Память',
     'wid.city': 'Облачный Город',
     'tb.maximize': 'Развернуть', 'tb.minimize': 'Свернуть', 'tb.close': 'Закрыть окно',
+    'tb.newWin': 'Новое окно', 'tb.closeAll': 'Закрыть все',
     'br.home': 'Старт', 'br.news': 'Новости', 'br.about': 'О системе', 'br.wiki': 'Вики', 'br.search': 'Поиск',
     'br.back': 'Назад', 'br.fwd': 'Вперёд', 'br.homeTt': 'Домой', 'br.go': 'Перейти',
     'set.personal': 'Персонализация', 'set.system': 'Система', 'set.notif': 'Уведомления',
@@ -4079,6 +4208,7 @@ const I18N = {
     'br.searchTitle': 'Поиск', 'br.hits': '{n} совпадений в вики',
     'br.noHits': 'Ничего не найдено. Попробуйте «облако», «окна», «файлы».',
     'br.notFound': 'Страница не найдена', 'br.addr404': 'Адрес «{n}» не существует в сети Ярнекса.',
+    'br.files': 'Файлы Ярнекса', 'br.filesSub': 'Локальная папка Облако-Навигатора', 'br.dl': 'Скачать', 'br.dlTitle': 'Загрузка завершена', 'br.dlBody': '{n} → папка «Загрузки»', 'br.dlHint': 'Нажмите «Скачать» — файл появится в Проводнике в папке «Загрузки».',
     'st.heroTitle': 'Ярнекс Стор', 'st.heroSub': 'Приложения и игры системы — всё устанавливается мгновенно',
     'st.all': 'Все', 'st.apps': 'Приложения', 'st.games': 'Игры', 'st.installed': 'Установлено',
     'st.open': 'Открыть', 'st.install': 'Установить', 'st.uninstall': 'Удалить',
@@ -4123,6 +4253,7 @@ const I18N = {
     'ctx.refresh': 'Refresh', 'ctx.newFolder': 'New folder', 'ctx.newFile': 'New text file',
     'ctx.newFileName': 'New file.txt', 'ctx.changeWallpaper': 'Change wallpaper', 'ctx.arrange': 'Arrange icons',
     'ctx.personalize': 'Personalize', 'ctx.taskmgr': 'Task Manager', 'ctx.properties': 'System properties',
+    'ctx.moveFile': 'Move file…', 'ctx.moveWhere': 'Destination folder path', 'ctx.moveBad': 'Folder not found', 'ctx.moved': 'Moved: {n}', 'ctx.noSel': 'Select files on the desktop first',
     'ctx.open': 'Open', 'ctx.rename': 'Rename', 'ctx.delete': 'Delete',
     'ctx.restore': 'Restore', 'ctx.emptyTrash': 'Empty Trash',
     'modal.folderName': 'Folder name', 'modal.fileName': 'File name', 'modal.newName': 'New name',
@@ -4145,6 +4276,7 @@ const I18N = {
     'wid.time': 'Time', 'wid.load': 'System load', 'wid.cpu': 'CPU', 'wid.ram': 'Memory',
     'wid.city': 'Cloud City',
     'tb.maximize': 'Maximize', 'tb.minimize': 'Minimize', 'tb.close': 'Close window',
+    'tb.newWin': 'New window', 'tb.closeAll': 'Close all',
     'br.home': 'Start', 'br.news': 'News', 'br.about': 'About', 'br.wiki': 'Wiki', 'br.search': 'Search',
     'br.back': 'Back', 'br.fwd': 'Forward', 'br.homeTt': 'Home', 'br.go': 'Go',
     'set.personal': 'Personalization', 'set.system': 'System', 'set.notif': 'Notifications',
@@ -4218,6 +4350,7 @@ const I18N = {
     'br.searchTitle': 'Search', 'br.hits': '{n} wiki matches',
     'br.noHits': 'Nothing found. Try “cloud”, “windows”, “files”.',
     'br.notFound': 'Page not found', 'br.addr404': 'The address “{n}” does not exist in the Yarnex net.',
+    'br.files': 'Yarnex Files', 'br.filesSub': 'Local folder of Cloud Navigator', 'br.dl': 'Download', 'br.dlTitle': 'Download complete', 'br.dlBody': '{n} → Downloads folder', 'br.dlHint': 'Press Download — the file will appear in Explorer, Downloads folder.',
     'st.heroTitle': 'Yarnex Store', 'st.heroSub': 'Apps and games of the system — everything installs instantly',
     'st.all': 'All', 'st.apps': 'Apps', 'st.games': 'Games', 'st.installed': 'Installed',
     'st.open': 'Open', 'st.install': 'Install', 'st.uninstall': 'Uninstall',
