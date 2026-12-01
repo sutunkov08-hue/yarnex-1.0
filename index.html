@@ -968,6 +968,11 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{transition:none!impo
 <symbol id="i-file-music" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M13.5 3.5V8H18"/><circle cx="9.8" cy="16" r="1.8"/><path d="M11.6 16V9.5l3.4 1"/></symbol>
 <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></symbol>
 <symbol id="i-notepad" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+<symbol id="i-pong" viewBox="0 0 24 24"><rect x="3" y="7" width="2.6" height="10" rx="1.2"/><rect x="18.4" y="7" width="2.6" height="10" rx="1.2"/><circle cx="12" cy="12" r="2.2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c2.8 2.2 3.8 5.4 3 9.4l2.6 3.2-3.2.6-1.2 3h-2.4l-1.2-3-3.2-.6L9 12.4C8.2 8.4 9.2 5.2 12 3z"/><circle cx="12" cy="9" r="1.6"/></symbol>
+<symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 20V7M6.5 12.5 12 7l5.5 5.5"/><path d="M5 21h14"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 15.5 6 11c.3-.9 1.1-1.5 2-1.5h8c.9 0 1.7.6 2 1.5l1.5 4.5M4.5 15.5h15M4.5 15.5V18h2.4v-1.4h10.2V18h2.4v-2.5"/><circle cx="8" cy="15.5" r=".7"/><circle cx="16" cy="15.5" r=".7"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
 <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M9 7.5h6"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.35.95A7 7 0 0 0 14 5.1L13.6 2.6h-4L9.2 5.1a7 7 0 0 0-2.5 1.44L4.35 5.6l-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.35-.95A7 7 0 0 0 9.2 18.9l.4 2.5h4l.4-2.5a7 7 0 0 0 2.5-1.43l2.36.94 2-3.46-2-1.55A7 7 0 0 0 19 12Z"/></symbol>
@@ -1973,8 +1978,14 @@ const TRASH_DIR = '/Корзина';
 function openFile(path){
   const node = FS.node(path);
   if (!node || node.t !== 'f') return;
-  if (/\.yarnpic$/i.test(path)) WM.open('paint', { path });
-  else WM.open('notepad', { path });
+  if (/\.yarnpic$/i.test(path)){ WM.open('paint', { path }); return; }
+  /* Файлы, перенесённые с компьютера, хранятся как dataURL — открываем в своём формате:
+     картинка — в просмотрщике, аудио/видео — в плеере, остальное бинарное — карточкой со скачиванием */
+  const d = typeof node.d === 'string' ? node.d : '';
+  if (/^data:image\//.test(d)){ WM.open('imgview', { path }); return; }
+  if (/^data:(audio|video)\//.test(d)){ WM.open('mediaplayer', { path }); return; }
+  if (/^data:/.test(d)){ WM.open('binfile', { path }); return; }
+  WM.open('notepad', { path });
 }
 
 const Desktop = {
@@ -4598,6 +4609,9 @@ const I18N = {
     'sx.setAvatar': 'Фото профиля', 'sx.setAvatarBtn': 'Загрузить фото…', 'sx.setAvatarRm': 'Убрать фото', 'sx.setAvatarDone': 'Фото профиля обновлено', 'sx.setAvatarBig': 'Файл слишком большой (до 4 МБ)',
     'sx.setProfiles': 'Профили', 'sx.setAddProfile': 'Добавить профиль', 'sx.setSwitch': 'Войти', 'sx.setDelete': 'Удалить', 'sx.setCur': 'текущий профиль', 'sx.setDelQ': 'Удалить профиль «{n}»?',
     'sx.setAudio': 'Устройства звука', 'sx.setMic': 'Микрофон', 'sx.setSpk': 'Наушники / вывод', 'sx.setDevRefresh': 'Обновить список устройств', 'sx.setDevPerm': 'Разрешите доступ к микрофону, чтобы увидеть названия устройств.', 'sx.setDevNone': 'Устройства не найдены', 'sx.setDefault': 'По умолчанию',
+    'sx.setDevUnk': 'Устройство', 'ai.offlineNote': 'Интернета нет — пока отвечаю в локальном режиме.', 'ai.netNoInet': 'Не удалось связаться с ИИ-сервисом: похоже, нет интернета или сеть блокирует запрос. Отвечаю локально.', 'ai.netLimit': 'Бесплатный ИИ сейчас ограничен (слишком много запросов). Подождите полминуты и спросите ещё раз.', 'ai.netFail': 'ИИ-сервисы временно недоступны. Отвечаю локально — попробуйте позже.',
+    'bf.title': 'Ярнекс пока не умеет показывать этот формат внутри себя — файл можно скачать обратно на компьютер.', 'bf.dl': 'Скачать на компьютер', 'bf.np': 'Открыть в Блокноте', 'bf.missing': 'Файл пуст или повреждён',
+    'pg.hint': 'Мышь или стрелки ↑↓ — ракетка. Матч до 5 очков.', 'sp.hint': '←→ / A, D — движение, пробел — выстрел. Не заденьте астероиды!', 'jp.hint': '←→ — движение. Прыгайте по платформам как можно выше!', 'rc.hint': '←→ — руль. Объезжайте машины: скорость всё время растёт.', 'fps.hits': 'Цели', 'fps.shots': 'Выстрелы', 'fps.win': 'Все цели поражены!', 'fps.hint': 'WASD — шаг, ←→ — поворот, пробел или клик — выстрел. Найдите все цели!',
     'sx.setVoice': 'Голосовые сообщения', 'sx.setAutoPlay': 'Автовоспроизведение голосовых', 'sx.setRate': 'Скорость воспроизведения', 'sx.setQuality': 'Качество записи', 'sx.qLow': 'Низкое (маленький файл)', 'sx.qMid': 'Среднее', 'sx.qHigh': 'Высокое',
     'call.outgoing': 'Исходящий звонок…', 'call.incoming': 'Входящий звонок', 'call.active': 'Разговор', 'call.connecting': 'Соединение…', 'call.accept': 'Принять', 'call.reject': 'Отклонить', 'call.end': 'Завершить',
     'call.busy': 'Занято', 'call.noAnswer': 'Нет ответа', 'call.declined': 'Звонок отклонён', 'call.ended': 'Звонок завершён', 'call.unsupported': 'Звонки не поддерживаются этим браузером', 'call.fail': 'Не удалось соединиться', 'call.needOnline': 'Собеседник не в сети',
@@ -4784,6 +4798,9 @@ const I18N = {
     'sx.setAvatar': 'Profile photo', 'sx.setAvatarBtn': 'Upload photo…', 'sx.setAvatarRm': 'Remove photo', 'sx.setAvatarDone': 'Profile photo updated', 'sx.setAvatarBig': 'File is too large (up to 4 MB)',
     'sx.setProfiles': 'Profiles', 'sx.setAddProfile': 'Add profile', 'sx.setSwitch': 'Switch', 'sx.setDelete': 'Delete', 'sx.setCur': 'current profile', 'sx.setDelQ': 'Delete profile \u201c{n}\u201d?',
     'sx.setAudio': 'Audio devices', 'sx.setMic': 'Microphone', 'sx.setSpk': 'Headphones / output', 'sx.setDevRefresh': 'Refresh device list', 'sx.setDevPerm': 'Allow microphone access to see device names.', 'sx.setDevNone': 'No devices found', 'sx.setDefault': 'Default',
+    'sx.setDevUnk': 'Device', 'ai.offlineNote': 'No internet — answering in local mode for now.', 'ai.netNoInet': 'Could not reach the AI service: you may be offline or the network blocks the request. Answering locally.', 'ai.netLimit': 'The free AI is rate-limited right now. Wait about half a minute and ask again.', 'ai.netFail': 'AI services are temporarily unavailable. Answering locally — try again later.',
+    'bf.title': 'Yarnex cannot show this format inside itself yet — you can save the file back to your computer.', 'bf.dl': 'Save to computer', 'bf.np': 'Open in Notepad', 'bf.missing': 'File is empty or corrupted',
+    'pg.hint': 'Mouse or ↑↓ arrows — paddle. First to 5 points.', 'sp.hint': '←→ / A, D — move, Space — shoot. Avoid the asteroids!', 'jp.hint': '←→ — move. Hop the platforms as high as you can!', 'rc.hint': '←→ — steering. Dodge the cars: speed keeps rising.', 'fps.hits': 'Targets', 'fps.shots': 'Shots', 'fps.win': 'All targets hit!', 'fps.hint': 'WASD — walk, ←→ — turn, Space or click — shoot. Find all targets!',
     'sx.setVoice': 'Voice messages', 'sx.setAutoPlay': 'Auto-play voice messages', 'sx.setRate': 'Playback speed', 'sx.setQuality': 'Recording quality', 'sx.qLow': 'Low (small file)', 'sx.qMid': 'Medium', 'sx.qHigh': 'High',
     'call.outgoing': 'Calling…', 'call.incoming': 'Incoming call', 'call.active': 'In call', 'call.connecting': 'Connecting…', 'call.accept': 'Accept', 'call.reject': 'Decline', 'call.end': 'End',
     'call.busy': 'Busy', 'call.noAnswer': 'No answer', 'call.declined': 'Call declined', 'call.ended': 'Call ended', 'call.unsupported': 'Calls are not supported in this browser', 'call.fail': 'Could not connect', 'call.needOnline': 'User is offline',
@@ -5602,13 +5619,11 @@ function mountStyxel(body, win){
     mainEl.innerHTML = `
       <div class="sx-head"><div class="sx-av sm">${icon(isGrp ? 'users' : 'user')}</div>
         <div><b>${esc(cur.title || cur.name)}</b><small>${cur.kind === 'dm' ? t('sx.dmSub') : cur.kind === 'group' ? t('sx.grpHead') : t('sx.postHead')}</small></div>
-        <div style="margin-left:auto;display:flex;gap:6px">
-          ${cur.kind === 'dm' ? `<button class="tbtn sm" data-a="call">${icon('phone')}${t('sx.callStart')}</button>` : ''}
-          ${cur.kind !== 'srvpost' ? `<button class="tb-btn" data-a="mic" title="${t('sx.rec')}">${icon('mic')}</button>` : ''}
-        </div>
       </div>
       <div class="sx-msgs" id="sx-msgs"></div>
       <div class="sx-in">
+        ${cur.kind === 'dm' ? `<button class="tbtn" data-a="call" title="${t('sx.callStart')}">${icon('phone')}</button>` : ''}
+        ${cur.kind !== 'srvpost' ? `<button class="tb-btn" data-a="mic" title="${t('sx.rec')}">${icon('mic')}</button>` : ''}
         <input type="text" id="sx-q" placeholder="${t('sx.msgPh')}" spellcheck="false" autocomplete="off">
         <button class="tbtn primary" data-a="send">${icon('send')}</button>
       </div>`;
@@ -5665,9 +5680,23 @@ function mountStyxel(body, win){
     const micBtn = $('[data-a=mic]', mainEl);
     if (recorder){ recorder.stop(); return; }
     try {
-      const micId = Store.data.styxAudioIn;
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: micId ? { deviceId: { exact: micId } } : true });
-      recorder = new MediaRecorder(stream, { audioBitsPerSecond: Number(Store.data.styxBitrate) || 48000 });
+      /* Микрофон: сначала сохранённое устройство, при сбое — любой доступный
+         (deviceId меняется между сессиями браузера, поэтому нужен запасной вариант) */
+      let stream = null, lastErr = null;
+      const tries = [];
+      if (Store.data.styxAudioIn) tries.push({ audio: { deviceId: { exact: Store.data.styxAudioIn } } });
+      tries.push({ audio: true });
+      for (const c of tries){
+        try {
+          const st = await navigator.mediaDevices.getUserMedia(c);
+          if (st.getAudioTracks().length){ stream = st; break; }
+          st.getTracks().forEach(tr => tr.stop());
+        } catch(e){ lastErr = e; }
+      }
+      if (!stream) throw lastErr || new Error('no-mic');
+      /* некоторые браузеры не принимают опции MediaRecorder — пробуем без них */
+      try { recorder = new MediaRecorder(stream, { audioBitsPerSecond: Number(Store.data.styxBitrate) || 48000 }); }
+      catch(e1){ recorder = new MediaRecorder(stream); }
       recChunks = [];
       recorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
       recorder.onstop = () => {
@@ -5847,7 +5876,9 @@ function mountStyxel(body, win){
       box.appendChild(r);
     });
   }
-  /* Списки микрофонов и наушников: enumerateDevices (имена — после разрешения) */
+  /* Списки микрофонов и наушников: enumerateDevices (имена — после разрешения).
+     deviceId не живёт между сессиями браузера, поэтому устройство подбирается и по названию */
+  let devChangeCb = null;
   async function refreshDevices(){
     const micSel = $('#sx-mic', mainEl), spkSel = $('#sx-spk', mainEl);
     if (!micSel || !spkSel) return;
@@ -5861,21 +5892,40 @@ function mountStyxel(body, win){
           devs = await navigator.mediaDevices.enumerateDevices();
         } catch(e2){}
       }
-      const fill = (sel, list, curVal) => {
-        sel.innerHTML = `<option value="">${t('sx.setDefault')}</option>` + list.map(d =>
-          `<option value="${esc(d.deviceId)}" ${d.deviceId === curVal ? 'selected' : ''}>${esc(d.label || d.deviceId.slice(0, 14))}</option>`).join('');
+      const fill = (sel, list, idKey, lblKey, onch) => {
+        const saved = Store.data[idKey] || '';
+        const savedLbl = Store.data[lblKey] || '';
+        let val = saved;
+        /* сохранённый deviceId исчез (другая сессия) — ищем устройство по названию */
+        if (saved && savedLbl && !list.some(d => d.deviceId === saved)){
+          const m = list.find(d => d.label && d.label === savedLbl);
+          if (m){ val = m.deviceId; Store.set(idKey, val); }
+        }
+        sel.innerHTML = list.length
+          ? `<option value="">${t('sx.setDefault')}</option>` + list.map((d, i) =>
+              `<option value="${esc(d.deviceId)}" ${d.deviceId === val ? 'selected' : ''}>${esc(d.label || (t('sx.setDevUnk') + ' ' + (i + 1)))}</option>`).join('')
+          : `<option value="">${t('sx.setDevNone')}</option>`;
+        sel.onchange = () => {
+          Store.set(idKey, sel.value);
+          const pick = list.find(d => d.deviceId === sel.value);
+          if (pick && pick.label) Store.set(lblKey, pick.label);
+          if (onch) onch();
+        };
       };
-      fill(micSel, devs.filter(d => d.kind === 'audioinput'), Store.data.styxAudioIn || '');
-      micSel.onchange = () => Store.set('styxAudioIn', micSel.value);
+      fill(micSel, devs.filter(d => d.kind === 'audioinput'), 'styxAudioIn', 'styxAudioInLabel', null);
       const probe = document.createElement('audio');
       if (typeof probe.setSinkId === 'function'){
-        fill(spkSel, devs.filter(d => d.kind === 'audiooutput'), Store.data.styxAudioOut || '');
-        spkSel.onchange = () => {
-          Store.set('styxAudioOut', spkSel.value);
-          $$('audio', mainEl).forEach(a => { if (typeof a.setSinkId === 'function'){ try { a.setSinkId(spkSel.value); } catch(e){} } });
-        };
+        fill(spkSel, devs.filter(d => d.kind === 'audiooutput'), 'styxAudioOut', 'styxAudioOutLabel', () => {
+          $$('audio', mainEl).forEach(a => { if (typeof a.setSinkId === 'function'){ try { a.setSinkId(Store.data.styxAudioOut); } catch(e){} } });
+        });
       } else {
         spkSel.innerHTML = `<option value="">${t('sx.setDevNone')}</option>`;
+      }
+      /* список обновится сам, когда пользователь подключит микрофон или наушники */
+      if (typeof navigator.mediaDevices.addEventListener === 'function'){
+        if (devChangeCb){ try { navigator.mediaDevices.removeEventListener('devicechange', devChangeCb); } catch(e){} }
+        devChangeCb = refreshDevices;
+        try { navigator.mediaDevices.addEventListener('devicechange', devChangeCb); } catch(e){}
       }
     } catch(e){
       micSel.innerHTML = `<option value="">${t('sx.setDevNone')}</option>`;
@@ -6204,31 +6254,68 @@ function mountAI(body, win){
     });
   }
 
-  /* Настоящий ИИ: OpenAI-совместимый endpoint без ключей (POST),
-     запасной простой GET, ретрай и офлайн-фолбэк на локальный мозг */
+  /* Настоящий ИИ: цепочка бесплатных сервисов без ключей — пробуем по очереди,
+     пока кто-нибудь не ответит; в конце — простой GET классического API Pollinations */
+  const AI_PROVIDERS = [
+    { url: 'https://text.pollinations.ai/openai', model: 'openai-fast' },
+    { url: 'https://text.pollinations.ai/openai', model: 'openai' },
+    { url: 'https://api.apisfreellm.com/v1/chat/completions', model: 'free-ai' },
+    { url: 'https://blockrun.ai/api/v1/chat/completions', model: 'nvidia/gpt-oss-120b' }
+  ];
+
+  /* Один POST-запрос в OpenAI-совместимом формате; ошибка хранит код HTTP */
+  async function aiPost(url, body, ms){
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const to = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (!r.ok){ const err = new Error('http ' + r.status); err.http = r.status; throw err; }
+      const d = await r.json();
+      const txt = String((d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || '');
+      if (!txt.trim()) throw new Error('empty');
+      return txt;
+    } finally { if (to) clearTimeout(to); }
+  }
+
   async function askNet(v){
     const sys = t('ai.sysPrompt');
-    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-    const to = ctrl ? setTimeout(() => ctrl.abort(), 30000) : null;
+    const msgs = [ { role: 'system', content: sys }, { role: 'user', content: v } ];
+    const causes = [];
+    for (const p of AI_PROVIDERS){
+      try { return await aiPost(p.url, { model: p.model, messages: msgs }, 25000); }
+      catch(e){ causes.push(e); }
+    }
+    /* запасной путь: простой GET без JSON */
     try {
+      const prompt = sys + '\n\nUser: ' + v;
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const to = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
       try {
-        const r = await fetch('https://text.pollinations.ai/openai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'openai', messages: [ { role: 'system', content: sys }, { role: 'user', content: v } ] }),
-          signal: ctrl ? ctrl.signal : undefined
-        });
-        if (!r.ok) throw new Error('http ' + r.status);
-        const d = await r.json();
-        return String((d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || '');
-      } catch(e1){
-        /* запасной путь: простой GET-запрос */
-        const prompt = sys + '\n\nUser: ' + v;
         const r2 = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt), ctrl ? { signal: ctrl.signal } : {});
-        if (!r2.ok) throw new Error('http ' + r2.status);
-        return await r2.text();
-      }
-    } finally { if (to) clearTimeout(to); }
+        if (r2.ok){
+          const tx = await r2.text();
+          if (tx.trim()) return tx;
+          causes.push(new Error('empty'));
+        } else { const err = new Error('http ' + r2.status); err.http = r2.status; causes.push(err); }
+      } finally { if (to) clearTimeout(to); }
+    } catch(e){ causes.push(e); }
+    const all = new Error('all-failed');
+    all.causes = causes;
+    throw all;
+  }
+
+  /* Человеческое объяснение: почему ИИ не ответил */
+  function aiErrNote(errs){
+    const list = Array.isArray(errs) ? errs : [errs];
+    if (list.some(e => !e || e.name === 'TypeError' || e.message === 'offline' ||
+        /failed to fetch|networkerror|load failed/i.test(String((e && e.message) || '')))) return t('ai.netNoInet');
+    if (list.some(e => e && (e.http === 429 || e.http === 402 || e.http === 403))) return t('ai.netLimit');
+    return t('ai.netFail');
   }
   async function think(v){
     let typingEl = null;
@@ -6238,18 +6325,16 @@ function mountAI(body, win){
       typingEl = el('div', 'ai-msg', `<div class="ai-av">${icon('sparkle')}</div><div class="ai-bubble"><span class="ai-typing"><span></span><span></span><span></span></span></div>`);
       log.appendChild(typingEl);
       log.scrollTop = log.scrollHeight;
-      let txt = '';
-      for (let attempt = 0; attempt < 2 && !txt; attempt++){
-        try { txt = await askNet(v); } catch(e){ if (attempt === 1) throw e; }
-      }
+      /* цепочка сервисов уже содержит запасные варианты — одного прохода достаточно */
+      const txt = await askNet(v);
       if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
       typingEl = null;
       if (!txt || !txt.trim()) throw new Error('empty');
       execCmds(txt);
     } catch(e){
       if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
-      /* Офлайн-режим: локальный ассистент */
-      add('ai', t('ai.offlineNote'));
+      /* Сеть недоступна или сервисы не ответили — объясняем причину и отвечаем локально */
+      add('ai', aiErrNote(e && e.causes ? e.causes : [e]));
       setTimeout(() => { try { brain(v); } catch(e2){ add('ai', t('ai.fallback')); } }, 200);
     }
   }
@@ -6984,6 +7069,722 @@ function mountMaze3d(body, win){
   raf = requestAnimationFrame(step);
 }
 
+/* ============================================================
+   ПРОСМОТР ИЗОБРАЖЕНИЙ: картинки, перенесённые с компьютера
+   ============================================================ */
+function mountImageView(body, win){
+  const path = win.args && win.args.path;
+  const node = path && FS.node(path);
+  const src = node && typeof node.d === 'string' ? node.d : '';
+  body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%">
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--stroke-soft)">
+      ${icon('image')}
+      <b style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(path ? FS.baseName(path) : '')}</b>
+      <span id="iv-zl" style="color:var(--muted);min-width:44px;text-align:right">100%</span>
+      <button class="tbtn sm" data-a="out">&minus;</button>
+      <button class="tbtn sm" data-a="in">+</button>
+      <button class="tbtn sm" data-a="fit">100%</button>
+    </div>
+    <div style="flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:#0d0d0d">
+      ${src
+        ? `<img id="iv-img" alt="" src="${src}" style="max-width:98%;max-height:98%;border-radius:10px">`
+        : `<p style="color:var(--muted)">${t('bf.missing')}</p>`}
+    </div></div>`;
+  const img = $('#iv-img', body);
+  let zoom = 1;
+  const apply = () => {
+    if (!img || !img.naturalWidth) return;
+    img.style.maxWidth = 'none';
+    img.style.maxHeight = 'none';
+    img.style.width = Math.max(20, Math.round(img.naturalWidth * zoom)) + 'px';
+    $('#iv-zl', body).textContent = Math.round(zoom * 100) + '%';
+  };
+  $('[data-a=in]', body).onclick = () => { zoom = clamp(zoom * 1.25, .1, 8); apply(); };
+  $('[data-a=out]', body).onclick = () => { zoom = clamp(zoom / 1.25, .1, 8); apply(); };
+  $('[data-a=fit]', body).onclick = () => {
+    zoom = 1;
+    if (img){ img.style.maxWidth = '98%'; img.style.maxHeight = '98%'; img.style.width = ''; }
+    $('#iv-zl', body).textContent = '100%';
+  };
+  win.keyHandler = e => {
+    if (e.key === '+' || e.key === '='){ zoom = clamp(zoom * 1.25, .1, 8); apply(); }
+    if (e.key === '-'){ zoom = clamp(zoom / 1.25, .1, 8); apply(); }
+    if (e.key === '0') $('[data-a=fit]', body).click();
+  };
+}
+
+/* ============================================================
+   МЕДИАПЛЕЕР: аудио и видео, перенесённые с компьютера
+   ============================================================ */
+function mountMediaPlayer(body, win){
+  const path = win.args && win.args.path;
+  const node = path && FS.node(path);
+  const src = node && typeof node.d === 'string' ? node.d : '';
+  const isVideo = /^data:video\//.test(src);
+  body.innerHTML = `<div style="height:100%;display:flex;flex-direction:column;gap:10px;padding:12px">
+    <div style="display:flex;align-items:center;gap:8px">${icon(isVideo ? 'monitor' : 'musicfile')}<b>${esc(path ? FS.baseName(path) : '')}</b></div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;background:#0d0d0d;border-radius:12px;overflow:hidden">
+      ${isVideo
+        ? `<video src="${src}" controls autoplay style="max-width:100%;max-height:100%"></video>`
+        : src
+          ? `<audio src="${src}" controls autoplay style="width:88%"></audio>`
+          : `<p style="color:var(--muted)">${t('bf.missing')}</p>`}
+    </div></div>`;
+}
+
+/* ============================================================
+   ПРОСМОТР ФАЙЛА: бинарные форматы, которые Ярнекс пока не показывает
+   внутри себя, — предлагаем скачать файл обратно на компьютер
+   ============================================================ */
+function mountBinFile(body, win){
+  const path = win.args && win.args.path;
+  const node = path && FS.node(path);
+  const src = node && typeof node.d === 'string' ? node.d : '';
+  const name = path ? FS.baseName(path) : '';
+  let size = '';
+  try { size = FS.sizeOf(path); } catch(e){}
+  body.innerHTML = `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center">
+    <svg viewBox="0 0 24 24" class="icon" style="width:52px;height:52px;color:#e08a5a"><use href="#i-file"/></svg>
+    <div><b>${esc(name)}</b>${size ? `<div style="color:var(--muted)">${esc(size)}</div>` : ''}</div>
+    <p style="color:var(--muted);max-width:380px">${t('bf.title')}</p>
+    <div style="display:flex;gap:8px">
+      <button class="tbtn primary" data-a="dl">${t('bf.dl')}</button>
+      <button class="tbtn" data-a="np">${t('bf.np')}</button>
+    </div></div>`;
+  $('[data-a=dl]', body).onclick = () => {
+    /* скачивание dataURL обратно на настоящий компьютер */
+    const a = document.createElement('a');
+    a.href = src;
+    a.download = name || 'file';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  $('[data-a=np]', body).onclick = () => WM.open('notepad', { path });
+}
+
+/* ============================================================
+   ПИНГ-ПОНГ (2D): ракетка против Клаудика, матч до 5 очков
+   ============================================================ */
+function mountPong(body, win){
+  const W = 560, H = 380, PW2 = 10, PH = 70;
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('fl.score')}: <b id="pg-you">0</b> : <b id="pg-ai">0</b></span><span>${t('fl.best')}: <b id="pg-best">${Store.data.bestPong || 0}</b></span></div>
+    <canvas id="pg-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('pg.hint')}</div>
+  </div>`;
+  const cv = $('#pg-cv', body), g = cv.getContext('2d');
+  let py = H / 2, ay = H / 2, bx = W / 2, by = H / 2, vx = 4, vy = 2.4, you = 0, ai = 0, dead = false, raf = 0;
+  const keys = {};
+
+  function serve(dir){ bx = W / 2; by = H / 2; vx = 4 * dir; vy = (Math.random() * 4 - 2) || 2; }
+  function restart(){ you = 0; ai = 0; dead = false; $('#pg-you', body).textContent = 0; $('#pg-ai', body).textContent = 0; serve(1); }
+  function over(){
+    if (dead) return;
+    dead = true;
+    Sound.notify();
+    if (!Store.data.bestPong || you > Store.data.bestPong){
+      Store.set('bestPong', you);
+      $('#pg-best', body).textContent = you;
+    }
+  }
+  function draw(){
+    g.fillStyle = '#0d0d0d';
+    g.fillRect(0, 0, W, H);
+    /* сетка по центру */
+    g.strokeStyle = '#232323';
+    g.setLineDash([6, 8]);
+    g.beginPath();
+    g.moveTo(W / 2, 0);
+    g.lineTo(W / 2, H);
+    g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = '#ff7a1a';
+    g.fillRect(16, py, PW2, PH);
+    g.fillStyle = '#8a8a8a';
+    g.fillRect(W - 26, ay, PW2, PH);
+    g.fillStyle = '#fff';
+    g.beginPath();
+    g.arc(bx, by, 5, 0, Math.PI * 2);
+    g.fill();
+    if (dead){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('gm.over') + ' \u2014 ' + you + ':' + ai, W / 2, H / 2);
+    }
+  }
+  function step(){
+    if (!WM.wins.has(win.id)) return;
+    if (!dead){
+      if (keys.ArrowUp) py -= 6;
+      if (keys.ArrowDown) py += 6;
+      py = clamp(py, 0, H - PH);
+      /* Клаудик следит за мячом с ограниченной скоростью — его можно победить */
+      ay += clamp(by - (ay + PH / 2), -3.1, 3.1);
+      ay = clamp(ay, 0, H - PH);
+      bx += vx;
+      by += vy;
+      if (by < 6 || by > H - 6){ vy = -vy; by = clamp(by, 6, H - 6); }
+      if (vx < 0 && bx < 30 && bx > 14 && by > py && by < py + PH){
+        vx = Math.min(9, -vx * 1.05);
+        vy += (by - (py + PH / 2)) / 18;
+        Sound.click();
+      }
+      if (vx > 0 && bx > W - 30 && bx < W - 14 && by > ay && by < ay + PH){
+        vx = -Math.min(9, vx * 1.05);
+        vy += (by - (ay + PH / 2)) / 18;
+      }
+      if (bx < 0){ ai++; $('#pg-ai', body).textContent = ai; serve(1); if (ai >= 5) over(); }
+      if (bx > W){ you++; $('#pg-you', body).textContent = you; serve(-1); if (you >= 5) over(); }
+    }
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+  cv.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    py = clamp((e.clientY - r.top) / r.height * H - PH / 2, 0, H - PH);
+  });
+  cv.addEventListener('pointerdown', () => { if (dead) restart(); });
+  win.keyHandler = e => {
+    keys[e.key] = true;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+  };
+  const ku = e => { keys[e.key] = false; };
+  window.addEventListener('keyup', ku);
+  win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keyup', ku); };
+  serve(1);
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
+/* ============================================================
+   КОСМИЧЕСКИЙ ШУТЕР (2D): корабль Клаудика против астероидов
+   ============================================================ */
+function mountSpace(body, win){
+  const W = 520, H = 560;
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('fl.score')}: <b id="sp-score">0</b></span><span>${t('fl.best')}: <b id="sp-best">${Store.data.bestSpace || 0}</b></span></div>
+    <canvas id="sp-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('sp.hint')}</div>
+  </div>`;
+  const cv = $('#sp-cv', body), g = cv.getContext('2d');
+  const stars = Array.from({ length: 60 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .4 }));
+  let shipX = W / 2, bullets = [], rocks = [], score = 0, dead = false, raf = 0, tick = 0, cool = 0;
+  const keys = {};
+
+  function restart(){ score = 0; dead = false; bullets = []; rocks = []; shipX = W / 2; $('#sp-score', body).textContent = 0; }
+  function die(){
+    if (dead) return;
+    dead = true;
+    Sound.notify();
+    if (!Store.data.bestSpace || score > Store.data.bestSpace){
+      Store.set('bestSpace', score);
+      $('#sp-best', body).textContent = score;
+    }
+  }
+  function draw(){
+    g.fillStyle = '#0a0a12';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#33384a';
+    stars.forEach(st => g.fillRect(st.x, (st.y + tick * .4) % H, st.r, st.r));
+    /* корабль-облачко */
+    if (!dead){
+      g.fillStyle = '#ff9433';
+      g.beginPath();
+      g.arc(shipX, H - 40, 12, Math.PI, 0);
+      g.arc(shipX - 10, H - 32, 7, Math.PI * .9, Math.PI * 1.9);
+      g.arc(shipX + 10, H - 32, 7, Math.PI * 1.1, Math.PI * .1);
+      g.closePath();
+      g.fill();
+    }
+    g.fillStyle = '#ffb066';
+    bullets.forEach(b => g.fillRect(b.x - 1.5, b.y - 8, 3, 9));
+    g.fillStyle = '#5a5f6e';
+    rocks.forEach(rk => { g.beginPath(); g.arc(rk.x, rk.y, rk.r, 0, Math.PI * 2); g.fill(); });
+    if (dead){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('gm.over') + ' \u2014 ' + score, W / 2, H / 2);
+    }
+  }
+  function step(){
+    if (!WM.wins.has(win.id)) return;
+    tick++;
+    if (cool) cool--;
+    if (!dead){
+      if (keys.ArrowLeft || keys.KeyA) shipX -= 5;
+      if (keys.ArrowRight || keys.KeyD) shipX += 5;
+      shipX = clamp(shipX, 16, W - 16);
+      if ((keys.Space || keys.ArrowUp || keys.KeyW) && !cool){ bullets.push({ x: shipX, y: H - 48 }); cool = 12; Sound.click(); }
+      if (tick % 42 === 0) rocks.push({ x: 20 + Math.random() * (W - 40), y: -16, r: 10 + Math.random() * 12, vy: 1.6 + Math.random() * 1.8 + Math.min(2, score / 300) });
+      bullets.forEach(b => { b.y -= 9; });
+      bullets.forEach(b => {
+        rocks.forEach(rk => {
+          if (!rk.dead && Math.hypot(b.x - rk.x, b.y - rk.y) < rk.r + 3){ rk.dead = true; b.dead = true; score += 10; $('#sp-score', body).textContent = score; }
+        });
+      });
+      bullets = bullets.filter(b => !b.dead);
+      rocks.forEach(rk => { if (!rk.dead && Math.hypot(shipX - rk.x, H - 36 - rk.y) < rk.r + 12) die(); });
+      rocks = rocks.filter(rk => !rk.dead && rk.y < H + 30);
+    }
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+  cv.addEventListener('pointerdown', e => {
+    if (dead){ restart(); return; }
+    const r = cv.getBoundingClientRect();
+    shipX = clamp((e.clientX - r.left) / r.width * W, 16, W - 16);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!e.buttons) return;
+    const r = cv.getBoundingClientRect();
+    shipX = clamp((e.clientX - r.left) / r.width * W, 16, W - 16);
+  });
+  const kd = e => { keys[e.code] = true; if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); };
+  const ku = e => { keys[e.code] = false; };
+  window.addEventListener('keydown', kd);
+  window.addEventListener('keyup', ku);
+  win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
+/* ============================================================
+   ДУДЛ-ДЖАМП (2D): Клаудик прыгает по платформам всё выше
+   ============================================================ */
+function mountJump(body, win){
+  const W = 420, H = 560, PLW = 66;
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('fl.score')}: <b id="jp-score">0</b></span><span>${t('fl.best')}: <b id="jp-best">${Store.data.bestJump || 0}</b></span></div>
+    <canvas id="jp-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('jp.hint')}</div>
+  </div>`;
+  const cv = $('#jp-cv', body), g = cv.getContext('2d');
+  let x = W / 2, y = H - 120, vy = -11, vx = 0, plats = [], alt = 0, dead = false, raf = 0;
+  const keys = {};
+
+  function makePlat(py2){ return { x: 10 + Math.random() * (W - PLW - 20), y: py2 }; }
+  function reset(){
+    x = W / 2; y = H - 120; vy = -11; vx = 0; alt = 0; dead = false;
+    plats = [{ x: W / 2 - PLW / 2, y: H - 60 }];
+    for (let yy = H - 130; yy > -700; yy -= 64) plats.push(makePlat(yy));
+    $('#jp-score', body).textContent = 0;
+  }
+  function die(){
+    if (dead) return;
+    dead = true;
+    Sound.notify();
+    const sc = Math.floor(alt / 10);
+    if (!Store.data.bestJump || sc > Store.data.bestJump){
+      Store.set('bestJump', sc);
+      $('#jp-best', body).textContent = sc;
+    }
+  }
+  function draw(){
+    g.fillStyle = '#0d0d0d';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#e8641a';
+    plats.forEach(p => {
+      g.beginPath();
+      if (g.roundRect) g.roundRect(p.x, p.y, PLW, 10, 5);
+      else g.rect(p.x, p.y, PLW, 10);
+      g.fill();
+    });
+    /* Клаудик */
+    if (!dead){
+      g.fillStyle = '#ff9433';
+      g.beginPath();
+      g.arc(x, y - 6, 15, Math.PI, 0);
+      g.arc(x - 14, y + 2, 10, Math.PI * .9, Math.PI * 1.9);
+      g.arc(x + 14, y + 2, 10, Math.PI * 1.1, Math.PI * .1);
+      g.closePath();
+      g.fill();
+    }
+    if (dead){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('gm.over') + ' \u2014 ' + Math.floor(alt / 10), W / 2, H / 2);
+    }
+  }
+  function step(){
+    if (!WM.wins.has(win.id)) return;
+    if (!dead){
+      if (keys.ArrowLeft || keys.KeyA) vx = -4.4;
+      else if (keys.ArrowRight || keys.KeyD) vx = 4.4;
+      else vx *= .82;
+      x += vx;
+      /* края экрана закольцованы, как в классическом дудл-джампе */
+      if (x < -14) x = W + 14;
+      if (x > W + 14) x = -14;
+      vy += .42;
+      y += vy;
+      /* отскок — только когда падаем */
+      if (vy > 0){
+        plats.forEach(p => {
+          if (x + 12 > p.x && x - 12 < p.x + PLW && y + 12 > p.y && y + 12 < p.y + 14){ vy = -11.2; Sound.click(); }
+        });
+      }
+      /* камера: когда Клаудик выше середины, двигаем мир вниз и наращиваем высоту */
+      if (y < H / 2){
+        const d = H / 2 - y;
+        y = H / 2;
+        alt += d;
+        $('#jp-score', body).textContent = Math.floor(alt / 10);
+        plats.forEach(p => { p.y += d; });
+        plats = plats.filter(p => p.y < H + 30);
+        let top = Math.min.apply(null, plats.map(p => p.y));
+        while (top > -40){ top -= 64; plats.push(makePlat(top)); }
+      }
+      if (y > H + 30) die();
+    }
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+  cv.addEventListener('pointerdown', () => { if (dead) reset(); });
+  const kd = e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); };
+  const ku = e => { keys[e.code] = false; };
+  window.addEventListener('keydown', kd);
+  window.addEventListener('keyup', ku);
+  win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  reset();
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
+/* ============================================================
+   ГОНКА 3D: псевдо-трёхмерная трасса с перспективой и трафиком
+   ============================================================ */
+function mountRace3d(body, win){
+  const W = 560, H = 400, HZ = 150;
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('fl.score')}: <b id="rc-score">0</b></span><span>${t('fl.best')}: <b id="rc-best">${Store.data.bestRace || 0}</b></span></div>
+    <canvas id="rc-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('rc.hint')}</div>
+  </div>`;
+  const cv = $('#rc-cv', body), g = cv.getContext('2d');
+  const LANES = [-.55, 0, .55];
+  let px = 0, dist = 0, cars = [], dead = false, raf = 0, tick = 0;
+  const keys = {};
+
+  function restart(){ px = 0; dist = 0; cars = []; dead = false; $('#rc-score', body).textContent = 0; }
+  function die(){
+    if (dead) return;
+    dead = true;
+    Sound.notify();
+    const sc = Math.floor(dist / 10);
+    if (!Store.data.bestRace || sc > Store.data.bestRace){
+      Store.set('bestRace', sc);
+      $('#rc-best', body).textContent = sc;
+    }
+  }
+  /* проекция глубины z (0 — у бампера, 1 — у горизонта) на экран */
+  const proj = z => {
+    const k = Math.pow(1 - z, 2.2);
+    return { y: HZ + (H - HZ) * k, hw: W * .06 + (W * .48 - W * .06) * k, k };
+  };
+  function draw(){
+    /* небо и земля */
+    g.fillStyle = '#0b0b12';
+    g.fillRect(0, 0, W, HZ);
+    g.fillStyle = '#141414';
+    g.fillRect(0, HZ, W, H - HZ);
+    /* дорога — трапеция с перспективой */
+    g.fillStyle = '#1d1d1f';
+    g.beginPath();
+    g.moveTo(W / 2 - W * .06, HZ);
+    g.lineTo(W / 2 + W * .06, HZ);
+    g.lineTo(W / 2 + W * .48, H);
+    g.lineTo(W / 2 - W * .48, H);
+    g.closePath();
+    g.fill();
+    /* обочины */
+    g.strokeStyle = '#3a3a3a';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(W / 2 - W * .06, HZ);
+    g.lineTo(W / 2 - W * .48, H);
+    g.moveTo(W / 2 + W * .06, HZ);
+    g.lineTo(W / 2 + W * .48, H);
+    g.stroke();
+    g.lineWidth = 1;
+    /* центральные полосы бегут на нас */
+    const phase = (dist / 40) % 1;
+    g.fillStyle = '#3f3f42';
+    for (let i = 0; i < 8; i++){
+      const z = i / 8 + phase;
+      if (z >= 1) continue;
+      const p = proj(z);
+      g.fillRect(W / 2 - 3, p.y - (2 + 16 * p.k) / 2, 6, 2 + 16 * p.k);
+    }
+    /* машины трафика */
+    cars.forEach(c => {
+      const p = proj(c.z);
+      const cw = 8 + 40 * p.k, ch = 6 + 26 * p.k;
+      g.fillStyle = '#6d7280';
+      g.fillRect(W / 2 + c.x * p.hw - cw / 2, p.y - ch, cw, ch);
+      g.fillStyle = '#454a56';
+      g.fillRect(W / 2 + c.x * p.hw - cw / 4, p.y - ch * 1.45, cw / 2, ch / 2);
+    });
+    /* машина игрока — Клаудик за рулём */
+    if (!dead){
+      const cx = W / 2 + px * (W * .48) * .9, cy = H - 44;
+      g.fillStyle = '#ff9433';
+      g.beginPath();
+      g.arc(cx, cy - 10, 13, Math.PI, 0);
+      g.arc(cx - 11, cy - 2, 8, Math.PI * .9, Math.PI * 1.9);
+      g.arc(cx + 11, cy - 2, 8, Math.PI * 1.1, Math.PI * .1);
+      g.closePath();
+      g.fill();
+      g.fillStyle = '#222';
+      g.fillRect(cx - 22, cy + 4, 10, 10);
+      g.fillRect(cx + 12, cy + 4, 10, 10);
+    }
+    if (dead){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('gm.over') + ' \u2014 ' + Math.floor(dist / 10), W / 2, H / 2);
+    }
+  }
+  function step(){
+    if (!WM.wins.has(win.id)) return;
+    tick++;
+    if (!dead){
+      if (keys.ArrowLeft || keys.KeyA) px -= .024;
+      if (keys.ArrowRight || keys.KeyD) px += .024;
+      px = clamp(px, -.8, .8);
+      /* скорость всё время растёт — держаться всё труднее */
+      const speed = 3 + dist / 500;
+      dist += speed;
+      $('#rc-score', body).textContent = Math.floor(dist / 10);
+      cars.forEach(c => { c.z -= speed / 900; });
+      cars = cars.filter(c => c.z > -.02);
+      if (tick % 32 === 0) cars.push({ x: LANES[Math.floor(Math.random() * 3)], z: 1 });
+      cars.forEach(c => { if (c.z > 0 && c.z < .05 && Math.abs(c.x - px) < .3) die(); });
+    }
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+  cv.addEventListener('pointerdown', () => { if (dead) restart(); });
+  const kd = e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); };
+  const ku = e => { keys[e.code] = false; };
+  window.addEventListener('keydown', kd);
+  window.addEventListener('keyup', ku);
+  win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
+/* ============================================================
+   ШУТЕР 3D: рейкастинг, найдите и поразите все мишени в лабиринте
+   ============================================================ */
+function mountFps3d(body, win){
+  const W = 560, H = 380, FOV = Math.PI / 3;
+  const MAP = [
+    '##############',
+    '#S...........#',
+    '#.##.####.##.#',
+    '#.#.......#..#',
+    '#.#.##.##.#.##',
+    '#....#.#....##',
+    '#.##.#.#.###.#',
+    '#.#..#.#...#.#',
+    '#.#.###.#.#..#',
+    '#...#...#.#.##',
+    '###.#.###.#..#',
+    '#.....#......#',
+    '#.#########..#',
+    '##############'
+  ];
+  const TARGETS = [[3.5, 1.5], [11.5, 1.5], [2.5, 5.5], [9.5, 5.5], [4.5, 11.5]];
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('fps.hits')}: <b id="fps-hit">0</b>/${TARGETS.length}</span><span>${t('fps.shots')}: <b id="fps-shots">0</b></span><span>${t('fl.best')}: <b id="fps-best">${Store.data.bestFps || '\u2014'}</b></span></div>
+    <canvas id="fps-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-hint">${t('fps.hint')}</div>
+  </div>`;
+  const cv = $('#fps-cv', body), g = cv.getContext('2d');
+  const isWall = (x, y) => ((MAP[Math.floor(y)] || '')[Math.floor(x)] || '#') === '#';
+  let px = 1.5, py = 1.5, ang = 0, targets = [], hits = 0, shots = 0, won = false, raf = 0;
+  const keys = {};
+
+  function reset(){
+    px = 1.5; py = 1.5; ang = 0; hits = 0; shots = 0; won = false;
+    targets = TARGETS.map(o => ({ x: o[0], y: o[1], on: true }));
+    $('#fps-hit', body).textContent = 0;
+    $('#fps-shots', body).textContent = 0;
+  }
+  /* маршал луч: шагаем вперёд, пока не врежемся в стену */
+  function castRay(a){
+    const step = 0.02;
+    let d = 0, x = px, y = py, side = 0;
+    while (d < 20){
+      d += step;
+      x = px + Math.cos(a) * d;
+      y = py + Math.sin(a) * d;
+      if (isWall(x, y)){
+        side = Math.floor(y) !== Math.floor(y - Math.sin(a) * step) ? 1 : 0;
+        break;
+      }
+    }
+    return { d: Math.min(d, 20), side };
+  }
+  /* стена между игроком и точкой? */
+  function walled(x0, y0, x1, y1){
+    const dx = x1 - x0, dy = y1 - y0, dist = Math.hypot(dx, dy);
+    if (dist < .01) return false;
+    for (let st = .1; st < dist - .05; st += .05){
+      if (isWall(x0 + dx * st / dist, y0 + dy * st / dist)) return true;
+    }
+    return false;
+  }
+  function shoot(){
+    if (won) return;
+    shots++;
+    $('#fps-shots', body).textContent = shots;
+    let best = null, bestD = 1e9;
+    targets.forEach(o => {
+      if (!o.on) return;
+      const dx = o.x - px, dy = o.y - py, dist = Math.hypot(dx, dy);
+      if (dist > 9 || walled(px, py, o.x, o.y)) return;
+      let ra = Math.atan2(dy, dx) - ang;
+      while (ra > Math.PI) ra -= Math.PI * 2;
+      while (ra < -Math.PI) ra += Math.PI * 2;
+      if (Math.abs(ra) < .16 && dist < bestD){ best = o; bestD = dist; }
+    });
+    if (best){
+      best.on = false;
+      hits++;
+      $('#fps-hit', body).textContent = hits;
+      Sound.click();
+    }
+    if (hits === TARGETS.length){
+      won = true;
+      Sound.notify();
+      if (!Store.data.bestFps || shots < Store.data.bestFps){
+        Store.set('bestFps', shots);
+        $('#fps-best', body).textContent = shots;
+      }
+      Notify.push(appName(APPS.fps3d), 'target', t('fps.win'), t('fps.shots') + ': ' + shots);
+    }
+  }
+  function draw(){
+    g.fillStyle = '#0d0d0d';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#101010';
+    g.fillRect(0, H / 2, W, H / 2);
+    const n = 240;
+    for (let i = 0; i < n; i++){
+      const a = ang - FOV / 2 + FOV * i / n;
+      const hit = castRay(a);
+      /* коррекция «рыбьего глаза» */
+      const dist = Math.max(.05, hit.d * Math.cos(a - ang));
+      const h = Math.min(H, H / dist);
+      const shade = Math.max(.2, 1 - hit.d / 13) * (hit.side ? .7 : 1);
+      g.fillStyle = 'rgb(' + Math.round(90 * shade) + ',' + Math.round(90 * shade) + ',' + Math.round(96 * shade) + ')';
+      g.fillRect(i * (W / n), (H - h) / 2, W / n + 1, h);
+    }
+    /* мишени — оранжевые кольца с проверкой перекрытия стенами */
+    targets.forEach(o => {
+      if (!o.on) return;
+      const dx = o.x - px, dy = o.y - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < .01) return;
+      let ra = Math.atan2(dy, dx) - ang;
+      while (ra > Math.PI) ra -= Math.PI * 2;
+      while (ra < -Math.PI) ra += Math.PI * 2;
+      if (Math.abs(ra) > FOV / 2 || walled(px, py, o.x, o.y)) return;
+      const sxp = (ra / FOV + .5) * W;
+      const r = Math.max(2, 22 / dist);
+      g.strokeStyle = '#ff7a1a';
+      g.lineWidth = Math.max(1, r / 4);
+      g.beginPath();
+      g.arc(sxp, H / 2, r, 0, Math.PI * 2);
+      g.stroke();
+      g.lineWidth = 1;
+      g.fillStyle = '#ffb066';
+      g.beginPath();
+      g.arc(sxp, H / 2, Math.max(1, r / 4), 0, Math.PI * 2);
+      g.fill();
+    });
+    /* прицел */
+    g.strokeStyle = '#ff7a1a';
+    g.beginPath();
+    g.moveTo(W / 2 - 8, H / 2);
+    g.lineTo(W / 2 + 8, H / 2);
+    g.moveTo(W / 2, H / 2 - 8);
+    g.lineTo(W / 2, H / 2 + 8);
+    g.stroke();
+    if (won){
+      g.fillStyle = 'rgba(10,10,10,.78)';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ff7a1a';
+      g.font = 'bold 20px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('fps.win') + ' \u2014 ' + shots, W / 2, H / 2);
+    }
+  }
+  function step(){
+    if (!WM.wins.has(win.id)) return;
+    const sp = .06, rs = .045;
+    if (keys.KeyW || keys.ArrowUp){
+      const nx = px + Math.cos(ang) * sp, ny = py + Math.sin(ang) * sp;
+      if (!isWall(nx, py)) px = nx;
+      if (!isWall(px, ny)) py = ny;
+    }
+    if (keys.KeyS || keys.ArrowDown){
+      const nx = px - Math.cos(ang) * sp, ny = py - Math.sin(ang) * sp;
+      if (!isWall(nx, py)) px = nx;
+      if (!isWall(px, ny)) py = ny;
+    }
+    if (keys.KeyA) ang -= rs;
+    if (keys.KeyD) ang += rs;
+    if (keys.ArrowLeft) ang -= rs;
+    if (keys.ArrowRight) ang += rs;
+    /* автоматическое подбирание мишени вплотную */
+    targets.forEach(o => {
+      if (o.on && Math.hypot(o.x - px, o.y - py) < .45){
+        o.on = false;
+        hits++;
+        $('#fps-hit', body).textContent = hits;
+        Sound.click();
+      }
+    });
+    if (!won && hits === TARGETS.length){
+      won = true;
+      Sound.notify();
+      if (!Store.data.bestFps || shots < Store.data.bestFps){
+        Store.set('bestFps', shots);
+        $('#fps-best', body).textContent = shots;
+      }
+    }
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+  cv.addEventListener('pointerdown', () => { if (won) reset(); else shoot(); });
+  const kd = e => {
+    keys[e.code] = true;
+    if (e.code === 'Space'){ e.preventDefault(); shoot(); }
+  };
+  const ku = e => { keys[e.code] = false; };
+  window.addEventListener('keydown', kd);
+  window.addEventListener('keyup', ku);
+  win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  reset();
+  draw();
+  raf = requestAnimationFrame(step);
+}
+
 const STORE_CATALOG = [
   { id: 'explorer', cat: 'apps', desc_ru: 'Файлы, папки и Корзина системы.', desc_en: 'Files, folders and the system Trash.' },
   { id: 'notepad', cat: 'apps', desc_ru: 'Текстовый редактор с сохранением в файловую систему.', desc_en: 'Text editor that saves into the file system.' },
@@ -7008,7 +7809,12 @@ const STORE_CATALOG = [
   { id: 'breakout', cat: 'games', desc_ru: 'Арканоид: разбей все кирпичи, управляя платформой мышью или стрелками.', desc_en: 'Breakout: smash all bricks with a paddle controlled by mouse or arrows.', optional: true },
   { id: 'flappy', cat: 'games', desc_ru: 'Флаппи Клаудик: проведите облако сквозь трубы одним кликом.', desc_en: 'Flappy Claudik: guide the cloud through pipes with a single click.', optional: true },
   { id: 'memory', cat: 'games', desc_ru: 'Память: найдите все пары иконок за минимум ходов.', desc_en: 'Memory: find all icon pairs in as few moves as possible.', optional: true },
-  { id: 'maze3d', cat: 'games', desc_ru: 'Лабиринт 3D: сборите 5 орбов в настоящем трёхмерном лабиринте (рейкастинг).', desc_en: 'Maze 3D: collect 5 orbs in a true 3D raycast maze.', optional: true }
+  { id: 'maze3d', cat: 'games', desc_ru: 'Лабиринт 3D: соберите 5 орбов в настоящем трёхмерном лабиринте (рейкастинг).', desc_en: 'Maze 3D: collect 5 orbs in a true 3D raycast maze.', optional: true },
+  { id: 'pong', cat: 'games', desc_ru: 'Пинг-понг: ракетка против Клаудика, матч до 5 очков. Мышь или стрелки.', desc_en: 'Pong: a paddle duel against Claudik, first to 5 points. Mouse or arrows.', optional: true },
+  { id: 'space', cat: 'games', desc_ru: 'Космический шутер: корабль-облачко, астероиды и растущая сложность.', desc_en: 'Space shooter: cloud-ship, asteroids and rising difficulty.', optional: true },
+  { id: 'jump', cat: 'games', desc_ru: 'Дудл-джамп: прыгайте по платформам как можно выше — края экрана закольцованы.', desc_en: 'Doodle jump: hop the platforms as high as you can \u2014 screen edges wrap around.', optional: true },
+  { id: 'race3d', cat: 'games', desc_ru: 'Гонка 3D: трасса с настоящей перспективой, растущая скорость и трафик.', desc_en: 'Race 3D: pseudo-3D road with perspective, rising speed and traffic.', optional: true },
+  { id: 'fps3d', cat: 'games', desc_ru: 'Шутер 3D: рейкастинг, прицел и мишени в лабиринте — поразите все пять.', desc_en: 'Shooter 3D: raycasting, crosshair and targets in a maze \u2014 hit all five.', optional: true }
 ];
 
 function mountStore(body, win){
@@ -7253,7 +8059,16 @@ function registerApp(id){
     breakout:{ name: 'Арканоид',   nameEn: 'Breakout',     icon: 'gamepad', w: 620, h: 520, singleton: true, mount: mountBreakout },
     flappy:  { name: 'Флаппи Клаудик', nameEn: 'Flappy Claudik', icon: 'cloud', w: 480, h: 560, singleton: true, mount: mountFlappy },
     memory:  { name: 'Память',     nameEn: 'Memory',       icon: 'copy',    w: 520, h: 560, singleton: true, mount: mountMemory },
-    maze3d:  { name: 'Лабиринт 3D', nameEn: 'Maze 3D',     icon: 'cube',    w: 720, h: 520, singleton: true, mount: mountMaze3d }
+    maze3d:  { name: 'Лабиринт 3D', nameEn: 'Maze 3D',     icon: 'cube',    w: 720, h: 520, singleton: true, mount: mountMaze3d },
+    pong:    { name: 'Пинг-понг',         nameEn: 'Pong',           icon: 'pong',   w: 600, h: 460, singleton: true, mount: mountPong },
+    space:   { name: 'Космический шутер', nameEn: 'Space Shooter',  icon: 'rocket', w: 560, h: 640, singleton: true, mount: mountSpace },
+    jump:    { name: 'Дудл-джамп',        nameEn: 'Doodle Jump',    icon: 'jump',   w: 460, h: 640, singleton: true, mount: mountJump },
+    race3d:  { name: 'Гонка 3D',          nameEn: 'Race 3D',        icon: 'car',    w: 600, h: 480, singleton: true, mount: mountRace3d },
+    fps3d:   { name: 'Шутер 3D',          nameEn: 'Shooter 3D',     icon: 'target', w: 600, h: 460, singleton: true, mount: mountFps3d },
+    /* просмотрщики файлов (не в Сторе): открывают импортированные файлы в их формате */
+    imgview:     { name: 'Просмотр изображений', nameEn: 'Image Viewer', icon: 'image',     w: 780, h: 560, mount: mountImageView },
+    mediaplayer: { name: 'Медиаплеер',           nameEn: 'Media Player', icon: 'musicfile', w: 540, h: 320, mount: mountMediaPlayer },
+    binfile:     { name: 'Просмотр файла',       nameEn: 'File Viewer',  icon: 'file',      w: 560, h: 380, mount: mountBinFile }
   };
   if (defs[id] && !APPS[id]) APPS[id] = defs[id];
 }
@@ -7402,6 +8217,8 @@ const Boot = {
     Tray.applyBrightness();
     /* Каталог Стора регистрируется целиком, чтобы карточки были доступны до установки */
     STORE_CATALOG.forEach(item => registerApp(item.id));
+    /* внутренние просмотрщики файлов (их нет в Сторе) — тоже сразу */
+    ['imgview', 'mediaplayer', 'binfile'].forEach(registerApp);
     (Store.data.installed || []).forEach(id => { if (APPS[id] && !APPS[id].mount) registerApp(id); });
     applyAppearance();
     $('#widgets').classList.toggle('hidden', !Store.data.widgets);
