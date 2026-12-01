@@ -4612,6 +4612,7 @@ const I18N = {
     'sx.setDevUnk': 'Устройство', 'ai.offlineNote': 'Интернета нет — пока отвечаю в локальном режиме.', 'ai.netNoInet': 'Не удалось связаться с ИИ-сервисом: похоже, нет интернета или сеть блокирует запрос. Отвечаю локально.', 'ai.netLimit': 'Бесплатный ИИ сейчас ограничен (слишком много запросов). Подождите полминуты и спросите ещё раз.', 'ai.netFail': 'ИИ-сервисы временно недоступны. Отвечаю локально — попробуйте позже.',
     'bf.title': 'Ярнекс пока не умеет показывать этот формат внутри себя — файл можно скачать обратно на компьютер.', 'bf.dl': 'Скачать на компьютер', 'bf.np': 'Открыть в Блокноте', 'bf.missing': 'Файл пуст или повреждён',
     'pg.hint': 'Мышь или стрелки ↑↓ — ракетка. Матч до 5 очков.', 'sp.hint': '←→ / A, D — движение, пробел — выстрел. Не заденьте астероиды!', 'jp.hint': '←→ — движение. Прыгайте по платформам как можно выше!', 'rc.hint': '←→ — руль. Объезжайте машины: скорость всё время растёт.', 'fps.hits': 'Цели', 'fps.shots': 'Выстрелы', 'fps.win': 'Все цели поражены!', 'fps.hint': 'WASD — шаг, ←→ — поворот, пробел или клик — выстрел. Найдите все цели!',
+    'ai.mMoved': 'Курсор передвинул.', 'ai.typed': 'Напечатал.', 'ai.clicked': 'Клик!', 'ai.keyDone': 'Нажал {n}.', 'ai.noField': 'Не нашёл поле ввода — откройте приложение с текстовым полем.', 'sx.grpCall': 'Групповой звонок (рация)', 'call.grpLive': 'Живой звук', 'call.grpEnded': 'Групповой звонок завершён',
     'sx.setVoice': 'Голосовые сообщения', 'sx.setAutoPlay': 'Автовоспроизведение голосовых', 'sx.setRate': 'Скорость воспроизведения', 'sx.setQuality': 'Качество записи', 'sx.qLow': 'Низкое (маленький файл)', 'sx.qMid': 'Среднее', 'sx.qHigh': 'Высокое',
     'call.outgoing': 'Исходящий звонок…', 'call.incoming': 'Входящий звонок', 'call.active': 'Разговор', 'call.connecting': 'Соединение…', 'call.accept': 'Принять', 'call.reject': 'Отклонить', 'call.end': 'Завершить',
     'call.busy': 'Занято', 'call.noAnswer': 'Нет ответа', 'call.declined': 'Звонок отклонён', 'call.ended': 'Звонок завершён', 'call.unsupported': 'Звонки не поддерживаются этим браузером', 'call.fail': 'Не удалось соединиться', 'call.needOnline': 'Собеседник не в сети',
@@ -4619,7 +4620,7 @@ const I18N = {
     'br.webLoading': 'Ищем в сети…', 'br.webNone': 'Ничего не найдено — воспользуйтесь Google выше.',
     'br.searchInWiki': 'Или поищите «{q}» в вики Ярнекса',
     'br.extTitle': 'Внешний сайт', 'br.extOpen': 'Открыть в настоящем браузере', 'br.extNote': 'Страницы интернета нельзя показать внутри файла-ОС, но ссылка откроется в новой вкладке вашего браузера.',
-    'ai.sysPrompt': 'Ты — Спайсер, дружелюбный ИИ-ассистент внутри браузерной операционной системы «Ярнекс 1.0» (тёмная тема, оранжевый акцент). Отвечай кратко и по делу на языке пользователя. Ты управляешь системой: если пользователь просит действие, добавь в самом конце ответа ОДНУ строку-команду: [[CMD:OPEN:id]] — открыть приложение (id: explorer, browser, store, notepad, terminal, calc, clock, settings, taskmgr, paint, music, weather, notes, game2048, mines, styxel, ai, photos, tetris, breakout, flappy, memory, maze3d), [[CMD:CLOSE:id]] — закрыть, [[CMD:WALL]] — сменить обои, [[CMD:ACCENT]] — сменить акцент, [[CMD:VOL:0-100]] — громкость, [[CMD:MOUSE:x,y]] — переместить курсор (координаты в процентах экрана 0-100), [[CMD:TYPE:текст]] — напечатать текст в активное поле, [[CMD:CLICK]] — кликнуть курсором. Без просьбы пользователя команды не используй.',
+    'ai.sysPrompt': 'Ты — Спайсер, дружелюбный ИИ-ассистент внутри браузерной операционной системы «Ярнекс 1.0» (тёмная тема, оранжевый акцент). Отвечай кратко и по делу на языке пользователя. Ты управляешь системой: если пользователь просит действие, добавь в самом конце ответа ОДНУ строку-команду: [[CMD:OPEN:id]] — открыть приложение (id: explorer, browser, store, notepad, terminal, calc, clock, settings, taskmgr, paint, music, weather, notes, game2048, mines, styxel, ai, photos, tetris, breakout, flappy, memory, maze3d), [[CMD:CLOSE:id]] — закрыть, [[CMD:WALL]] — сменить обои, [[CMD:ACCENT]] — сменить акцент, [[CMD:VOL:0-100]] — громкость, [[CMD:MOUSE:x,y]] — переместить курсор (координаты в процентах экрана 0-100), [[CMD:TYPE:текст]] — напечатать текст в активное поле, [[CMD:CLICK]] — кликнуть курсором, [[CMD:KEY:Enter]] — нажать клавишу (Enter, Space и т.п.). Если пользователь просит кликнуть, напечатать, передвинуть мышь или нажать клавишу — ОБЯЗАТЕЛЬНО выполни это командами (сначала MOUSE, затем CLICK), а не просто словами. Без просьбы пользователя команды не используй.',
     'ph.layers': 'Слои', 'ph.layer': 'Слой', 'ph.add': 'Новый слой', 'ph.del': 'Удалить слой', 'ph.file': 'фото.yarnpic',
     'ph.fGray': 'Ч/Б', 'ph.fInvert': 'Инверсия', 'ph.fSepia': 'Сепия', 'ph.fSat': 'Насыщенность', 'ph.fBright': 'Яркость', 'ph.fBlur': 'Размытие',
     'gm.over': 'Игра окончена — Enter для рестарта', 'fl.best': 'Рекорд',
@@ -4801,6 +4802,7 @@ const I18N = {
     'sx.setDevUnk': 'Device', 'ai.offlineNote': 'No internet — answering in local mode for now.', 'ai.netNoInet': 'Could not reach the AI service: you may be offline or the network blocks the request. Answering locally.', 'ai.netLimit': 'The free AI is rate-limited right now. Wait about half a minute and ask again.', 'ai.netFail': 'AI services are temporarily unavailable. Answering locally — try again later.',
     'bf.title': 'Yarnex cannot show this format inside itself yet — you can save the file back to your computer.', 'bf.dl': 'Save to computer', 'bf.np': 'Open in Notepad', 'bf.missing': 'File is empty or corrupted',
     'pg.hint': 'Mouse or ↑↓ arrows — paddle. First to 5 points.', 'sp.hint': '←→ / A, D — move, Space — shoot. Avoid the asteroids!', 'jp.hint': '←→ — move. Hop the platforms as high as you can!', 'rc.hint': '←→ — steering. Dodge the cars: speed keeps rising.', 'fps.hits': 'Targets', 'fps.shots': 'Shots', 'fps.win': 'All targets hit!', 'fps.hint': 'WASD — walk, ←→ — turn, Space or click — shoot. Find all targets!',
+    'ai.mMoved': 'Moved the cursor.', 'ai.typed': 'Typed.', 'ai.clicked': 'Clicked!', 'ai.keyDone': 'Pressed {n}.', 'ai.noField': 'No input field found — open an app with a text field.', 'sx.grpCall': 'Group call (walkie-talkie)', 'call.grpLive': 'Live audio', 'call.grpEnded': 'Group call ended',
     'sx.setVoice': 'Voice messages', 'sx.setAutoPlay': 'Auto-play voice messages', 'sx.setRate': 'Playback speed', 'sx.setQuality': 'Recording quality', 'sx.qLow': 'Low (small file)', 'sx.qMid': 'Medium', 'sx.qHigh': 'High',
     'call.outgoing': 'Calling…', 'call.incoming': 'Incoming call', 'call.active': 'In call', 'call.connecting': 'Connecting…', 'call.accept': 'Accept', 'call.reject': 'Decline', 'call.end': 'End',
     'call.busy': 'Busy', 'call.noAnswer': 'No answer', 'call.declined': 'Call declined', 'call.ended': 'Call ended', 'call.unsupported': 'Calls are not supported in this browser', 'call.fail': 'Could not connect', 'call.needOnline': 'User is offline',
@@ -4808,7 +4810,7 @@ const I18N = {
     'br.webLoading': 'Searching the web…', 'br.webNone': 'Nothing found — try Google above.',
     'br.searchInWiki': 'Or search \u201c{q}\u201d in the Yarnex wiki',
     'br.extTitle': 'External site', 'br.extOpen': 'Open in a real browser', 'br.extNote': 'Internet pages cannot be shown inside the single-file OS, but the link will open in a new tab of your browser.',
-    'ai.sysPrompt': 'You are Spicer, a friendly AI assistant inside the browser operating system “Yarnex 1.0” (dark theme, orange accent). Answer briefly, in the user\u2019s language. You control the system: if the user asks for an action, append ONE command line at the very end: [[CMD:OPEN:id]] — open app (ids: explorer, browser, store, notepad, terminal, calc, clock, settings, taskmgr, paint, music, weather, notes, game2048, mines, styxel, ai, photos, tetris, breakout, flappy, memory, maze3d), [[CMD:CLOSE:id]] — close, [[CMD:WALL]] — change wallpaper, [[CMD:ACCENT]] — change accent, [[CMD:VOL:0-100]] — volume, [[CMD:MOUSE:x,y]] — move the cursor (screen percentages 0-100), [[CMD:TYPE:text]] — type into the focused field, [[CMD:CLICK]] — click with the cursor. Never use commands unless the user asks.',
+    'ai.sysPrompt': 'You are Spicer, a friendly AI assistant inside the browser operating system “Yarnex 1.0” (dark theme, orange accent). Answer briefly, in the user\u2019s language. You control the system: if the user asks for an action, append ONE command line at the very end: [[CMD:OPEN:id]] — open app (ids: explorer, browser, store, notepad, terminal, calc, clock, settings, taskmgr, paint, music, weather, notes, game2048, mines, styxel, ai, photos, tetris, breakout, flappy, memory, maze3d), [[CMD:CLOSE:id]] — close, [[CMD:WALL]] — change wallpaper, [[CMD:ACCENT]] — change accent, [[CMD:VOL:0-100]] — volume, [[CMD:MOUSE:x,y]] — move the cursor (screen percentages 0-100), [[CMD:TYPE:text]] — type into the focused field, [[CMD:CLICK]] — click with the cursor, [[CMD:KEY:Enter]] — press a key (Enter, Space, etc.). If the user asks to click, type, move the mouse or press a key — ALWAYS do it via commands (MOUSE first, then CLICK), not just words. Never use commands unless the user asks.',
     'ph.layers': 'Layers', 'ph.layer': 'Layer', 'ph.add': 'New layer', 'ph.del': 'Delete layer', 'ph.file': 'photo.yarnpic',
     'ph.fGray': 'B/W', 'ph.fInvert': 'Invert', 'ph.fSepia': 'Sepia', 'ph.fSat': 'Saturate', 'ph.fBright': 'Brighten', 'ph.fBlur': 'Blur',
     'gm.over': 'Game over — press Enter to restart', 'fl.best': 'Best',
@@ -5142,7 +5144,7 @@ const StyxNet = {
    Живёт вне окна приложения — звонок не рвётся при закрытии Стайкcела.
    ============================================================ */
 const StyxCall = {
-  call: null, panel: null,
+  call: null, panel: null, grp: null, gpanel: null, voiceSink: null,
 
   supported(){ return typeof RTCPeerConnection === 'function' && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); },
 
@@ -5257,8 +5259,19 @@ const StyxCall = {
 
   /* Создание RTCPeerConnection + захват микрофона, выбранного в настройках */
   async setupPeer(c){
-    const mic = Store.data.styxAudioIn;
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: mic ? { deviceId: { exact: mic } } : true });
+    /* микрофон: сохранённое устройство, при сбое — любой доступный */
+    let stream = null;
+    const tries = [];
+    if (Store.data.styxAudioIn) tries.push({ audio: { deviceId: { exact: Store.data.styxAudioIn } } });
+    tries.push({ audio: true });
+    for (const tr2 of tries){
+      try {
+        const st = await navigator.mediaDevices.getUserMedia(tr2);
+        if (st.getAudioTracks().length){ stream = st; break; }
+        st.getTracks().forEach(x => x.stop());
+      } catch(e){}
+    }
+    if (!stream) throw new Error('no-mic');
     c.stream = stream;
     const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] });
     c.pc = pc;
@@ -5326,6 +5339,91 @@ const StyxCall = {
       else if (a === 'no') this.reject();
       else this.hangup();
     });
+  },
+
+  /* ---------- Групповой звонок (рация): живой звук уходит в чат группы ---------- */
+  groupStart(topic, title){
+    if (this.call){ Notify.push(t('app.styxel'), 'phone', t('call.fail'), t('call.busy')); return; }
+    if (this.grp) return;
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){
+      Notify.push(t('app.styxel'), 'phone', t('call.fail'), t('call.unsupported'));
+      return;
+    }
+    const gc = { topic, title, t0: Date.now() };
+    this.grp = gc;
+    this.uiGroup();
+    Sound.notify();
+    /* микрофон: сохранённое устройство, при сбое — любой доступный */
+    (async () => {
+      let stream = null;
+      const tries = [];
+      if (Store.data.styxAudioIn) tries.push({ audio: { deviceId: { exact: Store.data.styxAudioIn } } });
+      tries.push({ audio: true });
+      for (const tr2 of tries){
+        try {
+          const st = await navigator.mediaDevices.getUserMedia(tr2);
+          if (st.getAudioTracks().length){ stream = st; break; }
+          st.getTracks().forEach(x => x.stop());
+        } catch(e){}
+      }
+      /* пока спрашивали микрофон, рацию уже остановили — просто закрываем поток */
+      if (this.grp !== gc){
+        stream.getTracks().forEach(x => x.stop());
+        return;
+      }
+      if (!stream){
+        this.groupStop(true);
+        Notify.push(t('app.styxel'), 'mic', t('call.fail'), t('sx.noMic'));
+        return;
+      }
+      gc.stream = stream;
+      try { gc.rec = new MediaRecorder(stream, { audioBitsPerSecond: Number(Store.data.styxBitrate) || 48000 }); }
+      catch(e){ gc.rec = new MediaRecorder(stream); }
+      gc.rec.ondataavailable = e => {
+        /* кусок голоса каждые 2.5 с уходит в чат группы обычным голосовым сообщением */
+        if (!e.data || !e.data.size || this.grp !== gc) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          if (this.voiceSink && this.grp === gc) this.voiceSink(gc.topic, { m: t('sx.voiceMsg'), v: String(rd.result) });
+        };
+        rd.readAsDataURL(new Blob([e.data], { type: e.data.type || 'audio/webm' }));
+      };
+      gc.rec.start(2500);
+      gc.timer = setInterval(() => {
+        const s2 = this.gpanel && this.gpanel.querySelector('[data-call-t]');
+        if (s2){
+          const d = Math.floor((Date.now() - gc.t0) / 1000);
+          s2.textContent = Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
+        }
+      }, 1000);
+    })();
+  },
+  groupStop(silent){
+    const gc = this.grp;
+    this.grp = null;
+    if (gc){
+      clearInterval(gc.timer);
+      try { if (gc.rec && gc.rec.state !== 'inactive') gc.rec.stop(); } catch(e){}
+      try { if (gc.stream) gc.stream.getTracks().forEach(tr => tr.stop()); } catch(e){}
+    }
+    this.uiGroup();
+    if (!silent && gc) Notify.push(t('app.styxel'), 'phone', t('call.grpEnded'), gc.title || '');
+  },
+  uiGroup(){
+    const gc = this.grp;
+    if (!gc){
+      if (this.gpanel){ this.gpanel.remove(); this.gpanel = null; }
+      return;
+    }
+    if (!this.gpanel){
+      this.gpanel = el('div', 'call-pop');
+      document.body.appendChild(this.gpanel);
+    }
+    this.gpanel.innerHTML = `
+      <div class="call-av pulse">${icon('users')}</div>
+      <div class="call-info"><b>${esc(gc.title)}</b><span>${t('call.grpLive')} · <span data-call-t>0:00</span></span></div>
+      <div class="call-btns"><button class="tbtn danger" data-c="gleave">${t('call.end')}</button></div>`;
+    $('[data-c=gleave]', this.gpanel).onclick = () => this.groupStop();
   }
 };
 
@@ -5622,7 +5720,8 @@ function mountStyxel(body, win){
       </div>
       <div class="sx-msgs" id="sx-msgs"></div>
       <div class="sx-in">
-        ${cur.kind === 'dm' ? `<button class="tbtn" data-a="call" title="${t('sx.callStart')}">${icon('phone')}</button>` : ''}
+        ${cur.kind === 'dm' ? `<button class="tbtn" data-a="call" title="${t('sx.callStart')}">${icon('phone')}</button>`
+          : cur.kind === 'group' ? `<button class="tbtn" data-a="call" title="${t('sx.grpCall')}">${icon('users')}</button>` : ''}
         ${cur.kind !== 'srvpost' ? `<button class="tb-btn" data-a="mic" title="${t('sx.rec')}">${icon('mic')}</button>` : ''}
         <input type="text" id="sx-q" placeholder="${t('sx.msgPh')}" spellcheck="false" autocomplete="off">
         <button class="tbtn primary" data-a="send">${icon('send')}</button>
@@ -5644,7 +5743,13 @@ function mountStyxel(body, win){
     if (micBtn2) micBtn2.onclick = () => toggleRec();
     /* настоящий дуплексный звонок — глобальный StyxCall (WebRTC) */
     const callBtn = $('[data-a=call]', mainEl);
-    if (callBtn) callBtn.onclick = () => StyxCall.start(cur.name);
+    if (callBtn) callBtn.onclick = () => {
+      /* личный чат — настоящий звонок WebRTC; группа — живая рация */
+      if (cur.kind === 'group'){
+        if (StyxCall.grp && StyxCall.grp.topic === cur.topic) StyxCall.groupStop();
+        else StyxCall.groupStart(cur.topic, cur.title || cur.name);
+      } else StyxCall.start(cur.name);
+    };
     setTimeout(() => { try { inp.focus(); } catch(e){} }, 60);
   }
 
@@ -5669,7 +5774,7 @@ function mountStyxel(body, win){
           try { au.playbackRate = Number(Store.data.styxRate) || 1; } catch(e){}
           const out = Store.data.styxAudioOut;
           if (out && typeof au.setSinkId === 'function'){ try { au.setSinkId(out); } catch(e){} }
-          if (!mine && Store.data.styxAutoPlay){ try { au.play().catch(() => {}); } catch(e){} }
+          if (!mine && (Store.data.styxAutoPlay || StyxCall.grp)){ try { au.play().catch(() => {}); } catch(e){} }
         }
       });
     box.scrollTop = box.scrollHeight;
@@ -5810,6 +5915,7 @@ function mountStyxel(body, win){
   /* Переключение/добавление профиля: новый ник, переподписка на топики */
   function switchProfile(p){
     if (StyxCall.call) StyxCall.hangup();
+    if (StyxCall.grp) StyxCall.groupStop(true);
     Store.set('styxNick', p.nick);
     Store.set('styxAvatar', p.av || '');
     liveSubs.forEach(tp => StyxNet.unsub(tp));
@@ -5999,7 +6105,8 @@ function mountStyxel(body, win){
 
   /* Статус соединения — обновляем индикатор */
   StyxNet.statusCb = () => { renderSide(); };
-  /* Соединение с брокером открываем только после входа по нику */
+  /* групповая рация отправляет голос через обычные сообщения чата */
+  StyxCall.voiceSink = sendMsg;
   if (me()){ StyxNet.connect(); StyxNet.startHeartbeat(me()); StyxCall.watch(); }
   syncSubs();
   renderSide();
@@ -6168,8 +6275,26 @@ function mountAI(body, win){
     reply(t('ai.fallback'));
   }
 
-  /* ---------- Управление ОС: виртуальный курсор ---------- */
+  /* ---------- Управление ОС: виртуальный курсор и клавиатура ---------- */
   let cursorEl = null;
+  /* запоминаем последнее поле ввода, где был пользователь — туда Спайсер печатает */
+  let lastInput = null;
+  if (!window.__yarnexInputTrack){
+    window.__yarnexInputTrack = true;
+    document.addEventListener('focusin', e => {
+      const el2 = e.target;
+      if (el2 && (el2.tagName === 'INPUT' || el2.tagName === 'TEXTAREA')) lastInput = el2;
+    });
+  }
+  function activeField(){
+    let a = document.activeElement;
+    if (!a || (a.tagName !== 'INPUT' && a.tagName !== 'TEXTAREA')) a = lastInput;
+    if (!a && WM.activeId){
+      const aw = WM.wins.get(WM.activeId);
+      if (aw && aw.body) a = aw.body.querySelector('input[type=text], textarea, input:not([type])');
+    }
+    return a;
+  }
   function getCursor(){
     if (cursorEl && document.body.contains(cursorEl)) return cursorEl;
     cursorEl = el('div', '');
@@ -6190,22 +6315,49 @@ function mountAI(body, win){
   function moveCursorPct(x, y){ return moveCursorPx(x / 100 * window.innerWidth, y / 100 * window.innerHeight); }
   function clickCursor(){
     const c = cursorEl;
-    if (!c || !c.style.left) return;
-    const x = parseFloat(c.style.left) + 13, y = parseFloat(c.style.top) + 13;
+    let x, y;
+    /* если курсор ещё не наведён — кликаем по центру активного окна */
+    if (c && c.style.left){ x = parseFloat(c.style.left) + 13; y = parseFloat(c.style.top) + 13; }
+    else {
+      const aw = WM.wins.get(WM.activeId);
+      if (!aw || !aw.el) return;
+      const r = aw.el.getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top + r.height / 2;
+      moveCursorPx(x, y);
+    }
     const target = document.elementFromPoint(x, y);
     if (target){
-      c.style.transform = 'scale(1.35)';
-      setTimeout(() => { if (cursorEl) cursorEl.style.transform = ''; }, 180);
+      if (c){
+        c.style.transform = 'scale(1.35)';
+        setTimeout(() => { if (cursorEl) cursorEl.style.transform = ''; }, 180);
+      }
+      /* pointer-события тоже: многие элементы ОС слушают именно их */
+      try {
+        if (typeof PointerEvent === 'function'){
+          target.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
+          target.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
+        }
+      } catch(e){}
       target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
     }
   }
-  /* Печать текста в активное поле ввода */
+  /* Печать текста: в активное поле, либо в последнее сфокусированное, либо в поле активного окна */
   function typeText(text){
-    const a = document.activeElement;
-    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')){
-      a.value = (a.value || '') + text;
-      a.dispatchEvent(new window.Event('input', { bubbles: true }));
-    }
+    const a = activeField();
+    if (!a){ add('ai', t('ai.noField')); return; }
+    try { a.focus(); } catch(e){}
+    a.value = (a.value || '') + text;
+    a.dispatchEvent(new window.Event('input', { bubbles: true }));
+    add('ai', t('ai.typed'));
+  }
+  /* Нажатие клавиши (Enter, Space, …) в активном поле */
+  function keyPress(name){
+    const a = activeField() || document.activeElement;
+    if (!a || typeof KeyboardEvent !== 'function') return;
+    const opts = { key: name, code: name, bubbles: true, cancelable: true };
+    try { a.dispatchEvent(new KeyboardEvent('keydown', opts)); a.dispatchEvent(new KeyboardEvent('keyup', opts)); } catch(e){}
+    add('ai', t('ai.keyDone').replace('{n}', name));
   }
   /* Навести курсор на центр окна приложения */
   function focusCursorOn(appId){
@@ -6247,9 +6399,10 @@ function mountAI(body, win){
           applyAccent(c); Store.set('accent', c);
         }
         else if (act === 'VOL'){ const n = parseInt(arg, 10); if (!isNaN(n)){ Sound.setVolume(n); add('ai', t('ai.volume').replace('{n}', Store.data.volume)); } }
-        else if (act === 'MOUSE'){ const p = arg.split(/[;,\s]+/).map(Number); if (p.length >= 2 && isFinite(p[0]) && isFinite(p[1])) moveCursorPct(p[0], p[1]); }
+        else if (act === 'MOUSE'){ const p = arg.split(/[;,\s]+/).map(Number); if (p.length >= 2 && isFinite(p[0]) && isFinite(p[1])){ moveCursorPct(p[0], p[1]); add('ai', t('ai.mMoved')); } }
         else if (act === 'TYPE' && arg){ typeText(arg); }
-        else if (act === 'CLICK'){ clickCursor(); }
+        else if (act === 'CLICK'){ clickCursor(); add('ai', t('ai.clicked')); }
+        else if (act === 'KEY' && arg){ keyPress(arg); }
       } catch(e){}
     });
   }
