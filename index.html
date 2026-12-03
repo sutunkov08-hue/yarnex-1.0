@@ -3845,7 +3845,16 @@ const TRACKS = [
     bass: 'F3 - - - C3 - - - G3 - - - A3 - - -' },
   { name: 'Пульс Nimbus', author: 'Стратосфера-синт', bpm: 112,
     mel: 'C5 B4 C5 - G4 A4 C5 - D5 C5 A4 G4 E4 G4 - -',
-    bass: 'C3 C3 G3 G3 A3 A3 E3 E3' }
+    bass: 'C3 C3 G3 G3 A3 A3 E3 E3' },
+  { name: 'Полёт над Ярнексом', author: 'Клаудик', bpm: 126,
+    mel: 'C5 - G4 - A4 - E5 - D5 - C5 - G4 A4 - -',
+    bass: 'F3 F3 C3 C3 G3 G3 A3 A3' },
+  { name: 'Тёплый фронт', author: 'Нимб', bpm: 96,
+    mel: 'E4 G4 A4 - G4 E4 D4 - C4 D4 E4 - - - - -',
+    bass: 'A3 - - - E3 - - - F3 - - - G3 - - -' },
+  { name: 'Оранжевый шум', author: 'Стайксел-синт', bpm: 140,
+    mel: 'A4 C5 D5 C5 A4 G4 A4 - E4 G4 A4 G4 E4 D4 - -',
+    bass: 'C3 C3 A3 A3 F3 F3 G3 G3' }
 ];
 function noteSeq(str){ return str.trim().split(/\s+/).map(n => n === '-' ? 0 : NOTE_FREQ[n] || 0); }
 
@@ -3853,6 +3862,8 @@ function mountMusic(body, win){
   let cur = 0, playing = false, step = 0, timer = null, analyser = null, raf = null;
   const mel = TRACKS.map(t => noteSeq(t.mel));
   const bas = TRACKS.map(t => noteSeq(t.bass));
+  /* треки, импортированные в папку «Музыка» — настоящие аудиофайлы */
+  const userFiles = FS.exists('/Музыка') ? FS.list('/Музыка').filter(n => n.node.t === 'f' && typeof n.node.d === 'string' && n.node.d.slice(0, 11) === 'data:audio/') : [];
 
   body.innerHTML = `
     <div class="music">
@@ -3889,6 +3900,17 @@ function mountMusic(body, win){
       d.onclick = () => { cur = i; step = 0; if (!playing) toggle(); else render(); };
       listEl.appendChild(d);
     });
+    /* секция настоящих аудиофайлов из папки «Музыка» */
+    if (userFiles.length){
+      const hd = el('div', 'track mu-hd', t('mu.tracks'));
+      hd.style.cssText = 'color:#ff7a1a;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 6px 4px';
+      listEl.appendChild(hd);
+      userFiles.forEach(f => {
+        const d = el('div', 'track', `<span class="num">${icon('musicfile')}</span><div><b>${esc(FS.baseName(f.name))}</b><small>${t('mu.tracks')}</small></div>`);
+        d.onclick = () => { WM.open('mediaplayer', { path: f.path }); };
+        listEl.appendChild(d);
+      });
+    }
     $('[data-a=name]', body).textContent = TRACKS[cur].name;
     $('[data-a=author]', body).textContent = TRACKS[cur].author + ' · ' + t('mu.synth');
     $('[data-a=t2]', body).textContent = fmtDur(dur());
@@ -3901,6 +3923,8 @@ function mountMusic(body, win){
     const f1 = mel[cur][i], f2 = bas[cur][i];
     if (f1) Sound.tone(f1, spb() * 1.8, 'sine', .16);
     if (f2) Sound.tone(f2, spb() * 2.4, 'triangle', .12);
+    /* бочка на сильную долю задаёт пульс */
+    if (i % 4 === 0) Sound.tone(85, spb() * .5, 'square', .08);
     step++;
     const t = (step % mel[cur].length) / mel[cur].length * dur();
     seekEl.value = t / dur() * 100;
@@ -3949,7 +3973,7 @@ function mountMusic(body, win){
   $('[data-a=prev]', body).onclick = () => { cur = (cur + TRACKS.length - 1) % TRACKS.length; step = 0; if (playing){ clearInterval(timer); playStep(); timer = setInterval(playStep, spb() * 1000); } renderList(); };
   $('[data-a=next]', body).onclick = () => { cur = (cur + 1) % TRACKS.length; step = 0; if (playing){ clearInterval(timer); playStep(); timer = setInterval(playStep, spb() * 1000); } renderList(); };
   $('[data-a=vol-]', body).onclick = () => Sound.setVolume(Store.data.volume - 10);
-  $('[data-a=vol+]', body).onclick = () => Sound.setVolume(Store.data.volume + 10);
+  $('[data-a="vol+"]', body).onclick = () => Sound.setVolume(Store.data.volume + 10);
   seekEl.oninput = () => {
     const t = +seekEl.value / 100 * dur();
     step = Math.floor(t / spb());
@@ -4612,7 +4636,7 @@ const I18N = {
     'sx.setDevUnk': 'Устройство', 'ai.offlineNote': 'Интернета нет — пока отвечаю в локальном режиме.', 'ai.netNoInet': 'Не удалось связаться с ИИ-сервисом: похоже, нет интернета или сеть блокирует запрос. Отвечаю локально.', 'ai.netLimit': 'Бесплатный ИИ сейчас ограничен (слишком много запросов). Подождите полминуты и спросите ещё раз.', 'ai.netFail': 'ИИ-сервисы временно недоступны. Отвечаю локально — попробуйте позже.',
     'bf.title': 'Ярнекс пока не умеет показывать этот формат внутри себя — файл можно скачать обратно на компьютер.', 'bf.dl': 'Скачать на компьютер', 'bf.np': 'Открыть в Блокноте', 'bf.missing': 'Файл пуст или повреждён',
     'pg.hint': 'Мышь или стрелки ↑↓ — ракетка. Матч до 5 очков.', 'sp.hint': '←→ / A, D — движение, пробел — выстрел. Не заденьте астероиды!', 'jp.hint': '←→ — движение. Прыгайте по платформам как можно выше!', 'rc.hint': '←→ — руль. Объезжайте машины: скорость всё время растёт.', 'fps.hits': 'Цели', 'fps.shots': 'Выстрелы', 'fps.win': 'Все цели поражены!', 'fps.hint': 'WASD — шаг, ←→ — поворот, пробел или клик — выстрел. Найдите все цели!',
-    'ai.mMoved': 'Курсор передвинул.', 'ai.typed': 'Напечатал.', 'ai.clicked': 'Клик!', 'ai.keyDone': 'Нажал {n}.', 'ai.noField': 'Не нашёл поле ввода — откройте приложение с текстовым полем.', 'sx.grpCall': 'Групповой звонок (рация)', 'call.grpLive': 'Живой звук', 'call.grpEnded': 'Групповой звонок завершён',
+    'ai.mMoved': 'Курсор передвинул.', 'ai.typed': 'Напечатал.', 'ai.clicked': 'Клик!', 'ai.keyDone': 'Нажал {n}.', 'ai.noField': 'Не нашёл поле ввода — откройте приложение с текстовым полем.', 'sx.grpCall': 'Групповой звонок (рация)', 'call.grpLive': 'Живой звук', 'call.grpEnded': 'Групповой звонок завершён', 'gl.noWebGL': 'WebGL недоступен — настоящее 3D требует WebGL. Обновите браузер.', 'mu.tracks': 'Из папки «Музыка»', 'cf.rings': 'Кольца', 'cf.hint': '←→↑↓ / WASD — полёт. Пролетайте сквозь золотые кольца (+100) и не заденьте грозовые тучи!', 'cf.again': 'Кликните, чтобы лететь снова',
     'sx.setVoice': 'Голосовые сообщения', 'sx.setAutoPlay': 'Автовоспроизведение голосовых', 'sx.setRate': 'Скорость воспроизведения', 'sx.setQuality': 'Качество записи', 'sx.qLow': 'Низкое (маленький файл)', 'sx.qMid': 'Среднее', 'sx.qHigh': 'Высокое',
     'call.outgoing': 'Исходящий звонок…', 'call.incoming': 'Входящий звонок', 'call.active': 'Разговор', 'call.connecting': 'Соединение…', 'call.accept': 'Принять', 'call.reject': 'Отклонить', 'call.end': 'Завершить',
     'call.busy': 'Занято', 'call.noAnswer': 'Нет ответа', 'call.declined': 'Звонок отклонён', 'call.ended': 'Звонок завершён', 'call.unsupported': 'Звонки не поддерживаются этим браузером', 'call.fail': 'Не удалось соединиться', 'call.needOnline': 'Собеседник не в сети',
@@ -4802,7 +4826,7 @@ const I18N = {
     'sx.setDevUnk': 'Device', 'ai.offlineNote': 'No internet — answering in local mode for now.', 'ai.netNoInet': 'Could not reach the AI service: you may be offline or the network blocks the request. Answering locally.', 'ai.netLimit': 'The free AI is rate-limited right now. Wait about half a minute and ask again.', 'ai.netFail': 'AI services are temporarily unavailable. Answering locally — try again later.',
     'bf.title': 'Yarnex cannot show this format inside itself yet — you can save the file back to your computer.', 'bf.dl': 'Save to computer', 'bf.np': 'Open in Notepad', 'bf.missing': 'File is empty or corrupted',
     'pg.hint': 'Mouse or ↑↓ arrows — paddle. First to 5 points.', 'sp.hint': '←→ / A, D — move, Space — shoot. Avoid the asteroids!', 'jp.hint': '←→ — move. Hop the platforms as high as you can!', 'rc.hint': '←→ — steering. Dodge the cars: speed keeps rising.', 'fps.hits': 'Targets', 'fps.shots': 'Shots', 'fps.win': 'All targets hit!', 'fps.hint': 'WASD — walk, ←→ — turn, Space or click — shoot. Find all targets!',
-    'ai.mMoved': 'Moved the cursor.', 'ai.typed': 'Typed.', 'ai.clicked': 'Clicked!', 'ai.keyDone': 'Pressed {n}.', 'ai.noField': 'No input field found — open an app with a text field.', 'sx.grpCall': 'Group call (walkie-talkie)', 'call.grpLive': 'Live audio', 'call.grpEnded': 'Group call ended',
+    'ai.mMoved': 'Moved the cursor.', 'ai.typed': 'Typed.', 'ai.clicked': 'Clicked!', 'ai.keyDone': 'Pressed {n}.', 'ai.noField': 'No input field found — open an app with a text field.', 'sx.grpCall': 'Group call (walkie-talkie)', 'call.grpLive': 'Live audio', 'call.grpEnded': 'Group call ended', 'gl.noWebGL': 'WebGL is not available — real 3D requires WebGL. Please update your browser.', 'mu.tracks': 'From the Music folder', 'cf.rings': 'Rings', 'cf.hint': 'Arrows / WASD — fly. Fly through the golden rings (+100) and do not touch the storm clouds!', 'cf.again': 'Click to fly again',
     'sx.setVoice': 'Voice messages', 'sx.setAutoPlay': 'Auto-play voice messages', 'sx.setRate': 'Playback speed', 'sx.setQuality': 'Recording quality', 'sx.qLow': 'Low (small file)', 'sx.qMid': 'Medium', 'sx.qHigh': 'High',
     'call.outgoing': 'Calling…', 'call.incoming': 'Incoming call', 'call.active': 'In call', 'call.connecting': 'Connecting…', 'call.accept': 'Accept', 'call.reject': 'Decline', 'call.end': 'End',
     'call.busy': 'Busy', 'call.noAnswer': 'No answer', 'call.declined': 'Call declined', 'call.ended': 'Call ended', 'call.unsupported': 'Calls are not supported in this browser', 'call.fail': 'Could not connect', 'call.needOnline': 'User is offline',
@@ -7075,10 +7099,10 @@ function mountMemory(body, win){
 }
 
 /* ============================================================
-   ЛАБИРИНТ 3D (рейкастинг, как в классических шутерах)
+   ЛАБИРИНТ 3D (WebGL): настоящие объёмные стены, направленный свет
+   и туман. Соберите все сферы-орбы как можно быстрее
    ============================================================ */
 function mountMaze3d(body, win){
-  const W = 560, H = 380, FOV = Math.PI / 3;
   const MAP = [
     '################',
     '#S.............#',
@@ -7099,116 +7123,108 @@ function mountMaze3d(body, win){
   ];
   const ORBS = [[3.5, 1.5], [11.5, 1.5], [3.5, 3.5], [9.5, 7.5], [5.5, 13.5]];
   body.innerHTML = `<div class="gm-wrap">
-    <div class="gm-bar"><span>${t('m3.orbs')}: <b id="m3-orbs">0</b>/${ORBS.length}</span><span>${t('m3.time')}: <b id="m3-time">0</b></span><span>${t('fl.best')}: <b>${Store.data.bestMaze ? Store.data.bestMaze + ' s' : '—'}</b></span></div>
-    <canvas id="m3-cv" width="${W}" height="${H}"></canvas>
+    <div class="gm-bar"><span>${t('m3.orbs')}: <b id="m3-orbs">0</b>/${ORBS.length}</span><span>${t('m3.time')}: <b id="m3-time">0</b></span><span>${t('fl.best')}: <b>${Store.data.bestMaze ? Store.data.bestMaze + ' s' : '\u2014'}</b></span></div>
+    <div style="position:relative">
+      <canvas id="m3-cv" width="560" height="380" style="width:100%;display:block;border-radius:12px;background:#0c0c0e"></canvas>
+      <div id="m3-msg" hidden style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,10,10,.78);border-radius:12px;color:#ff7a1a;font-weight:700;font-size:20px"></div>
+    </div>
     <div class="gm-hint">${t('m3.hint')}</div>
   </div>`;
-  const cv = $('#m3-cv', body), g = cv.getContext('2d');
+  const cv = $('#m3-cv', body), msgEl = $('#m3-msg', body);
+  const eng = gl3dInit(cv, [0.047, 0.047, 0.055]);
+  if (!eng){
+    /* WebGL нет — честная заглушка вместо сломанной картинки */
+    msgEl.hidden = false;
+    msgEl.style.background = 'none';
+    msgEl.textContent = t('gl.noWebGL');
+    return;
+  }
+  const M = eng.M4;
+  const mSphere = eng.meshSphere, mPlane = eng.meshPlane;
+  /* стены лабиринта — один общий меш, рисуется одним вызовом */
+  const wallList = [];
+  MAP.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === '#') wallList.push([x + .5, 0, y + .5, 1, 2.4, 1]); });
+  const mWalls = eng.boxes(wallList);
   const isWall = (x, y) => ((MAP[Math.floor(y)] || '')[Math.floor(x)] || '#') === '#';
-  let px = 1.5, py = 1.5, ang = 0, orbs = [], got = 0, t0 = Date.now(), keys = {}, raf = 0, won = false;
+  let px = 1.5, py = 1.5, ang = 0, orbs = [], got = 0, t0 = Date.now(), raf = 0, last = 0, won = false;
+  const keys = {};
+  const EYE = 1.3;
 
   function reset(){
     px = 1.5; py = 1.5; ang = 0; got = 0; t0 = Date.now(); won = false;
     orbs = ORBS.map(o => ({ x: o[0], y: o[1], on: true }));
+    $('#m3-orbs', body).textContent = 0;
+    msgEl.hidden = true;
   }
-
-  /* Маршевый луч: шагаем вперёд, пока не врежемся в стену */
-  function castRay(a){
-    const step = 0.02;
-    let d = 0, x = px, y = py, side = 0;
-    while (d < 20){
-      d += step;
-      x = px + Math.cos(a) * d;
-      y = py + Math.sin(a) * d;
-      if (isWall(x, y)){
-        side = Math.floor(y) !== Math.floor(y - Math.sin(a) * step) ? 1 : 0;
-        break;
+  function winGame(){
+    if (won) return;
+    won = true;
+    Sound.notify();
+    const sec = Math.floor((Date.now() - t0) / 1000);
+    if (!Store.data.bestMaze || sec < Store.data.bestMaze) Store.set('bestMaze', sec);
+    Notify.push(appName(APPS.maze3d), 'cube', t('m3.win'), t('m3.time') + ': ' + sec);
+    msgEl.hidden = false;
+    msgEl.textContent = t('m3.win') + ' \u2014 ' + sec + ' s';
+  }
+  function frame(ts){
+    if (!WM.wins.has(win.id)) return;
+    const dt = Math.min(.05, (ts - last) / 1000 || 0.016); last = ts;
+    if (!won){
+      const sp = 2.6 * dt, rs = 2.1 * dt;
+      if (keys.KeyW || keys.ArrowUp){
+        const nx = px + Math.cos(ang) * sp, ny = py + Math.sin(ang) * sp;
+        if (!isWall(nx, py)) px = nx;
+        if (!isWall(px, ny)) py = ny;
       }
+      if (keys.KeyS || keys.ArrowDown){
+        const nx = px - Math.cos(ang) * sp, ny = py - Math.sin(ang) * sp;
+        if (!isWall(nx, py)) px = nx;
+        if (!isWall(px, ny)) py = ny;
+      }
+      if (keys.KeyA || keys.ArrowLeft) ang -= rs;
+      if (keys.KeyD || keys.ArrowRight) ang += rs;
+      /* подбор орба вплотную */
+      orbs.forEach(o => {
+        if (o.on && Math.hypot(o.x - px, o.y - py) < .55){
+          o.on = false; got++;
+          $('#m3-orbs', body).textContent = got;
+          Sound.click();
+          if (got === ORBS.length) winGame();
+        }
+      });
+      $('#m3-time', body).textContent = Math.floor((Date.now() - t0) / 1000) + ' s';
     }
-    return { d: Math.min(d, 20), side };
-  }
-
-  function draw(){
-    g.fillStyle = '#0d0d0d';
-    g.fillRect(0, 0, W, H);
-    g.fillStyle = '#141414';
-    g.fillRect(0, H / 2, W, H / 2);
-    const n = 240;
-    for (let i = 0; i < n; i++){
-      const a = ang - FOV / 2 + FOV * i / n;
-      const hit = castRay(a);
-      /* коррекция «рыбьего глаза» */
-      const dist = Math.max(.05, hit.d * Math.cos(a - ang));
-      const h = Math.min(H, H / dist);
-      const shade = Math.max(.22, 1 - hit.d / 13) * (hit.side ? .72 : 1);
-      g.fillStyle = 'rgb(' + Math.round(255 * shade) + ',' + Math.round(122 * shade) + ',' + Math.round(26 * shade) + ')';
-      g.fillRect(i * (W / n), (H - h) / 2, W / n + 1, h);
-    }
-    /* орбы — светящиеся сферы с проверкой перекрытия стенами */
+    /* --- рендер настоящего 3D --- */
+    const asp = eng.resize();
+    eng.clear();
+    const eye = [px, EYE, py];
+    eng.begin(M.persp(1.25, asp, 0.05, 90), M.lookAt(eye, [px + Math.cos(ang) * 4, EYE - 0.06, py + Math.sin(ang) * 4], [0, 1, 0]), eye);
+    eng.put(mPlane, [8, 0, 8], 0, 0, [16.2, 1, 16.2], [0.13, 0.13, 0.14]);
+    eng.put(mPlane, [8, 2.4, 8], 0, Math.PI, [16.2, 1, 16.2], [0.07, 0.07, 0.08]);
+    eng.put(mWalls, [0, 0, 0], 0, 0, 1, [0.52, 0.52, 0.58]);
+    const bob = Math.sin(ts / 450) * 0.09;
     orbs.forEach(o => {
       if (!o.on) return;
-      const dx = o.x - px, dy = o.y - py;
-      const dist = Math.hypot(dx, dy);
-      if (dist < .01) return;
-      let ra = Math.atan2(dy, dx) - ang;
-      while (ra > Math.PI) ra -= Math.PI * 2;
-      while (ra < -Math.PI) ra += Math.PI * 2;
-      if (Math.abs(ra) > FOV / 2) return;
-      for (let st = .1; st < dist - .1; st += .05){
-        if (isWall(px + dx * st / dist, py + dy * st / dist)) return;
-      }
-      const sxp = (ra / FOV + .5) * W;
-      const r = Math.max(2, 26 / dist);
-      g.fillStyle = '#ffb066';
-      g.beginPath();
-      g.arc(sxp, H / 2, r, 0, Math.PI * 2);
-      g.fill();
+      eng.put(mSphere, [o.x, 1.15 + bob, o.y], 0, 0, 0.5, [1, 0.48, 0.1]);
     });
-    if (won){
-      g.fillStyle = 'rgba(10,10,10,.78)';
-      g.fillRect(0, 0, W, H);
-      g.fillStyle = '#ff7a1a';
-      g.font = 'bold 20px sans-serif';
-      g.textAlign = 'center';
-      g.fillText(t('m3.win'), W / 2, H / 2);
-    }
+    raf = requestAnimationFrame(frame);
   }
-
-  function step(){
-    if (!WM.wins.has(win.id)) return;
-    const sp = .06, rs = .045;
-    if (keys.KeyW || keys.ArrowUp){
-      const nx = px + Math.cos(ang) * sp, ny = py + Math.sin(ang) * sp;
-      if (!isWall(nx, py)) px = nx;
-      if (!isWall(px, ny)) py = ny;
-    }
-    if (keys.KeyS || keys.ArrowDown){
-      const nx = px - Math.cos(ang) * sp, ny = py - Math.sin(ang) * sp;
-      if (!isWall(nx, py)) px = nx;
-      if (!isWall(px, ny)) py = ny;
-    }
-    if (keys.KeyA || keys.ArrowLeft) ang -= rs;
-    if (keys.KeyD || keys.ArrowRight) ang += rs;
-    orbs.forEach(o => {
-      if (o.on && Math.hypot(o.x - px, o.y - py) < .5){
-        o.on = false;
-        got++;
-        $('#m3-orbs', body).textContent = got;
-        Sound.click();
-      }
-    });
-    $('#m3-time', body).textContent = Math.floor((Date.now() - t0) / 1000) + ' s';
-    if (!won && got === ORBS.length){
-      won = true;
-      const sec = Math.floor((Date.now() - t0) / 1000);
-      if (!Store.data.bestMaze || sec < Store.data.bestMaze) Store.set('bestMaze', sec);
-      Notify.push(appName(APPS.maze3d), 'cube', t('m3.win'), t('m3.time') + ': ' + sec);
-    }
-    draw();
-    raf = requestAnimationFrame(step);
-  }
-
-  const kd = e => { keys[e.code] = true; };
+  /* мышь: зажать и поворачивать; после победы короткий клик — заново */
+  let dragX = 0, dragMoved = 0;
+  cv.addEventListener('pointerdown', e => { dragX = e.clientX; dragMoved = 0; });
+  cv.addEventListener('pointermove', e => {
+    if (!e.buttons || won) return;
+    const dx = e.clientX - dragX;
+    dragMoved += Math.abs(dx);
+    ang += dx * 0.006;
+    dragX = e.clientX;
+  });
+  cv.addEventListener('pointerup', () => { if (won && !dragMoved) reset(); });
+  const kd = e => {
+    /* игра слушает клавиши только когда её окно активно */
+    if (WM.activeId !== win.id){ for (const k in keys) keys[k] = false; return; }
+    keys[e.code] = true;
+  };
   const ku = e => { keys[e.code] = false; };
   window.addEventListener('keydown', kd);
   window.addEventListener('keyup', ku);
@@ -7218,9 +7234,9 @@ function mountMaze3d(body, win){
     window.removeEventListener('keyup', ku);
   };
   reset();
-  draw();
-  raf = requestAnimationFrame(step);
+  raf = requestAnimationFrame(frame);
 }
+
 
 /* ============================================================
    ПРОСМОТР ИЗОБРАЖЕНИЙ: картинки, перенесённые с компьютера
@@ -7499,7 +7515,12 @@ function mountSpace(body, win){
     const r = cv.getBoundingClientRect();
     shipX = clamp((e.clientX - r.left) / r.width * W, 16, W - 16);
   });
-  const kd = e => { keys[e.code] = true; if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); };
+  const kd = e => {
+    /* игра слушает клавиши только когда её окно активно */
+    if (WM.activeId !== win.id){ for (const k in keys) keys[k] = false; return; }
+    keys[e.code] = true;
+    if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+  };
   const ku = e => { keys[e.code] = false; };
   window.addEventListener('keydown', kd);
   window.addEventListener('keyup', ku);
@@ -7603,7 +7624,12 @@ function mountJump(body, win){
     raf = requestAnimationFrame(step);
   }
   cv.addEventListener('pointerdown', () => { if (dead) reset(); });
-  const kd = e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); };
+  const kd = e => {
+    /* игра слушает клавиши только когда её окно активно */
+    if (WM.activeId !== win.id){ for (const k in keys) keys[k] = false; return; }
+    keys[e.code] = true;
+    if (e.code.startsWith('Arrow')) e.preventDefault();
+  };
   const ku = e => { keys[e.code] = false; };
   window.addEventListener('keydown', kd);
   window.addEventListener('keyup', ku);
@@ -7614,21 +7640,274 @@ function mountJump(body, win){
 }
 
 /* ============================================================
-   ГОНКА 3D: псевдо-трёхмерная трасса с перспективой и трафиком
+   МИНИ-ДВИЖОК НАСТОЯЩЕГО 3D (WebGL): собственные шейдеры,
+   матрицы и меши — без единой библиотеки. Диффузный свет,
+   подсветка с обратной стороны и туман по расстоянию
+   ============================================================ */
+function gl3dInit(cv, fogCol){
+  let gl = null;
+  try { gl = cv.getContext('webgl', { antialias: true }) || cv.getContext('experimental-webgl'); } catch(e){}
+  if (!gl) return null;
+  /* вершинный шейдер: мировая позиция + нормаль от матрицы модели */
+  const VS = [
+    'attribute vec3 aP;',
+    'attribute vec3 aN;',
+    'uniform mat4 uM;',
+    'uniform mat4 uV;',
+    'uniform mat4 uP;',
+    'varying vec3 vN;',
+    'varying vec3 vW;',
+    'void main(){',
+    '  vec4 w = uM * vec4(aP, 1.0);',
+    '  vW = w.xyz;',
+    '  vN = mat3(uM) * aN;',
+    '  gl_Position = uP * uV * w;',
+    '}'
+  ].join('\n');
+  /* фрагментный шейдер: свет, тёплая подсветка и туман */
+  const FS = [
+    'precision mediump float;',
+    'uniform vec3 uColor;',
+    'uniform vec3 uLight;',
+    'uniform vec3 uEye;',
+    'uniform vec3 uFog;',
+    'varying vec3 vN;',
+    'varying vec3 vW;',
+    'void main(){',
+    '  vec3 n = normalize(vN);',
+    '  vec3 l = normalize(uLight);',
+    '  float dif = max(dot(n, l), 0.0);',
+    '  float back = max(dot(n, normalize(vec3(-l.x, 0.25, -l.z))), 0.0) * 0.18;',
+    '  vec3 c = uColor * (0.36 + dif * 0.74 + back);',
+    '  float d = distance(vW, uEye);',
+    '  float fogK = clamp((d - 20.0) / 60.0, 0.0, 1.0);',
+    '  c = mix(c, uFog, fogK);',
+    '  gl_FragColor = vec4(c, 1.0);',
+    '}'
+  ].join('\n');
+  /* компиляция шейдера с честной проверкой статуса */
+  function sh(type, src){
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+    return s;
+  }
+  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return null;
+  const pr = gl.createProgram();
+  gl.attachShader(pr, vs);
+  gl.attachShader(pr, fs);
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  const loc = {
+    aP: gl.getAttribLocation(pr, 'aP'), aN: gl.getAttribLocation(pr, 'aN'),
+    uM: gl.getUniformLocation(pr, 'uM'), uV: gl.getUniformLocation(pr, 'uV'),
+    uP: gl.getUniformLocation(pr, 'uP'), uColor: gl.getUniformLocation(pr, 'uColor'),
+    uLight: gl.getUniformLocation(pr, 'uLight'), uEye: gl.getUniformLocation(pr, 'uEye'),
+    uFog: gl.getUniformLocation(pr, 'uFog')
+  };
+  gl.enableVertexAttribArray(loc.aP);
+  gl.enableVertexAttribArray(loc.aN);
+  gl.enable(gl.DEPTH_TEST);
+  gl.uniform3f(loc.uFog, fogCol[0], fogCol[1], fogCol[2]);
+  gl.uniform3f(loc.uLight, 0.5, 1, 0.35);
+  gl.clearColor(fogCol[0], fogCol[1], fogCol[2], 1);
+  /* матрицы 4x4, column-major — как принято в WebGL */
+  const M4 = {
+    ident: () => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1],
+    mul(a, b){
+      const o = new Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+        o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      return o;
+    },
+    persp(fov, asp, near, far){
+      const f = 1 / Math.tan(fov / 2), k = 1 / (near - far);
+      return [f/asp,0,0,0, 0,f,0,0, 0,0,(far+near)*k,-1, 0,0,2*far*near*k,0];
+    },
+    lookAt(eye, at, up){
+      let zx = eye[0]-at[0], zy = eye[1]-at[1], zz = eye[2]-at[2];
+      let zl = Math.hypot(zx, zy, zz) || 1; zx/=zl; zy/=zl; zz/=zl;
+      let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+      let xl = Math.hypot(xx, xy, xz) || 1; xx/=xl; xy/=xl; xz/=xl;
+      const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+      return [xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+        -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
+        -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
+        -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1];
+    },
+    trans(x, y, z){ return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]; },
+    scale(x, y, z){ return [x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]; },
+    rotY(a){ const c = Math.cos(a), s = Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; },
+    rotX(a){ const c = Math.cos(a), s = Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; }
+  };
+  /* матрица модели: перенос, поворот вокруг Y и X, масштаб */
+  const model = (p, ry, rx, s) => {
+    const s3 = Array.isArray(s) ? s : [s, s, s];
+    let m = M4.trans(p[0], p[1], p[2]);
+    if (ry) m = M4.mul(m, M4.rotY(ry));
+    if (rx) m = M4.mul(m, M4.rotX(rx));
+    m = M4.mul(m, M4.scale(s3[0], s3[1], s3[2]));
+    return m;
+  };
+  /* меш из буферов позиций/нормалей/индексов */
+  function mesh(pb, nb, ib){
+    const o = { n: ib.length };
+    o.pb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, o.pb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pb), gl.STATIC_DRAW);
+    o.nb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, o.nb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(nb), gl.STATIC_DRAW);
+    o.ib = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, o.ib);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ib), gl.STATIC_DRAW);
+    return o;
+  }
+  /* грани куба: x/z по центру, y от 0 до 1 (удобно ставить на пол) */
+  function boxFaces(){
+    const f = [
+      [[.5,0,-.5],[.5,0,.5],[.5,1,.5],[.5,1,-.5],[1,0,0]],
+      [[-.5,0,.5],[-.5,0,-.5],[-.5,1,-.5],[-.5,1,.5],[-1,0,0]],
+      [[-.5,1,-.5],[.5,1,-.5],[.5,1,.5],[-.5,1,.5],[0,1,0]],
+      [[-.5,0,.5],[.5,0,.5],[.5,0,-.5],[-.5,0,-.5],[0,-1,0]],
+      [[-.5,0,.5],[.5,0,.5],[.5,1,.5],[-.5,1,.5],[0,0,1]],
+      [[.5,0,-.5],[-.5,0,-.5],[-.5,1,-.5],[.5,1,-.5],[0,0,-1]]
+    ];
+    const p = [], n = [], idx = [];
+    f.forEach((fc, fi) => {
+      for (let i = 0; i < 4; i++){ p.push(fc[i][0], fc[i][1], fc[i][2]); n.push(fc[4][0], fc[4][1], fc[4][2]); }
+      const b = fi * 4;
+      idx.push(b, b+1, b+2, b, b+2, b+3);
+    });
+    return { p, n, i: idx };
+  }
+  function boxMesh(){ const u = boxFaces(); return mesh(u.p, u.n, u.i); }
+  /* UV-сфера радиуса 0.5 вокруг центра */
+  function sphereMesh(la, lo){
+    const p = [], n = [], idx = [];
+    for (let i = 0; i <= la; i++){
+      const th = i / la * Math.PI, st = Math.sin(th), ct = Math.cos(th);
+      for (let j = 0; j <= lo; j++){
+        const ph = j / lo * Math.PI * 2;
+        const x = st * Math.cos(ph), y = ct, z = st * Math.sin(ph);
+        p.push(x * .5, y * .5, z * .5);
+        n.push(x, y, z);
+      }
+    }
+    for (let i = 0; i < la; i++) for (let j = 0; j < lo; j++){
+      const a = i * (lo + 1) + j, b = a + lo + 1;
+      idx.push(a, b, a+1, b, b+1, a+1);
+    }
+    return mesh(p, n, idx);
+  }
+  /* кольцо-тор в плоскости XY (полёт сквозь него — вдоль Z) */
+  function ringMesh(seg, ts){
+    const p = [], n = [], idx = [];
+    for (let i = 0; i < seg; i++){
+      const a = i / seg * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      for (let j = 0; j < ts; j++){
+        const b = j / ts * Math.PI * 2, r = .1 * Math.cos(b), y = .1 * Math.sin(b);
+        p.push((1 + r) * ca, (1 + r) * sa, y);
+        n.push(Math.cos(b) * ca, Math.cos(b) * sa, Math.sin(b));
+      }
+    }
+    for (let i = 0; i < seg; i++) for (let j = 0; j < ts; j++){
+      const a = i * ts + j, b = ((i + 1) % seg) * ts + j, c2 = ((i + 1) % seg) * ts + (j + 1) % ts, d = i * ts + (j + 1) % ts;
+      idx.push(a, b, d, b, c2, d);
+    }
+    return mesh(p, n, idx);
+  }
+  /* плоскость XZ единичного размера, смотрит вверх */
+  function planeMesh(){
+    return mesh([-.5,0,-.5, .5,0,-.5, .5,0,.5, -.5,0,.5], [0,1,0, 0,1,0, 0,1,0, 0,1,0], [0,1,2, 0,2,3]);
+  }
+  /* слить много кубов в один меш — стены рисуются одним вызовом */
+  function boxes(list){
+    const u = boxFaces(), p = [], n = [], idx = [];
+    list.forEach(b => {
+      const base = p.length / 3;
+      for (let i = 0; i < u.p.length; i += 3){
+        p.push(u.p[i] * b[3] + b[0], u.p[i+1] * b[4] + b[1], u.p[i+2] * b[5] + b[2]);
+        n.push(u.n[i], u.n[i+1], u.n[i+2]);
+      }
+      u.i.forEach(ix => idx.push(base + ix));
+    });
+    return mesh(p, n, idx);
+  }
+  /* подгонка backing-размера канваса под CSS-размер; возвращает аспект */
+  function resize(){
+    const w = Math.max(2, Math.round(cv.clientWidth || cv.width));
+    const h = Math.max(2, Math.round(cv.clientHeight || cv.height));
+    if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h);
+    return w / h;
+  }
+  function clear(){ gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); }
+  /* начало кадра: проекция, вид и позиция глаза (для тумана) */
+  function begin(proj, view, eye){
+    gl.uniformMatrix4fv(loc.uP, false, new Float32Array(proj));
+    gl.uniformMatrix4fv(loc.uV, false, new Float32Array(view));
+    gl.uniform3f(loc.uEye, eye[0], eye[1], eye[2]);
+  }
+  /* поставить меш в точку с поворотами, масштабом и цветом */
+  function put(m, p, ry, rx, s, c){
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.pb);
+    gl.vertexAttribPointer(loc.aP, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.nb);
+    gl.vertexAttribPointer(loc.aN, 3, gl.FLOAT, false, 0, 0);
+    gl.uniformMatrix4fv(loc.uM, false, new Float32Array(model(p, ry || 0, rx || 0, s || 1)));
+    gl.uniform3f(loc.uColor, c[0], c[1], c[2]);
+    gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+  }
+  return {
+    gl, M4, meshBox: boxMesh(), meshSphere: sphereMesh(18, 12), meshRing: ringMesh(30, 12), meshPlane: planeMesh(),
+    boxes, resize, clear, begin, put
+  };
+}
+
+/* ============================================================
+   ГОНКА 3D (WebGL): настоящая объёмная трасса, свет, туман
+   и машины из кубов. Скорость всё время растёт — не врежься!
    ============================================================ */
 function mountRace3d(body, win){
-  const W = 560, H = 400, HZ = 150;
   body.innerHTML = `<div class="gm-wrap">
     <div class="gm-bar"><span>${t('fl.score')}: <b id="rc-score">0</b></span><span>${t('fl.best')}: <b id="rc-best">${Store.data.bestRace || 0}</b></span></div>
-    <canvas id="rc-cv" width="${W}" height="${H}"></canvas>
+    <div style="position:relative">
+      <canvas id="rc-cv" width="560" height="400" style="width:100%;display:block;border-radius:12px;background:#0b0b12"></canvas>
+      <div id="rc-msg" hidden style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,10,10,.78);border-radius:12px;color:#ff7a1a;font-weight:700;font-size:18px"></div>
+    </div>
     <div class="gm-hint">${t('rc.hint')}</div>
   </div>`;
-  const cv = $('#rc-cv', body), g = cv.getContext('2d');
-  const LANES = [-.55, 0, .55];
-  let px = 0, dist = 0, cars = [], dead = false, raf = 0, tick = 0;
+  const cv = $('#rc-cv', body), msgEl = $('#rc-msg', body);
+  const eng = gl3dInit(cv, [0.043, 0.043, 0.07]);
+  if (!eng){
+    /* WebGL нет — честная заглушка вместо сломанной картинки */
+    msgEl.hidden = false;
+    msgEl.style.background = 'none';
+    msgEl.textContent = t('gl.noWebGL');
+    return;
+  }
+  const M = eng.M4, mBox = eng.meshBox, mPlane = eng.meshPlane;
+  const LANES = [-3, 0, 3];
+  const CAR_COLORS = [[0.42, 0.45, 0.53], [0.28, 0.5, 0.4], [0.55, 0.38, 0.28], [0.5, 0.48, 0.42]];
+  let px = 0, dist = 0, cars = [], dead = false, raf = 0, last = 0;
   const keys = {};
-
-  function restart(){ px = 0; dist = 0; cars = []; dead = false; $('#rc-score', body).textContent = 0; }
+  /* машина из кубов: корпус, кабина и четыре колеса */
+  function drawCar(x, z, col){
+    eng.put(mBox, [x, 0.18, z], 0, 0, [1.8, 0.75, 4], col);
+    eng.put(mBox, [x, 0.93, z - 0.2], 0, 0, [1.4, 0.6, 2], [col[0] * 0.55, col[1] * 0.55, col[2] * 0.55]);
+    [[-.85, 1.3], [.85, 1.3], [-.85, -1.3], [.85, -1.3]].forEach(w => {
+      eng.put(mBox, [x + w[0], 0, z + w[1]], 0, 0, [0.34, 0.62, 0.62], [0.08, 0.08, 0.09]);
+    });
+  }
+  function restart(){
+    px = 0; dist = 0; cars = []; dead = false;
+    $('#rc-score', body).textContent = 0;
+    msgEl.hidden = true;
+  }
   function die(){
     if (dead) return;
     dead = true;
@@ -7638,112 +7917,77 @@ function mountRace3d(body, win){
       Store.set('bestRace', sc);
       $('#rc-best', body).textContent = sc;
     }
+    msgEl.hidden = false;
+    msgEl.textContent = t('gm.over') + ' \u2014 ' + sc;
   }
-  /* проекция глубины z (0 — у бампера, 1 — у горизонта) на экран */
-  const proj = z => {
-    const k = Math.pow(1 - z, 2.2);
-    return { y: HZ + (H - HZ) * k, hw: W * .06 + (W * .48 - W * .06) * k, k };
-  };
-  function draw(){
-    /* небо и земля */
-    g.fillStyle = '#0b0b12';
-    g.fillRect(0, 0, W, HZ);
-    g.fillStyle = '#141414';
-    g.fillRect(0, HZ, W, H - HZ);
-    /* дорога — трапеция с перспективой */
-    g.fillStyle = '#1d1d1f';
-    g.beginPath();
-    g.moveTo(W / 2 - W * .06, HZ);
-    g.lineTo(W / 2 + W * .06, HZ);
-    g.lineTo(W / 2 + W * .48, H);
-    g.lineTo(W / 2 - W * .48, H);
-    g.closePath();
-    g.fill();
-    /* обочины */
-    g.strokeStyle = '#3a3a3a';
-    g.lineWidth = 3;
-    g.beginPath();
-    g.moveTo(W / 2 - W * .06, HZ);
-    g.lineTo(W / 2 - W * .48, H);
-    g.moveTo(W / 2 + W * .06, HZ);
-    g.lineTo(W / 2 + W * .48, H);
-    g.stroke();
-    g.lineWidth = 1;
-    /* центральные полосы бегут на нас */
-    const phase = (dist / 40) % 1;
-    g.fillStyle = '#3f3f42';
-    for (let i = 0; i < 8; i++){
-      const z = i / 8 + phase;
-      if (z >= 1) continue;
-      const p = proj(z);
-      g.fillRect(W / 2 - 3, p.y - (2 + 16 * p.k) / 2, 6, 2 + 16 * p.k);
-    }
-    /* машины трафика */
-    cars.forEach(c => {
-      const p = proj(c.z);
-      const cw = 8 + 40 * p.k, ch = 6 + 26 * p.k;
-      g.fillStyle = '#6d7280';
-      g.fillRect(W / 2 + c.x * p.hw - cw / 2, p.y - ch, cw, ch);
-      g.fillStyle = '#454a56';
-      g.fillRect(W / 2 + c.x * p.hw - cw / 4, p.y - ch * 1.45, cw / 2, ch / 2);
-    });
-    /* машина игрока — Клаудик за рулём */
-    if (!dead){
-      const cx = W / 2 + px * (W * .48) * .9, cy = H - 44;
-      g.fillStyle = '#ff9433';
-      g.beginPath();
-      g.arc(cx, cy - 10, 13, Math.PI, 0);
-      g.arc(cx - 11, cy - 2, 8, Math.PI * .9, Math.PI * 1.9);
-      g.arc(cx + 11, cy - 2, 8, Math.PI * 1.1, Math.PI * .1);
-      g.closePath();
-      g.fill();
-      g.fillStyle = '#222';
-      g.fillRect(cx - 22, cy + 4, 10, 10);
-      g.fillRect(cx + 12, cy + 4, 10, 10);
-    }
-    if (dead){
-      g.fillStyle = 'rgba(10,10,10,.78)';
-      g.fillRect(0, 0, W, H);
-      g.fillStyle = '#ff7a1a';
-      g.font = 'bold 20px sans-serif';
-      g.textAlign = 'center';
-      g.fillText(t('gm.over') + ' \u2014 ' + Math.floor(dist / 10), W / 2, H / 2);
-    }
-  }
-  function step(){
+  function frame(ts){
     if (!WM.wins.has(win.id)) return;
-    tick++;
+    const dt = Math.min(.05, (ts - last) / 1000 || 0.016); last = ts;
     if (!dead){
-      if (keys.ArrowLeft || keys.KeyA) px -= .024;
-      if (keys.ArrowRight || keys.KeyD) px += .024;
-      px = clamp(px, -.8, .8);
+      if (keys.ArrowLeft || keys.KeyA) px -= 2.2 * dt;
+      if (keys.ArrowRight || keys.KeyD) px += 2.2 * dt;
+      px = clamp(px, -1, 1);
       /* скорость всё время растёт — держаться всё труднее */
-      const speed = 3 + dist / 500;
-      dist += speed;
+      const spd = Math.min(95, 26 + dist * 0.012);
+      dist += spd * dt;
       $('#rc-score', body).textContent = Math.floor(dist / 10);
-      cars.forEach(c => { c.z -= speed / 900; });
-      cars = cars.filter(c => c.z > -.02);
-      if (tick % 32 === 0) cars.push({ x: LANES[Math.floor(Math.random() * 3)], z: 1 });
-      cars.forEach(c => { if (c.z > 0 && c.z < .05 && Math.abs(c.x - px) < .3) die(); });
+      /* встречные машины едут навстречу */
+      cars.forEach(c => { c.z -= (spd - 15) * dt; });
+      cars = cars.filter(c => c.z > -12);
+      if (Math.random() < dt * 1.7) cars.push({ x: LANES[Math.floor(Math.random() * 3)], z: 175, col: CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)] });
+      cars.forEach(c => { if (Math.abs(c.z) < 2.7 && Math.abs(c.x - px * 3) < 1.75) die(); });
     }
-    draw();
-    raf = requestAnimationFrame(step);
+    /* --- рендер настоящего 3D --- */
+    const asp = eng.resize();
+    eng.clear();
+    const eye = [px * 1.6, 2.8, -8.5];
+    eng.begin(M.persp(1.05, asp, 0.1, 260), M.lookAt(eye, [px * 2.6, 1.1, 45], [0, 1, 0]), eye);
+    /* дорога и тёмная земля вокруг */
+    eng.put(mPlane, [0, 0, 115], 0, 0, [7.2, 1, 320], [0.12, 0.12, 0.13]);
+    eng.put(mPlane, [0, -0.02, 115], 0, 0, [120, 1, 320], [0.07, 0.09, 0.07]);
+    /* разметка бежит на нас за счёт сдвига по остатку дистанции */
+    for (let k = 0; k < 34; k++){
+      const z = k * 9 - (dist % 9);
+      eng.put(mBox, [0, 0.01, z], 0, 0, [0.22, 0.02, 4], [0.75, 0.75, 0.7]);
+    }
+    /* оранжевые столбики по краям трассы */
+    for (let k = 0; k < 20; k++){
+      const z = k * 16 - (dist % 16);
+      eng.put(mBox, [-3.9, 0, z], 0, 0, [0.3, 0.7, 0.3], [1, 0.48, 0.1]);
+      eng.put(mBox, [3.9, 0, z], 0, 0, [0.3, 0.7, 0.3], [1, 0.48, 0.1]);
+    }
+    /* здания по обочинам — вид зависит от пройденного сегмента */
+    const seg = Math.floor(dist / 45);
+    for (let k = -1; k < 6; k++){
+      const h1 = Math.abs(Math.sin((seg + k) * 12.9898) * 43758.5453) % 1;
+      const h2 = Math.abs(Math.sin((seg + k) * 78.233) * 12543.123) % 1;
+      const bz = k * 45 + 45 - (dist % 45);
+      eng.put(mBox, [-9 - h2 * 5, 0, bz], 0, 0, [4 + h2 * 3, 4 + h1 * 14, 6], [0.16, 0.16, 0.18]);
+      eng.put(mBox, [9 + h2 * 5, 0, bz + 20], 0, 0, [4 + h1 * 3, 4 + h2 * 12, 6], [0.17, 0.15, 0.14]);
+    }
+    cars.forEach(c => drawCar(c.x, c.z, c.col));
+    if (!dead) drawCar(px * 3, 0, [1, 0.48, 0.1]);
+    raf = requestAnimationFrame(frame);
   }
   cv.addEventListener('pointerdown', () => { if (dead) restart(); });
-  const kd = e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); };
+  const kd = e => {
+    /* игра слушает клавиши только когда её окно активно */
+    if (WM.activeId !== win.id){ for (const k in keys) keys[k] = false; return; }
+    keys[e.code] = true;
+    if (e.code.startsWith('Arrow')) e.preventDefault();
+  };
   const ku = e => { keys[e.code] = false; };
   window.addEventListener('keydown', kd);
   window.addEventListener('keyup', ku);
   win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
-  draw();
-  raf = requestAnimationFrame(step);
+  raf = requestAnimationFrame(frame);
 }
 
 /* ============================================================
-   ШУТЕР 3D: рейкастинг, найдите и поразите все мишени в лабиринте
+   ШУТЕР 3D (WebGL): настоящий объёмный лабиринт со светом
+   и туманом. Найдите и поразите все мишени
    ============================================================ */
 function mountFps3d(body, win){
-  const W = 560, H = 380, FOV = Math.PI / 3;
   const MAP = [
     '##############',
     '#S...........#',
@@ -7763,169 +8007,132 @@ function mountFps3d(body, win){
   const TARGETS = [[3.5, 1.5], [11.5, 1.5], [2.5, 5.5], [9.5, 5.5], [4.5, 11.5]];
   body.innerHTML = `<div class="gm-wrap">
     <div class="gm-bar"><span>${t('fps.hits')}: <b id="fps-hit">0</b>/${TARGETS.length}</span><span>${t('fps.shots')}: <b id="fps-shots">0</b></span><span>${t('fl.best')}: <b id="fps-best">${Store.data.bestFps || '\u2014'}</b></span></div>
-    <canvas id="fps-cv" width="${W}" height="${H}"></canvas>
+    <div style="position:relative">
+      <canvas id="fps-cv" width="560" height="380" style="width:100%;display:block;border-radius:12px;background:#0c0c0e"></canvas>
+      <div id="fps-msg" hidden style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,10,10,.78);border-radius:12px;color:#ff7a1a;font-weight:700;font-size:18px"></div>
+      <div id="fps-ch" hidden style="position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none"></div>
+    </div>
     <div class="gm-hint">${t('fps.hint')}</div>
   </div>`;
-  const cv = $('#fps-cv', body), g = cv.getContext('2d');
+  const cv = $('#fps-cv', body), msgEl = $('#fps-msg', body);
+  const eng = gl3dInit(cv, [0.05, 0.05, 0.055]);
+  if (!eng){
+    /* WebGL нет — честная заглушка вместо сломанной картинки */
+    msgEl.hidden = false;
+    msgEl.style.background = 'none';
+    msgEl.textContent = t('gl.noWebGL');
+    return;
+  }
+  const M = eng.M4, mSphere = eng.meshSphere, mPlane = eng.meshPlane;
+  const EYE = 1.3;
   const isWall = (x, y) => ((MAP[Math.floor(y)] || '')[Math.floor(x)] || '#') === '#';
-  let px = 1.5, py = 1.5, ang = 0, targets = [], hits = 0, shots = 0, won = false, raf = 0;
+  /* все стены лабиринта — один общий меш, рисуется одним вызовом */
+  const wallList = [];
+  MAP.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === '#') wallList.push([x + .5, 0, y + .5, 1, 2.6, 1]); });
+  const mWalls = eng.boxes(wallList);
+  /* прицел — простое перекрестие из двух линий */
+  $('#fps-ch', body).hidden = false;
+  $('#fps-ch', body).innerHTML = '<div style="position:absolute;left:8px;top:0;width:2px;height:18px;background:#ff7a1a;opacity:.8"></div><div style="position:absolute;left:0;top:8px;width:18px;height:2px;background:#ff7a1a;opacity:.8"></div>';
+  let px = 1.5, py = 1.5, ang = 0, targets = [], hits = 0, shots = 0, won = false, raf = 0, last = 0;
   const keys = {};
-
+  /* есть ли стена между стрелком и точкой — честная проверка линии взгляда */
+  function walled(x0, y0, x1, y1){
+    const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 0.1);
+    for (let i = 1; i < n; i++){
+      if (isWall(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)) return true;
+    }
+    return false;
+  }
   function reset(){
     px = 1.5; py = 1.5; ang = 0; hits = 0; shots = 0; won = false;
     targets = TARGETS.map(o => ({ x: o[0], y: o[1], on: true }));
     $('#fps-hit', body).textContent = 0;
     $('#fps-shots', body).textContent = 0;
+    msgEl.hidden = true;
   }
-  /* маршал луч: шагаем вперёд, пока не врежемся в стену */
-  function castRay(a){
-    const step = 0.02;
-    let d = 0, x = px, y = py, side = 0;
-    while (d < 20){
-      d += step;
-      x = px + Math.cos(a) * d;
-      y = py + Math.sin(a) * d;
-      if (isWall(x, y)){
-        side = Math.floor(y) !== Math.floor(y - Math.sin(a) * step) ? 1 : 0;
-        break;
-      }
+  function winF(){
+    if (won) return;
+    won = true;
+    Sound.notify();
+    if (!Store.data.bestFps || shots < Store.data.bestFps){
+      Store.set('bestFps', shots);
+      $('#fps-best', body).textContent = shots;
     }
-    return { d: Math.min(d, 20), side };
+    msgEl.hidden = false;
+    msgEl.textContent = t('fps.win') + ' \u2014 ' + shots;
   }
-  /* стена между игроком и точкой? */
-  function walled(x0, y0, x1, y1){
-    const dx = x1 - x0, dy = y1 - y0, dist = Math.hypot(dx, dy);
-    if (dist < .01) return false;
-    for (let st = .1; st < dist - .05; st += .05){
-      if (isWall(x0 + dx * st / dist, y0 + dy * st / dist)) return true;
-    }
-    return false;
-  }
+  /* выстрел — аналитический луч: перпендикулярное расстояние до центра сферы */
   function shoot(){
     if (won) return;
     shots++;
     $('#fps-shots', body).textContent = shots;
-    let best = null, bestD = 1e9;
-    targets.forEach(o => {
-      if (!o.on) return;
-      const dx = o.x - px, dy = o.y - py, dist = Math.hypot(dx, dy);
-      if (dist > 9 || walled(px, py, o.x, o.y)) return;
-      let ra = Math.atan2(dy, dx) - ang;
-      while (ra > Math.PI) ra -= Math.PI * 2;
-      while (ra < -Math.PI) ra += Math.PI * 2;
-      if (Math.abs(ra) < .16 && dist < bestD){ best = o; bestD = dist; }
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    let bestT = 1e9, bestI = -1;
+    targets.forEach((tg, i) => {
+      if (!tg.on) return;
+      const dx = tg.x - px, dz = tg.y - py;
+      const tt = dx * ca + dz * sa;
+      if (tt < 0.3) return;
+      const off = Math.hypot(dx - ca * tt, dz - sa * tt, EYE - 1.15);
+      if (off < 0.42 && tt < bestT && !walled(px, py, tg.x, tg.y)){ bestT = tt; bestI = i; }
     });
-    if (best){
-      best.on = false;
+    if (bestI >= 0){
+      targets[bestI].on = false;
       hits++;
       $('#fps-hit', body).textContent = hits;
       Sound.click();
-    }
-    if (hits === TARGETS.length){
-      won = true;
-      Sound.notify();
-      if (!Store.data.bestFps || shots < Store.data.bestFps){
-        Store.set('bestFps', shots);
-        $('#fps-best', body).textContent = shots;
-      }
-      Notify.push(appName(APPS.fps3d), 'target', t('fps.win'), t('fps.shots') + ': ' + shots);
+      if (hits === TARGETS.length) winF();
+    } else {
+      Sound.tone(180, 0.06, 'square', 0.05);
     }
   }
-  function draw(){
-    g.fillStyle = '#0d0d0d';
-    g.fillRect(0, 0, W, H);
-    g.fillStyle = '#101010';
-    g.fillRect(0, H / 2, W, H / 2);
-    const n = 240;
-    for (let i = 0; i < n; i++){
-      const a = ang - FOV / 2 + FOV * i / n;
-      const hit = castRay(a);
-      /* коррекция «рыбьего глаза» */
-      const dist = Math.max(.05, hit.d * Math.cos(a - ang));
-      const h = Math.min(H, H / dist);
-      const shade = Math.max(.2, 1 - hit.d / 13) * (hit.side ? .7 : 1);
-      g.fillStyle = 'rgb(' + Math.round(90 * shade) + ',' + Math.round(90 * shade) + ',' + Math.round(96 * shade) + ')';
-      g.fillRect(i * (W / n), (H - h) / 2, W / n + 1, h);
-    }
-    /* мишени — оранжевые кольца с проверкой перекрытия стенами */
-    targets.forEach(o => {
-      if (!o.on) return;
-      const dx = o.x - px, dy = o.y - py;
-      const dist = Math.hypot(dx, dy);
-      if (dist < .01) return;
-      let ra = Math.atan2(dy, dx) - ang;
-      while (ra > Math.PI) ra -= Math.PI * 2;
-      while (ra < -Math.PI) ra += Math.PI * 2;
-      if (Math.abs(ra) > FOV / 2 || walled(px, py, o.x, o.y)) return;
-      const sxp = (ra / FOV + .5) * W;
-      const r = Math.max(2, 22 / dist);
-      g.strokeStyle = '#ff7a1a';
-      g.lineWidth = Math.max(1, r / 4);
-      g.beginPath();
-      g.arc(sxp, H / 2, r, 0, Math.PI * 2);
-      g.stroke();
-      g.lineWidth = 1;
-      g.fillStyle = '#ffb066';
-      g.beginPath();
-      g.arc(sxp, H / 2, Math.max(1, r / 4), 0, Math.PI * 2);
-      g.fill();
-    });
-    /* прицел */
-    g.strokeStyle = '#ff7a1a';
-    g.beginPath();
-    g.moveTo(W / 2 - 8, H / 2);
-    g.lineTo(W / 2 + 8, H / 2);
-    g.moveTo(W / 2, H / 2 - 8);
-    g.lineTo(W / 2, H / 2 + 8);
-    g.stroke();
-    if (won){
-      g.fillStyle = 'rgba(10,10,10,.78)';
-      g.fillRect(0, 0, W, H);
-      g.fillStyle = '#ff7a1a';
-      g.font = 'bold 20px sans-serif';
-      g.textAlign = 'center';
-      g.fillText(t('fps.win') + ' \u2014 ' + shots, W / 2, H / 2);
-    }
-  }
-  function step(){
+  function frame(ts){
     if (!WM.wins.has(win.id)) return;
-    const sp = .06, rs = .045;
-    if (keys.KeyW || keys.ArrowUp){
-      const nx = px + Math.cos(ang) * sp, ny = py + Math.sin(ang) * sp;
-      if (!isWall(nx, py)) px = nx;
-      if (!isWall(px, ny)) py = ny;
-    }
-    if (keys.KeyS || keys.ArrowDown){
-      const nx = px - Math.cos(ang) * sp, ny = py - Math.sin(ang) * sp;
-      if (!isWall(nx, py)) px = nx;
-      if (!isWall(px, ny)) py = ny;
-    }
-    if (keys.KeyA) ang -= rs;
-    if (keys.KeyD) ang += rs;
-    if (keys.ArrowLeft) ang -= rs;
-    if (keys.ArrowRight) ang += rs;
-    /* автоматическое подбирание мишени вплотную */
-    targets.forEach(o => {
-      if (o.on && Math.hypot(o.x - px, o.y - py) < .45){
-        o.on = false;
-        hits++;
-        $('#fps-hit', body).textContent = hits;
-        Sound.click();
+    const dt = Math.min(.05, (ts - last) / 1000 || 0.016); last = ts;
+    if (!won){
+      const sp = 2.2 * dt, rs = 2.0 * dt;
+      if (keys.KeyW || keys.ArrowUp){
+        const nx = px + Math.cos(ang) * sp, ny = py + Math.sin(ang) * sp;
+        if (!isWall(nx, py)) px = nx;
+        if (!isWall(px, ny)) py = ny;
       }
+      if (keys.KeyS || keys.ArrowDown){
+        const nx = px - Math.cos(ang) * sp, ny = py - Math.sin(ang) * sp;
+        if (!isWall(nx, py)) px = nx;
+        if (!isWall(px, ny)) py = ny;
+      }
+      if (keys.KeyA || keys.ArrowLeft) ang -= rs;
+      if (keys.KeyD || keys.ArrowRight) ang += rs;
+    }
+    /* --- рендер настоящего 3D --- */
+    const asp = eng.resize();
+    eng.clear();
+    const eye = [px, EYE, py];
+    eng.begin(M.persp(1.2, asp, 0.05, 90), M.lookAt(eye, [px + Math.cos(ang) * 4, EYE, py + Math.sin(ang) * 4], [0, 1, 0]), eye);
+    eng.put(mPlane, [7, 0, 7], 0, 0, [14.2, 1, 14.2], [0.14, 0.14, 0.15]);
+    eng.put(mPlane, [7, 2.6, 7], 0, Math.PI, [14.2, 1, 14.2], [0.08, 0.08, 0.09]);
+    eng.put(mWalls, [0, 0, 0], 0, 0, 1, [0.5, 0.5, 0.55]);
+    const bob = Math.sin(ts / 450) * 0.09;
+    targets.forEach(tg => {
+      if (!tg.on) return;
+      eng.put(mSphere, [tg.x, 1.15 + bob, tg.y], 0, 0, 0.5, [1, 0.42, 0.12]);
     });
-    if (!won && hits === TARGETS.length){
-      won = true;
-      Sound.notify();
-      if (!Store.data.bestFps || shots < Store.data.bestFps){
-        Store.set('bestFps', shots);
-        $('#fps-best', body).textContent = shots;
-      }
-    }
-    draw();
-    raf = requestAnimationFrame(step);
+    raf = requestAnimationFrame(frame);
   }
-  cv.addEventListener('pointerdown', () => { if (won) reset(); else shoot(); });
+  /* мышь: зажать и поворачивать; короткий клик — выстрел; после победы клик — заново */
+  let dragX = 0, dragMoved = 0;
+  cv.addEventListener('pointerdown', e => { dragX = e.clientX; dragMoved = 0; });
+  cv.addEventListener('pointermove', e => {
+    if (!e.buttons || won) return;
+    const dx = e.clientX - dragX;
+    dragMoved += Math.abs(dx);
+    ang += dx * 0.005;
+    dragX = e.clientX;
+  });
+  cv.addEventListener('pointerup', () => { if (!dragMoved){ if (won) reset(); else shoot(); } });
   const kd = e => {
+    /* игра слушает клавиши только когда её окно активно */
+    if (WM.activeId !== win.id){ for (const k in keys) keys[k] = false; return; }
     keys[e.code] = true;
     if (e.code === 'Space'){ e.preventDefault(); shoot(); }
   };
@@ -7934,9 +8141,128 @@ function mountFps3d(body, win){
   window.addEventListener('keyup', ku);
   win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
   reset();
-  draw();
-  raf = requestAnimationFrame(step);
+  raf = requestAnimationFrame(frame);
 }
+
+/* ============================================================
+   ПОЛЁТ КЛАУДИКА (WebGL): бесконечное 3D-небо. Пролетайте
+   сквозь золотые кольца (+100) и не заденьте грозовые тучи!
+   ============================================================ */
+function mountCloudFly(body, win){
+  body.innerHTML = `<div class="gm-wrap">
+    <div class="gm-bar"><span>${t('fl.score')}: <b id="cf-score">0</b></span><span>${t('cf.rings')}: <b id="cf-rings">0</b></span><span>${t('fl.best')}: <b id="cf-best">${Store.data.bestFly || 0}</b></span></div>
+    <div style="position:relative">
+      <canvas id="cf-cv" width="600" height="440" style="width:100%;display:block;border-radius:12px;background:#0f0d0c"></canvas>
+      <div id="cf-msg" hidden style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:rgba(10,10,10,.78);border-radius:12px;color:#ff7a1a;font-weight:700;font-size:18px;text-align:center"></div>
+    </div>
+    <div class="gm-hint">${t('cf.hint')}</div>
+  </div>`;
+  const cv = $('#cf-cv', body), msgEl = $('#cf-msg', body);
+  const eng = gl3dInit(cv, [0.06, 0.05, 0.045]);
+  if (!eng){
+    /* WebGL нет — честная заглушка вместо сломанной картинки */
+    msgEl.hidden = false;
+    msgEl.style.background = 'none';
+    msgEl.textContent = t('gl.noWebGL');
+    return;
+  }
+  const M = eng.M4, mSphere = eng.meshSphere, mRing = eng.meshRing;
+  let x = 0, y = 2.5, z = 0, rings = [], clouds = [], puffs = [], bonus = 0, rng = 0, dead = false, raf = 0, last = 0;
+  const keys = {};
+  /* море облачков понизу — бесконечный фон из рециклируемых сфер */
+  for (let i = 0; i < 26; i++) puffs.push({ x: (Math.random() - .5) * 90, y: -10 - Math.random() * 9, z: Math.random() * 240, s: 2.5 + Math.random() * 3 });
+  /* нарисовать пушистое облако из четырёх сфер */
+  function drawCloud(cx, cy, cz, s, col){
+    eng.put(mSphere, [cx, cy, cz], 0, 0, [2.2 * s, 1.5 * s, 2.2 * s], col);
+    eng.put(mSphere, [cx - 1.4 * s, cy - 0.3 * s, cz], 0, 0, [1.5 * s, 1.1 * s, 1.5 * s], col);
+    eng.put(mSphere, [cx + 1.4 * s, cy - 0.3 * s, cz], 0, 0, [1.5 * s, 1.1 * s, 1.5 * s], col);
+    eng.put(mSphere, [cx, cy + 0.7 * s, cz], 0, 0, [1.4 * s, 1.1 * s, 1.4 * s], col);
+  }
+  function score(){ return Math.floor(z / 5) + bonus; }
+  function reset(){
+    x = 0; y = 2.5; z = 0; rings = []; clouds = []; bonus = 0; rng = 0; dead = false;
+    $('#cf-score', body).textContent = 0;
+    $('#cf-rings', body).textContent = 0;
+    msgEl.hidden = true;
+  }
+  function die(){
+    if (dead) return;
+    dead = true;
+    Sound.notify();
+    const sc = score();
+    if (!Store.data.bestFly || sc > Store.data.bestFly){
+      Store.set('bestFly', sc);
+      $('#cf-best', body).textContent = sc;
+    }
+    msgEl.hidden = false;
+    msgEl.textContent = t('gm.over') + ' \u2014 ' + sc + ' \u2022 ' + t('cf.again');
+  }
+  function frame(ts){
+    if (!WM.wins.has(win.id)) return;
+    const dt = Math.min(.05, (ts - last) / 1000 || 0.016); last = ts;
+    if (!dead){
+      /* скорость растёт с дистанцией — небо всё быстрее */
+      const sp = Math.min(95, 30 + z * 0.0045);
+      z += sp * dt;
+      const mx = 14 * dt, my = 11 * dt;
+      if (keys.ArrowLeft || keys.KeyA) x -= mx;
+      if (keys.ArrowRight || keys.KeyD) x += mx;
+      if (keys.ArrowUp || keys.KeyW) y += my;
+      if (keys.ArrowDown || keys.KeyS) y -= my;
+      x = clamp(x, -22, 22);
+      y = clamp(y, 0.8, 18);
+      /* золотые кольца: спавн впереди и проверка пролёта сквозь */
+      if (!rings.length || rings[rings.length - 1].z < z + 70) rings.push({ x: (Math.random() - .5) * 26, y: 1.5 + Math.random() * 12, z: z + 130, done: false });
+      rings.forEach(r => {
+        if (!r.done && r.z < z + 0.6 && Math.hypot(x - r.x, y - r.y) < 1.2){
+          r.done = true; bonus += 100; rng++;
+          Sound.notify();
+          $('#cf-rings', body).textContent = rng;
+        }
+      });
+      rings = rings.filter(r => r.z > z - 40);
+      /* грозовые тучи — столкновение с ними заканчивает полёт */
+      if (Math.random() < dt * 1.4) clouds.push({ x: (Math.random() - .5) * 30, y: 1 + Math.random() * 13, z: z + 140, s: 0.9 + Math.random() * 0.8 });
+      clouds.forEach(c => { if (Math.hypot(x - c.x, y - c.y, c.z - z) < 2.1) die(); });
+      clouds = clouds.filter(c => c.z > z - 30);
+      $('#cf-score', body).textContent = score();
+    }
+    /* --- рендер настоящего 3D --- */
+    const asp = eng.resize();
+    eng.clear();
+    const eye = [x, y + 1.2, z - 7.5];
+    eng.begin(M.persp(1.1, asp, 0.1, 320), M.lookAt(eye, [x, y, z + 40], [0, 1, 0]), eye);
+    puffs.forEach(pf => {
+      while (pf.z < z - 20) pf.z += 240;
+      eng.put(mSphere, [pf.x, pf.y, pf.z], 0, 0, pf.s, [0.5, 0.48, 0.46]);
+    });
+    rings.forEach(r => {
+      if (r.done) return;
+      eng.put(mRing, [r.x, r.y, r.z], 0, 0, 2.2, [1, 0.72, 0.2]);
+    });
+    clouds.forEach(c => drawCloud(c.x, c.y, c.z, c.s, [0.28, 0.28, 0.31]));
+    /* Клаудик — оранжевое облако с глазами, вид со спины */
+    eng.put(mSphere, [x, y, z], 0, 0, [1.7, 1.2, 1.7], [1, 0.48, 0.1]);
+    eng.put(mSphere, [x - 0.9, y - 0.25, z], 0, 0, [1.1, 0.85, 1.1], [1, 0.48, 0.1]);
+    eng.put(mSphere, [x + 0.9, y - 0.25, z], 0, 0, [1.1, 0.85, 1.1], [1, 0.48, 0.1]);
+    eng.put(mSphere, [x - 0.35, y + 0.35, z + 1.15], 0, 0, 0.22, [0.15, 0.1, 0.08]);
+    eng.put(mSphere, [x + 0.35, y + 0.35, z + 1.15], 0, 0, 0.22, [0.15, 0.1, 0.08]);
+    raf = requestAnimationFrame(frame);
+  }
+  cv.addEventListener('pointerdown', () => { if (dead) reset(); });
+  const kd = e => {
+    /* игра слушает клавиши только когда её окно активно */
+    if (WM.activeId !== win.id){ for (const k in keys) keys[k] = false; return; }
+    keys[e.code] = true;
+    if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+  };
+  const ku = e => { keys[e.code] = false; };
+  window.addEventListener('keydown', kd);
+  window.addEventListener('keyup', ku);
+  win.onClose = () => { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  raf = requestAnimationFrame(frame);
+}
+
 
 const STORE_CATALOG = [
   { id: 'explorer', cat: 'apps', desc_ru: 'Файлы, папки и Корзина системы.', desc_en: 'Files, folders and the system Trash.' },
@@ -7966,8 +8292,9 @@ const STORE_CATALOG = [
   { id: 'pong', cat: 'games', desc_ru: 'Пинг-понг: ракетка против Клаудика, матч до 5 очков. Мышь или стрелки.', desc_en: 'Pong: a paddle duel against Claudik, first to 5 points. Mouse or arrows.', optional: true },
   { id: 'space', cat: 'games', desc_ru: 'Космический шутер: корабль-облачко, астероиды и растущая сложность.', desc_en: 'Space shooter: cloud-ship, asteroids and rising difficulty.', optional: true },
   { id: 'jump', cat: 'games', desc_ru: 'Дудл-джамп: прыгайте по платформам как можно выше — края экрана закольцованы.', desc_en: 'Doodle jump: hop the platforms as high as you can \u2014 screen edges wrap around.', optional: true },
-  { id: 'race3d', cat: 'games', desc_ru: 'Гонка 3D: трасса с настоящей перспективой, растущая скорость и трафик.', desc_en: 'Race 3D: pseudo-3D road with perspective, rising speed and traffic.', optional: true },
-  { id: 'fps3d', cat: 'games', desc_ru: 'Шутер 3D: рейкастинг, прицел и мишени в лабиринте — поразите все пять.', desc_en: 'Shooter 3D: raycasting, crosshair and targets in a maze \u2014 hit all five.', optional: true }
+  { id: 'race3d', cat: 'games', desc_ru: 'Гонка 3D (WebGL): настоящая объёмная трасса, свет, туман и машины из кубов — скорость всё растёт.', desc_en: 'Race 3D (WebGL): a true volumetric road, lighting, fog and box cars — ever-rising speed.', optional: true },
+  { id: 'fps3d', cat: 'games', desc_ru: 'Шутер 3D (WebGL): объёмный лабиринт со светом и туманом — поразите все пять мишеней.', desc_en: 'Shooter 3D (WebGL): a volumetric maze with lighting and fog \u2014 hit all five targets.', optional: true },
+  { id: 'cloudfly', cat: 'games', desc_ru: 'Полёт Клаудика: настоящее 3D-небо на WebGL — золотые кольца, грозовые тучи и растущая скорость.', desc_en: 'Claudik Skies: a real WebGL 3D sky \u2014 golden rings, storm clouds and rising speed.', optional: true }
 ];
 
 function mountStore(body, win){
@@ -8218,6 +8545,7 @@ function registerApp(id){
     jump:    { name: 'Дудл-джамп',        nameEn: 'Doodle Jump',    icon: 'jump',   w: 460, h: 640, singleton: true, mount: mountJump },
     race3d:  { name: 'Гонка 3D',          nameEn: 'Race 3D',        icon: 'car',    w: 600, h: 480, singleton: true, mount: mountRace3d },
     fps3d:   { name: 'Шутер 3D',          nameEn: 'Shooter 3D',     icon: 'target', w: 600, h: 460, singleton: true, mount: mountFps3d },
+    cloudfly: { name: 'Полёт Клаудика',    nameEn: 'Claudik Skies',  icon: 'cloud',  w: 660, h: 520, singleton: true, mount: mountCloudFly },
     /* просмотрщики файлов (не в Сторе): открывают импортированные файлы в их формате */
     imgview:     { name: 'Просмотр изображений', nameEn: 'Image Viewer', icon: 'image',     w: 780, h: 560, mount: mountImageView },
     mediaplayer: { name: 'Медиаплеер',           nameEn: 'Media Player', icon: 'musicfile', w: 540, h: 320, mount: mountMediaPlayer },
